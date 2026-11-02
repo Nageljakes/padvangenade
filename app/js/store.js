@@ -59,7 +59,7 @@ const validIds = (ids, allowed) => Array.isArray(ids) ? ids.filter((id) => allow
 export function loadSaved(validTopicIds) {
   const allowed = new Set(validTopicIds);
   return {
-    topics: validIds(readJSON("savedTopics", []), allowed),
+    saved: validIds(readJSON("savedTopics", []), allowed),
     journal: readJSON("journal", []),
     positions: readJSON("positions", {}),
     streak: readJSON("streak", { count: 0, last: "" }),
@@ -84,14 +84,12 @@ export function addEntry(text) {
   if (!trimmed) return [];
   const entry = { id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, at: new Date().toISOString(), text: trimmed };
   const next = [entry, ...readJSON("journal", [])].slice(0, 500);
-  writeJSON("journal", next);
-  return next;
+  return writeJSON("journal", next) ? next : null;
 }
 
 export function removeEntry(id) {
   const next = readJSON("journal", []).filter((e) => e.id !== id);
-  writeJSON("journal", next);
-  return next;
+  return writeJSON("journal", next) ? next : null;
 }
 
 /* ------------------------------------------------------------------- misc */

@@ -26,6 +26,7 @@ const state = {
   query: "",
   saved: [],
   journal: [],
+  journalDraft: "",
   positions: {},
   streak: { count: 0, last: "" },
   dailyIndex: null,        // null = today's verse
@@ -265,6 +266,10 @@ function renderNav() {
       `<span class="langswitch__label">${esc(state.lang === "af" ? "Lees in" : "Read in")}</span>` + langButtons;
   }
   $("#offline-badge").hidden = state.online;
+  $("#offline-badge").textContent = t("offlineBadge");
+  $$(".nav__link").forEach((el) => {
+    if (el.dataset.page === state.page) el.setAttribute("aria-current", "page");
+  });
 }
 
 function renderMast() {
@@ -274,6 +279,8 @@ function renderMast() {
   $("#mast-tag").textContent = t("mastTag");
   const cta = $("#hero-cta");
   if (cta) cta.textContent = t("tellMeWhat");
+  const help = $("#hero-help");
+  if (help) help.textContent = t("helpHeading");
   document.title = `${t("brand")} — ${t("tagline")}`;
 }
 
@@ -281,16 +288,17 @@ function renderMast() {
 
 function dailyIndexForToday() {
   const now = new Date();
-  const start = new Date(now.getFullYear(), 0, 0);
-  const day = Math.floor((now - start) / 86400000); // 0-based day of year
+  const day = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(now.getFullYear(), 0, 1)) / 86400000);
   const total = state.daily?.entries?.length || 0;
   return total ? ((day % total) + total) % total : 0;
 }
 
 function markVisit() {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localISODate();
   if (state.streak.last === today) return;
-  const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  const previous = new Date();
+  previous.setDate(previous.getDate() - 1);
+  const yesterday = localISODate(previous);
   state.streak = { count: state.streak.last === yesterday ? state.streak.count + 1 : 1, last: today };
   store.saveStreak(state.streak);
 }
@@ -323,7 +331,7 @@ function renderToday() {
     <div class="card measure" style="margin-inline:auto;margin-top:1.25rem;border-color:var(--danger);border-left-width:3px">
       <p style="margin:0"><strong>${esc(t("helpIntro"))}</strong></p>
       <div class="btn-row" style="margin-top:.9rem">
-        <button class="btn" data-goto="help">${esc(t("helpHeading"))}</button>
+        <button class="btn" data-page="help">${esc(t("helpHeading"))}</button>
       </div>
     </div>
   `;
@@ -548,7 +556,7 @@ function renderJournal() {
 
       <div class="field">
         <label class="field__label" for="journal-input">${esc(t("journalLabel"))}</label>
-        <textarea id="journal-input" placeholder="${esc(t("journalPlaceholder"))}"></textarea>
+        <textarea id="journal-input" placeholder="${esc(t("journalPlaceholder"))}">${esc(state.journalDraft)}</textarea>
         <p class="field__hint">${esc(t("journalIntro"))}</p>
       </div>
 
@@ -579,7 +587,7 @@ function renderJournal() {
 function renderHelp() {
   const host = $("#page-help");
   if (!state.help?.cards?.length) {
-    if (host && state.help) host.innerHTML = `<div class="hero"><h2>${esc(t("helpHeading"))}</h2></div>`;
+    if (host && state.help) host.innerHTML = `<div class="hero"><h2>${esc(t("helpHeading"))}</h2><p>${esc(t("helpUnavailable"))}</p><p><a href="tel:112">112</a> · <a href="tel:10111">10111</a></p></div>`;
     return;
   }
 
@@ -801,7 +809,7 @@ function bindGlobal() {
     const prompt = e.target.closest("[data-prompt]");
     if (prompt) {
       const box = $("#journal-input");
-      if (box) { box.value = box.value ? `${box.value}\n${prompt.dataset.prompt}\n` : `${prompt.dataset.prompt}\n`; box.focus(); }
+      if (box) { box.value = box.value ? `${box.value}\n${prompt.dataset.prompt}\n` : `${prompt.dataset.prompt}\n`; state.journalDraft = box.value; box.focus(); }
       return;
     }
 
@@ -810,7 +818,11 @@ function bindGlobal() {
 
     const del = e.target.closest("[data-delete]");
     if (del) {
-      if (confirm(t("confirmDelete"))) { state.journal = store.removeEntry(del.dataset.delete); renderJournal(); }
+      if (confirm(t("confirmDelete"))) {
+        const next = store.removeEntry(del.dataset.delete);
+        if (next) { state.journal = next; renderJournal(); }
+        else { const status = $("#journal-status"); if (status) status.textContent = t("deleteFailed"); }
+      }
       return;
     }
 
@@ -854,6 +866,7 @@ function bindGlobal() {
   });
 
   document.addEventListener("input", (e) => {
+    if (e.target.id === "journal-input") state.journalDraft = e.target.value;
     if (e.target.id === "topic-search") {
       state.query = e.target.value;
       state.group = "all";
@@ -864,9 +877,10 @@ function bindGlobal() {
   });
 
   window.addEventListener("hashchange", () => {
-    setPage(routeFromHash());
     const slug = routeTopicFromHash();
-    if (slug && slug !== state.topic) openTopic(slug);
+    const page = routeFromHash();
+    if (page === "struggle" && slug) openTopic(slug);
+    else setPage(page);
   });
 
   window.addEventListener("online", () => { state.online = true; renderNav(); });
@@ -887,7 +901,10 @@ function saveJournal() {
   if (!box) return;
   const text = box.value.trim();
   if (!text) return;
-  state.journal = store.addEntry(text);
+  const next = store.addEntry(text);
+  if (!next) { if (status) status.textContent = t("saveFailed"); return; }
+  state.journal = next;
+  state.journalDraft = "";
   box.value = "";
   if (status) status.textContent = t("saved");
   renderJournal();
@@ -979,6 +996,7 @@ function renderShell() {
           <p class="masthead__tag" id="mast-tag" style="margin-top:.75rem;font-family:var(--sans);font-size:.95rem"></p>
           <div class="masthead__actions">
             <button class="btn masthead__cta" data-page="struggle" id="hero-cta"></button>
+            <button class="btn masthead__cta" data-page="help" id="hero-help">${esc(t("helpHeading"))}</button>
             <!-- The nav switcher sits below a full-height hero, so on a phone it
                  is off-screen until you scroll. Offer it here too, so the
                  language can be set before diving into the content. -->

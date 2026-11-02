@@ -86,11 +86,14 @@ export const STRINGS = {
 
     journalHeading: "My joernaal",
     journalIntro:
-      "Alles bly op hierdie toestel. Niks word na ’n bediener gestuur nie, en niemand anders kan dit lees nie.",
+      "Jou inskrywings bly in hierdie blaaier op jou toestel. Enigiemand met toegang tot dié blaaier kan dit lees.",
     journalLabel: "Jou inskrywing",
     journalPlaceholder: "Skryf hier sonder oordag…",
     saveEntry: "Stoor",
     saved: "Gestoor op hierdie toestel",
+    saveFailed: "Kon nie stoor nie. Jou teks is steeds hier; kopieer dit en probeer weer.",
+    deleteFailed: "Kon nie die inskrywing uitvee nie. Probeer asseblief weer.",
+    helpUnavailable: "Die hulplys kon nie laai nie. Bel 112 of 10111 as jy onmiddellik hulp nodig het.",
     delete: "Skoonmaak",
     export: "Laai my joernaal af",
     promptsHeading: "Nie weet waar om te begin nie?",
@@ -196,11 +199,14 @@ export const STRINGS = {
 
     journalHeading: "My journal",
     journalIntro:
-      "Everything stays on this device. Nothing is sent to a server, and nobody else can read it.",
+      "Your entries stay in this browser on your device. Anyone with access to this browser can read them.",
     journalLabel: "Your entry",
     journalPlaceholder: "Write here, without editing…",
     saveEntry: "Save",
     saved: "Saved on this device",
+    saveFailed: "Could not save. Your text is still here; copy it and try again.",
+    deleteFailed: "Could not delete the entry. Please try again.",
+    helpUnavailable: "The help directory could not load. Call 112 or 10111 if you need immediate help.",
     delete: "Delete",
     export: "Download my journal",
     promptsHeading: "Not sure where to start?",
@@ -251,7 +257,7 @@ export const ABOUT = {
     privacy: [
       "Hierdie webwerf het geen bediener, geen rekening en geen analities nie.",
       "Jou joernaal, gestoorde onderwerpe en leesvordering word slegs in jou blaaier se plaaslike geheue gestoor. Dit word nooit na enige bediener gestuur nie, en ons kan dit nie sien nie.",
-      "Omdat alles plaaslik is, kan jy dit ook van hier af vee. Jou private data is nooit op ons se bedieners nie.",
+      "Jy kan joernaalinskrywings hier uitvee. Om alle gestoorde data te verwyder, maak hierdie webwerf se data in jou blaaierinstellings skoon.",
     ],
     limits: [
       "Hierdie webwerf is nie ’n geestelike werker, adviseur of mediese diens nie, en die plaaslike nommers kan ons nie bel nie.",
@@ -268,7 +274,7 @@ export const ABOUT = {
     privacy: [
       "This site has no server, no account and no analytics.",
       "Your journal, saved topics and reading history are stored only in your browser's local storage. Nothing is ever sent to a server, and we cannot see it.",
-      "Because everything is local, you can clear it from here at any time. Your private data has never been on our servers.",
+      "You can delete journal entries here. To remove all saved data, clear this site's data in your browser settings.",
     ],
     limits: [
       "This site is not a pastor, counsellor or medical service, and it cannot call these numbers for you.",

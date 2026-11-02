@@ -5,7 +5,7 @@
 
 // Bump when the precache list changes, or returning visitors keep the old
 // shell and never fetch the new assets.
-const VERSION = "pvg-v3";
+const VERSION = "pvg-v4";
 const SHELL = [
   "./",
   "./index.html",
@@ -49,7 +49,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("pvg-") && k !== VERSION).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

@@ -7,10 +7,10 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#faf8f4",
-  "theme_color": "#1f5f57",
-  "categories": ["education", "lifestyle", "books"],
+  "orientation": "portrait-primary",
+  "background_color": "#faf7f2",
+  "theme_color": "#184e47",
+  "categories": ["lifestyle", "books", "education"],
   "icons": [
     {
       "src": "assets/icon.svg",
@@ -41,14 +41,26 @@
     {
       "name": "Vandag se vers",
       "short_name": "Vandag",
-      "url": "./index.html#/today",
-      "description": "Lees vandag se Skrif, gebed en stap."
+      "url": "./index.html#today",
+      "description": "Lees vandag se Skrif, gebed en praktiese stap."
     },
     {
-      "name": "Kry hulp",
+      "name": "Stryd en Skrif",
+      "short_name": "Stryd",
+      "url": "./index.html#struggles",
+      "description": "Soek Bybelwoord en bemoediging vir waarmee jy worstel."
+    },
+    {
+      "name": "Asem & Bid",
+      "short_name": "Asem & Bid",
+      "url": "./index.html#breathe",
+      "description": "Kalm geleide asemhalingsgebed van 4-4-6 sekondes."
+    },
+    {
+      "name": "Kry hulp in SA",
       "short_name": "Hulp",
-      "url": "./index.html#/help",
-      "description": "Suid-Afrikaanse krisis- en ondersteuningslyne."
+      "url": "./index.html#help",
+      "description": "Geverifieerde Suid-Afrikaanse krisis- en ondersteuningslyne."
     }
   ]
 }

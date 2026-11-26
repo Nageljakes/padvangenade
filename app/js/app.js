@@ -1,66 +1,108 @@
 /* Pad van Genade — application shell.
-   Plain ES modules, no build step, no framework. State lives in one object;
-   render() paints from state. Every string shown to a reader goes through t(),
-   which reads the active language, so a language switch never leaves mixed UI.
-*/
+   Zero-dependency, offline-first vanilla ES module SPA. */
 
 import { STRINGS, ABOUT, CREATOR } from "./i18n.js";
 import * as store from "./store.js";
+import { createBreatheController } from "./breathe.js";
+import { openShareCardModal } from "./share-card.js";
 
-const DATA_URL = "data/content.json";
-const DAILY_URL = "data/daily.json";
-const HELP_URL = "data/help.json";
-
-/* ------------------------------------------------------------------ state */
+const DEFAULT_HEROES = [
+  "karoo-sunrise",
+  "fynbos-dawn",
+  "highveld-clearing",
+  "sanctuary-light",
+  "drakensberg",
+  "tablemount",
+  "sunflowers",
+  "springbok",
+];
 
 const state = {
   lang: store.getLang(),
+  theme: store.getTheme(),
+  textSize: store.getTextSize(),
   content: null,
   daily: null,
+  journeysData: null,
+  prayersData: null,
   help: null,
-  helpMode: "me",          // "me" | "someone"
-  page: "today",
-  topic: null,             // slug
-  passage: 0,              // index within topic.passages
+  credits: null,
+
+  page: "today", // today | struggles | topic | journeys | journey | prayer | breathe | mypath | help | about
+  topicSlug: null,
+  passageIdx: 0,
+  journeySlug: null,
+  journeyDay: 1,
+
+  // Struggles filters
   group: "all",
+  saOnly: false,
   query: "",
+
+  // Mood triage
+  lastMood: store.getLastMood(),
+
+  // Prayer room
+  prayerTab: "library", // library | personal | breathe
+  prayerCategory: "all", // all | saved | <catId>
+  personalPrayerFilter: "active", // active | answered
+  answeringPrayerId: null,
+
+  // My Path
+  journalFilter: "all", // all | topic
+  journalDraft: "",
+  quickJournalOpen: false,
+
+  // Help filters
+  helpMode: "me", // me | someone
+  helpTag: "all",
+  helpUrgentOnly: false,
+
+  // Persisted user data
   saved: [],
   journal: [],
-  journalDraft: "",
   positions: {},
   streak: { count: 0, last: "" },
-  dailyIndex: null,        // null = today's verse
-  overrideDismissed: false, // session-only: "next verse" during a day override
+  journeys: {},
+  prayers: [],
+  savedPrayers: [],
+
+  // Runtime
+  dailyIndex: 0,
   online: navigator.onLine,
-  hero: true,
+  comfortOpen: false,
+  deferredInstallPrompt: null,
+  speakingId: null,
 };
 
-const t = (key) => STRINGS[state.lang][key];
-const L = (obj) => obj[state.lang];
+const breatheCtrl = createBreatheController();
+let booted = false;
+let searchTimer = null;
+let toastTimer = null;
 
-/* Hero imagery.
-   One photograph per day, chosen deterministically from the date so the page
-   does not flicker between visits but still changes over the year. Only the
-   chosen image is ever requested. */
-const HEROES = ["drakensberg", "tablemount", "sunflowers", "springbok"];
-
-/* One-day override: 2026-10-16 — 1 Korintiërs 13:4-7 with the sunflower hero.
-   Verse text generated from tools/verses.py (same public-domain sources as
-   data/daily.json), not hand-typed. Date-gated, so the normal rotation of
-   daily verse + hero photo resumes automatically afterwards. */
-const DAY_OVERRIDE = "2026-10-16";
-const DAY_OVERRIDE_HERO = "sunflowers";
-const DAY_OVERRIDE_ENTRY = {
-  field: { af: "Die liefde", en: "Love" },
-  af: {
-    ref: "1 Korintiërs 13:4–7",
-    text: "Die liefde is lankmoedig en vriendelik; die liefde is nie jaloers nie; die liefde praat nie groot nie, is nie opgeblase nie, handel nie onwelvoeglik nie, soek nie sy eie belang nie, word nie verbitterd nie, reken die kwaad nie toe nie, is nie bly oor die ongeregtigheid nie, maar is bly saam met die waarheid. Dit bedek alles, glo alles, hoop alles, verdra alles.",
-  },
-  en: {
-    ref: "1 Corinthians 13:4–7",
-    text: "Love is patient, love is kind. It does not envy, it does not boast, it is not proud. It is not rude, it is not self-seeking, it is not easily angered, it keeps no account of wrongs. Love takes no pleasure in evil, but rejoices in the truth. It bears all things, believes all things, hopes all things, endures all things.",
-  },
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const t = (key) => STRINGS[state.lang]?.[key] ?? STRINGS.af[key] ?? key;
+const L = (obj) => {
+  if (!obj) return "";
+  if (typeof obj === "string") return obj;
+  return obj[state.lang] ?? obj.af ?? obj.en ?? "";
 };
+
+function esc(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function fmt(template, vars = {}) {
+  return String(template || "").replace(/\{(\w+)\}/g, (_, k) =>
+    vars[k] !== undefined ? String(vars[k]) : `{${k}}`
+  );
+}
 
 function localISODate(d = new Date()) {
   const m = String(d.getMonth() + 1).padStart(2, "0");
@@ -68,55 +110,31 @@ function localISODate(d = new Date()) {
   return `${d.getFullYear()}-${m}-${day}`;
 }
 
-function dayOverrideActive() {
-  return localISODate() === DAY_OVERRIDE;
-}
-
-/* The verse shown as "today": the override passage on the override date,
-   otherwise the rotation entry. Shared by the Today and Share screens so
-   both agree on what today's verse is. */
-function todayEntry() {
-  if (dayOverrideActive() && !state.overrideDismissed) return DAY_OVERRIDE_ENTRY;
-  return state.daily?.entries?.[state.dailyIndex ?? 0];
+function heroSlugs() {
+  const list = state.credits?.heroes;
+  return Array.isArray(list) && list.length ? list : DEFAULT_HEROES;
 }
 
 function heroForToday() {
-  if (dayOverrideActive()) return DAY_OVERRIDE_HERO;
+  const heroes = heroSlugs();
   const now = new Date();
   const start = new Date(now.getFullYear(), 0, 0);
   const day = Math.floor((now - start) / 86400000);
-  return HEROES[day % HEROES.length];
+  return heroes[((day % heroes.length) + heroes.length) % heroes.length];
 }
 
-function applyHero() {
-  const id = heroForToday();
-  const el = $(".masthead");
-  if (!el) return;
-  // Set on the masthead itself, not <html>: the CSS fallback rule keys off
-  // this element's own style attribute.
-  // Set backgroundImage directly rather than through a CSS custom property:
-  // a relative url() inside a custom property resolves against the stylesheet,
-  // not the document, which breaks the moment the CSS lives in a subfolder.
-  // Resolving against document.baseURI also keeps the GitHub Pages subpath working.
-  const webp = new URL(`assets/img/${id}.webp`, document.baseURI).href;
-  // Hero keeps the photo at full strength; the page behind the content gets a
-  // softer copy of the same image so hero and body feel like one photograph.
-  document.documentElement.style.setProperty("--page-bg", `url("${webp}")`);
-  el.style.backgroundImage = `url("${webp}")`;
-  document.documentElement.dataset.hero = id;
-  // Warm the JPEG fallback so a browser without WebP support is not left
-  // waiting on a second round trip after first paint.
-  const img = new Image();
-  img.src = new URL(`assets/img/${id}.jpg`, document.baseURI).href;
+function timeGreeting() {
+  const h = new Date().getHours();
+  if (h >= 5 && h < 12) return t("greetingMorning");
+  if (h >= 12 && h < 17) return t("greetingAfternoon");
+  if (h >= 17 && h < 22) return t("greetingEvening");
+  return t("greetingNight");
 }
 
-const $ = (sel, root = document) => root.querySelector(sel);
-const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-
-function esc(value) {
-  return String(value)
-    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+function applyComfort() {
+  document.documentElement.dataset.theme = state.theme;
+  document.documentElement.dataset.size = state.textSize;
+  document.documentElement.lang = t("htmlLang");
 }
 
 /* ------------------------------------------------------------------- boot */
@@ -128,167 +146,472 @@ async function loadJSON(url) {
 }
 
 async function boot() {
+  applyComfort();
   renderShell();
   bindGlobal();
+
   try {
-    const [content, daily, help, credits] = await Promise.all([
-      loadJSON(DATA_URL),
-      loadJSON(DAILY_URL).catch(() => ({ entries: [] })),
-      loadJSON(HELP_URL).catch(() => ({ cards: [] })),
-        loadJSON("assets/img/credits.json").catch(() => ({ images: [] })),
-    ]);
+    const [content, daily, journeysData, prayersData, help, credits] =
+      await Promise.all([
+        loadJSON("data/content.json"),
+        loadJSON("data/daily.json").catch(() => ({ entries: [] })),
+        loadJSON("data/journeys.json").catch(() => ({ journeys: [] })),
+        loadJSON("data/prayers.json").catch(() => ({
+          categories: [],
+          prayers: [],
+          breathPrayers: [],
+        })),
+        loadJSON("data/help.json").catch(() => ({ emergency: [], cards: [] })),
+        loadJSON("assets/img/credits.json").catch(() => ({
+          heroes: DEFAULT_HEROES,
+          images: [],
+        })),
+      ]);
+
     state.content = content;
     state.daily = daily;
+    state.journeysData = journeysData;
+    state.prayersData = prayersData;
     state.help = help;
     state.credits = credits;
-    Object.assign(state, store.loadSaved(content.topics.map((t) => t.slug)));
+
+    const validSlugs = (content.topics || []).map((x) => x.slug);
+    Object.assign(state, store.loadSaved(validSlugs));
+    applyComfort();
+
     state.dailyIndex = dailyIndexForToday();
     markVisit();
-    render();
-    // Read the topic out of the hash BEFORE setPage rewrites it, otherwise the
-    // deep link is erased before we can read it.
-    const deepTopic = routeTopicFromHash();
-    setPage(routeFromHash());
-    if (deepTopic) openTopic(deepTopic);
+
+    const parsed = parseHash();
+    navigateTo(parsed, { replace: true, skipScroll: true });
+    booted = true;
   } catch (err) {
     renderFatal(err);
   }
+
   registerSW();
 }
 
 /* ------------------------------------------------------------------ route */
 
-const PAGES = ["today", "struggle", "journal", "help", "share", "about"];
+function parseHash() {
+  const raw = (location.hash || "").replace(/^#\/?/, "").trim();
+  const [head, param] = raw.split("/");
+  const slug = param ? decodeURIComponent(param) : null;
 
-// The first setPage runs during boot and must not scroll: a visitor landing on
-// the site should arrive on the hero, not be scrolled past it.
-let booted = false;
-
-function routeFromHash() {
-  const id = (location.hash || "").replace(/^#\/?/, "").split("/")[0];
-  return PAGES.includes(id) ? id : "today";
+  switch (head) {
+    case "":
+    case "today":
+      return { page: "today" };
+    case "struggles":
+    case "struggle":
+      if (slug) return { page: "topic", slug };
+      return { page: "struggles" };
+    case "topic":
+      return { page: "topic", slug };
+    case "journeys":
+      return { page: "journeys" };
+    case "journey":
+      return slug ? { page: "journey", slug } : { page: "journeys" };
+    case "prayer":
+      return { page: "prayer" };
+    case "breathe":
+      return { page: "breathe" };
+    case "mypath":
+    case "journal":
+    case "share":
+      return { page: "mypath" };
+    case "help":
+      return { page: "help" };
+    case "about":
+      return { page: "about" };
+    default:
+      return { page: "today" };
+  }
 }
 
-function setPage(page, opts = {}) {
+function buildHash({ page, slug }) {
+  if (page === "topic" && slug) return `#topic/${encodeURIComponent(slug)}`;
+  if (page === "journey" && slug) return `#journey/${encodeURIComponent(slug)}`;
+  return `#${page}`;
+}
+
+function navigateTo(target, { replace = false, skipScroll = false } = {}) {
+  const prevPage = state.page;
+  const page = target.page || "today";
+
+  // Clean up timers / speech when leaving active view
+  if (prevPage !== page || (page === "prayer" && state.prayerTab !== "breathe")) {
+    breatheCtrl.destroy();
+  }
+  stopSpeaking();
+
   state.page = page;
-  // The reader is a sub-view that appears alongside the struggle page, not a
-  // page of its own, so it is shown whenever struggle is active.
-  $$(".page").forEach((el) => {
-    const isReader = el.id === "page-reader";
-    el.hidden = !(el.id === `page-${page}` || (isReader && page === "struggle"));
+  state.comfortOpen = false;
+
+  if (page === "topic") {
+    const found = state.content?.topics.find((x) => x.slug === target.slug);
+    if (found) {
+      state.topicSlug = found.slug;
+      state.passageIdx = Math.min(
+        state.positions[found.slug] ?? 0,
+        Math.max(0, found.passages.length - 1)
+      );
+      state.quickJournalOpen = false;
+    } else {
+      state.topicSlug = null;
+    }
+  } else if (page === "journey") {
+    const found = state.journeysData?.journeys?.find(
+      (j) => j.slug === target.slug
+    );
+    if (found) {
+      state.journeySlug = found.slug;
+      const done = state.journeys[found.slug] || [];
+      const nextUndone = found.days.find((d) => !done.includes(d.day));
+      state.journeyDay = nextUndone ? nextUndone.day : 1;
+    } else {
+      state.page = "journeys";
+    }
+  }
+
+  const nextHash = buildHash({
+    page: state.page,
+    slug: state.page === "topic" ? state.topicSlug : state.journeySlug,
   });
-  $$(".nav__link").forEach((el) => {
-    if (el.dataset.page === page) el.setAttribute("aria-current", "page");
-    else el.removeAttribute("aria-current");
-  });
-  const hash = opts.topic ? `#/${page}/${opts.topic}` : `#/${page}`;
-  if (location.hash !== hash) history.replaceState(null, "", hash);
+  if (location.hash !== nextHash) {
+    if (replace) history.replaceState(null, "", nextHash);
+    else history.pushState(null, "", nextHash);
+  }
 
-  // Keep the reader where they were. Force-scrolling to the top on every menu
-  // press threw away their place, which is especially jarring when moving
-  // between tabs deep in a long topic list. The position is restored *after*
-  // rendering, then clamped, so switching to a shorter page cannot leave you
-  // stranded past the end of the content.
-  const keep = window.scrollY;
-  renderPage(page);
-  // Callers that want to scroll somewhere specific (opening a topic) opt out.
-  if (opts.keepScroll === false) return;
-  if (!booted) { booted = true; return; }
+  renderHeaderState();
+  renderVisiblePage();
 
-  // Where the real content starts, just below the full-height hero.
-  const hero = $(".masthead");
-  const contentTop = hero ? hero.getBoundingClientRect().bottom + window.scrollY : 0;
-
-  requestAnimationFrame(() => {
-    const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    // If the reader was still sitting on the hero, preserving that position
-    // would leave them staring at the same picture while the page silently
-    // changed underneath. Move them to the content instead, so the action
-    // visibly does something. Further down the page, keep their place.
-    const target = keep < contentTop - 8 ? contentTop : keep;
-    window.scrollTo({ top: Math.min(target, max), behavior: "auto" });
-  });
-}
-
-function routeTopicFromHash() {
-  const parts = (location.hash || "").replace(/^#\/?/, "").split("/");
-  return PAGES.includes(parts[0]) && parts[1] ? parts[1] : null;
+  if (!skipScroll && booted) {
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+  if (booted) {
+    requestAnimationFrame(() => {
+      const heading = $(`#page-${state.page} h1, #page-${state.page} h2`);
+      if (heading) {
+        heading.setAttribute("tabindex", "-1");
+        heading.focus({ preventScroll: true });
+      }
+    });
+  }
 }
 
 /* ----------------------------------------------------------------- render */
 
-function render() {
-  document.documentElement.lang = t("htmlLang");
-  renderNav();
-  renderMast();
-  renderToday();
-  renderStruggle();
-  renderReader();
-  renderJournal();
-  renderHelp();
-  renderShare();
-  renderAbout();
+function renderAll() {
+  applyComfort();
+  renderShellText();
+  renderHeaderState();
+  renderVisiblePage();
   renderFooter();
-  applyHero();
 }
 
-function renderPage(page) {
-  ({
-    today: renderToday,
-    struggle: renderStruggle,
-    journal: renderJournal,
-    help: renderHelp,
-    share: renderShare,
-    about: renderAbout,
-  })[page]?.();
-  if (page === "struggle" && state.topic) renderReader();
-}
-
-/* -------------------------------------------------------------------- nav */
-
-// The language switch is a sibling of #nav-inner, not a child: renderNav
-// replaces #nav-inner's contents on every repaint, which would otherwise
-// delete the switcher along with the links.
-function renderNav() {
-  const items = [["today", t("navToday")], ["struggle", t("navStruggle")], ["journal", t("navJournal")], ["help", t("navHelp")], ["share", t("navShare")], ["about", t("navAbout")]];
-  $("#nav-inner").innerHTML = items
-    .map(([id, label]) => `<a class="nav__link" href="#/${id}" data-page="${id}">${esc(label)}</a>`)
-    .join("");
-  // The hero switcher carries the label too, since it may be the first control
-  // a visitor sees and "AF / EN" alone is not self-explanatory.
-  const langButtons = ["af", "en"]
-    .map((code) => `<button type="button" data-lang="${code}" aria-pressed="${state.lang === code}" lang="${code}">${code.toUpperCase()}</button>`)
-    .join("");
-  $("#lang-switch").innerHTML = langButtons;
-  const heroLang = $("#hero-lang");
-  if (heroLang) {
-    heroLang.innerHTML =
-      `<span class="langswitch__label">${esc(state.lang === "af" ? "Lees in" : "Read in")}</span>` + langButtons;
-  }
-  $("#offline-badge").hidden = state.online;
-  $("#offline-badge").textContent = t("offlineBadge");
-  $$(".nav__link").forEach((el) => {
-    if (el.dataset.page === state.page) el.setAttribute("aria-current", "page");
+function renderVisiblePage() {
+  $$(".page").forEach((el) => {
+    el.hidden = el.id !== `page-${state.page}`;
   });
+
+  const renderers = {
+    today: renderToday,
+    struggles: renderStruggles,
+    topic: renderTopic,
+    journeys: renderJourneys,
+    journey: renderJourneyReader,
+    prayer: renderPrayerRoom,
+    breathe: renderBreathePage,
+    mypath: renderMyPath,
+    help: renderHelp,
+    about: renderAbout,
+  };
+  renderers[state.page]?.();
 }
 
-function renderMast() {
-  $("#brand-name").textContent = t("brand");
-  $("#brand-tag").textContent = t("tagline");
-  $("#mast-eyebrow").textContent = t("mastEyebrow");
-  $("#mast-tag").textContent = t("mastTag");
-  const cta = $("#hero-cta");
-  if (cta) cta.textContent = t("tellMeWhat");
-  const help = $("#hero-help");
-  if (help) help.textContent = t("helpHeading");
+function renderShell() {
+  document.getElementById("app").innerHTML = `
+    <a class="skip-link" href="#main">${esc(t("skipToContent"))}</a>
+
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a class="brand-link" href="#today" data-route="today">
+          <img class="brand-link__mark" src="assets/icon.svg" alt="" width="28" height="28">
+          <span class="brand-link__text" id="brand-title">${esc(t("brand"))}</span>
+        </a>
+
+        <nav class="nav__inner" id="top-nav" aria-label="${esc(t("navAriaLabel"))}"></nav>
+
+        <div class="header-actions">
+          <span class="offline-pill" id="offline-pill" hidden>${esc(t("offlineBadge"))}</span>
+          <div class="langswitch" id="header-lang" role="group" aria-label="${esc(t("comfortLang"))}"></div>
+
+          <div class="comfort-wrap">
+            <button type="button" class="comfort-trigger" id="comfort-trigger"
+                    aria-expanded="false" aria-controls="comfort-popover"
+                    aria-label="${esc(t("comfortBtn"))}">
+              <span aria-hidden="true">Aa</span>
+            </button>
+            <div class="comfort-popover" id="comfort-popover" hidden></div>
+          </div>
+
+          <a class="crisis-pill" href="#help" data-route="help" id="crisis-pill">${esc(t("crisisPill"))}</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div class="wrap">
+        <section class="page" id="page-today"></section>
+        <section class="page" id="page-struggles" hidden></section>
+        <section class="page" id="page-topic" hidden></section>
+        <section class="page" id="page-journeys" hidden></section>
+        <section class="page" id="page-journey" hidden></section>
+        <section class="page" id="page-prayer" hidden></section>
+        <section class="page" id="page-breathe" hidden></section>
+        <section class="page" id="page-mypath" hidden></section>
+        <section class="page" id="page-help" hidden></section>
+        <section class="page" id="page-about" hidden></section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <div>
+          <p class="footer__note" id="footer-note"></p>
+          <p class="muted" style="margin:.45rem 0 0" id="footer-rights"></p>
+        </div>
+        <div>
+          <div class="footer__links" id="footer-links"></div>
+          <p class="footer__credit">
+            <span id="footer-credit-label"></span>
+            <a href="${esc(CREATOR.url)}" target="_blank" rel="noopener">${esc(CREATOR.name)}</a>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <nav class="bottom-nav" id="bottom-nav" aria-label="${esc(t("navMobileAriaLabel"))}"></nav>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  `;
+
+  renderShellText();
+  renderFooter();
+}
+
+function renderShellText() {
+  const skip = $(".skip-link");
+  if (skip) skip.textContent = t("skipToContent");
+  const brand = $("#brand-title");
+  if (brand) brand.textContent = t("brand");
+  const crisis = $("#crisis-pill");
+  if (crisis) crisis.textContent = t("crisisPill");
   document.title = `${t("brand")} — ${t("tagline")}`;
+}
+
+function renderHeaderState() {
+  const navItems = [
+    ["today", t("navToday")],
+    ["struggles", t("navStruggle")],
+    ["journeys", t("navJourneys")],
+    ["prayer", t("navPrayer")],
+    ["breathe", t("navBreathe")],
+    ["mypath", t("navMyPath")],
+    ["help", t("navHelp")],
+    ["about", t("navAbout")],
+  ];
+
+  const activeNav =
+    state.page === "topic"
+      ? "struggles"
+      : state.page === "journey"
+      ? "journeys"
+      : state.page;
+
+  const topNav = $("#top-nav");
+  if (topNav) {
+    topNav.setAttribute("aria-label", t("navAriaLabel"));
+    topNav.innerHTML = navItems
+      .map(
+        ([id, label]) =>
+          `<a class="nav__link" href="#${id}" data-route="${id}"${
+            activeNav === id ? ' aria-current="page"' : ""
+          }>${esc(label)}</a>`
+      )
+      .join("");
+  }
+
+  const headerLang = $("#header-lang");
+  if (headerLang) {
+    headerLang.innerHTML = ["af", "en"]
+      .map(
+        (code) =>
+          `<button type="button" data-lang="${code}" aria-pressed="${
+            state.lang === code
+          }" lang="${code}">${code.toUpperCase()}</button>`
+      )
+      .join("");
+  }
+
+  const offlinePill = $("#offline-pill");
+  if (offlinePill) {
+    offlinePill.hidden = state.online;
+    offlinePill.textContent = t("offlineBadge");
+  }
+
+  const crisis = $("#crisis-pill");
+  if (crisis) {
+    if (state.page === "help") crisis.setAttribute("aria-current", "page");
+    else crisis.removeAttribute("aria-current");
+  }
+
+  renderComfortPopover();
+  renderBottomNav(activeNav);
+}
+
+function renderComfortPopover() {
+  const trigger = $("#comfort-trigger");
+  const pop = $("#comfort-popover");
+  if (!trigger || !pop) return;
+
+  trigger.setAttribute("aria-expanded", String(state.comfortOpen));
+  trigger.setAttribute("aria-label", t("comfortBtn"));
+  pop.hidden = !state.comfortOpen;
+
+  const themes = [
+    ["auto", t("themeAuto")],
+    ["light", t("themeLight")],
+    ["dark", t("themeDark")],
+    ["sepia", t("themeSepia")],
+  ];
+  const sizes = [
+    ["sm", t("sizeSm")],
+    ["md", t("sizeMd")],
+    ["lg", t("sizeLg")],
+  ];
+
+  pop.innerHTML = `
+    <p class="comfort-popover__title">${esc(t("comfortTitle"))}</p>
+
+    <div class="comfort-group">
+      <span class="comfort-group__label">${esc(t("comfortTheme"))}</span>
+      <div class="seg-control" role="group" aria-label="${esc(t("comfortTheme"))}">
+        ${themes
+          .map(
+            ([id, label]) => `
+          <button type="button" class="seg-btn" data-set-theme="${id}" aria-pressed="${
+              state.theme === id
+            }">
+            <span class="theme-dot theme-dot--${id}" aria-hidden="true"></span>
+            <span>${esc(label)}</span>
+          </button>`
+          )
+          .join("")}
+      </div>
+    </div>
+
+    <div class="comfort-group">
+      <span class="comfort-group__label">${esc(t("comfortTextSize"))}</span>
+      <div class="seg-control" role="group" aria-label="${esc(t("comfortTextSize"))}">
+        ${sizes
+          .map(
+            ([id, label]) => `
+          <button type="button" class="seg-btn" data-set-size="${id}" aria-pressed="${
+              state.textSize === id
+            }">${esc(label)}</button>`
+          )
+          .join("")}
+      </div>
+    </div>
+
+    <div class="comfort-group">
+      <span class="comfort-group__label">${esc(t("comfortLang"))}</span>
+      <div class="seg-control" role="group" aria-label="${esc(t("comfortLang"))}">
+        <button type="button" class="seg-btn" data-lang="af" aria-pressed="${
+          state.lang === "af"
+        }">${esc(t("langLabelAf"))}</button>
+        <button type="button" class="seg-btn" data-lang="en" aria-pressed="${
+          state.lang === "en"
+        }">${esc(t("langLabelEn"))}</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderBottomNav(activeNav) {
+  const nav = $("#bottom-nav");
+  if (!nav) return;
+  nav.setAttribute("aria-label", t("navMobileAriaLabel"));
+
+  const items = [
+    [
+      "today",
+      t("navToday"),
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>`,
+    ],
+    [
+      "struggles",
+      t("navStruggle"),
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+    ],
+    [
+      "journeys",
+      t("navJourneys"),
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="15 9 13 13 9 15 11 11 15 9"/></svg>`,
+    ],
+    [
+      "prayer",
+      t("navPrayer"),
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-4.5-9-9.5A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9 5.5c-2 5-9 9.5-9 9.5z"/></svg>`,
+    ],
+    [
+      "mypath",
+      t("navMyPath"),
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+    ],
+  ];
+
+  nav.innerHTML = items
+    .map(
+      ([id, label, icon]) => `
+      <a class="bottom-nav__item" href="#${id}" data-route="${id}"${
+        activeNav === id ? ' aria-current="page"' : ""
+      }>
+        ${icon}
+        <span>${esc(label)}</span>
+      </a>`
+    )
+    .join("");
+}
+
+function renderFooter() {
+  const note = $("#footer-note");
+  if (note) note.textContent = t("footerNote");
+  const rights = $("#footer-rights");
+  if (rights) rights.textContent = t("rights");
+  const label = $("#footer-credit-label");
+  if (label) label.textContent = `${L(CREATOR.label)} `;
+  const links = $("#footer-links");
+  if (links) {
+    links.innerHTML = `
+      <a href="#breathe" data-route="breathe">${esc(t("navBreathe"))}</a>
+      <a href="#help" data-route="help">${esc(t("navHelp"))}</a>
+      <a href="#about" data-route="about">${esc(t("navAbout"))}</a>
+    `;
+  }
 }
 
 /* ------------------------------------------------------------------ today */
 
 function dailyIndexForToday() {
   const now = new Date();
-  const day = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(now.getFullYear(), 0, 1)) / 86400000);
+  const day = Math.floor(
+    (Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) -
+      Date.UTC(now.getFullYear(), 0, 1)) /
+      86400000
+  );
   const total = state.daily?.entries?.length || 0;
   return total ? ((day % total) + total) % total : 0;
 }
@@ -296,111 +619,315 @@ function dailyIndexForToday() {
 function markVisit() {
   const today = localISODate();
   if (state.streak.last === today) return;
-  const previous = new Date();
-  previous.setDate(previous.getDate() - 1);
-  const yesterday = localISODate(previous);
-  state.streak = { count: state.streak.last === yesterday ? state.streak.count + 1 : 1, last: today };
+  const prev = new Date();
+  prev.setDate(prev.getDate() - 1);
+  const yesterday = localISODate(prev);
+  state.streak = {
+    count: state.streak.last === yesterday ? state.streak.count + 1 : 1,
+    last: today,
+  };
   store.saveStreak(state.streak);
 }
 
-function renderToday() {
-  const host = $("#page-today");
-  if (!state.content) return;
-
-  const entry = todayEntry();
-  const streak = state.streak.count > 1
-    ? `${t("streak")}: ${state.streak.count} ${t("dayOf")}`
-    : "";
-
-  host.innerHTML = `
-    <div class="hero">
-      <p class="eyebrow">${esc(t("todayVerseFor"))}</p>
-      <p class="measure" style="margin-inline:auto">${esc(t("todayIntro"))}</p>
-    </div>
-
-    <div class="card measure" style="margin-inline:auto">
-      ${entry ? verseBlock(entry, { showOther: true }) : `<p class="muted">${esc(t("searchNone"))}</p>`}
-      <div class="btn-row" style="margin-top:1.25rem">
-        <button class="btn btn--primary" id="daily-next">${esc(t("nextVerse"))}</button>
-        <button class="btn" id="daily-reset">${esc(t("backToToday"))}</button>
-        <button class="btn" id="daily-struggle">${esc(t("tellMeWhat"))}</button>
-      </div>
-      ${streak ? `<p class="muted" style="margin:.9rem 0 0">${esc(streak)}</p>` : ""}
-    </div>
-
-    <div class="card measure" style="margin-inline:auto;margin-top:1.25rem;border-color:var(--danger);border-left-width:3px">
-      <p style="margin:0"><strong>${esc(t("helpIntro"))}</strong></p>
-      <div class="btn-row" style="margin-top:.9rem">
-        <button class="btn" data-page="help">${esc(t("helpHeading"))}</button>
-      </div>
-    </div>
-  `;
+function todayEntry() {
+  const entries = state.daily?.entries || [];
+  if (!entries.length) return null;
+  return entries[state.dailyIndex % entries.length] || entries[0];
 }
 
 function verseBlock(entry, { showOther = false } = {}) {
   const primary = L(entry);
   const otherLang = state.lang === "af" ? "en" : "af";
   const other = entry[otherLang];
-  const otherLabel = otherLang === "af" ? "Afrikaans" : "English";
+  const otherLabel = otherLang === "af" ? "Afrikaans (1953)" : "English (BSB)";
   return `
     <div class="verse">
       ${entry.field ? `<span class="verse__field">${esc(L(entry.field))}</span>` : ""}
       <span class="verse__ref">${esc(primary.ref)}</span>
       <p class="verse__text">${esc(primary.text)}</p>
-      ${showOther && other ? `
-        <div class="verse__alt">
-          <span class="verse__ref" lang="${otherLang}">${esc(other.ref)} · ${otherLabel}</span>
-          <p class="verse__text" lang="${otherLang}">${esc(other.text)}</p>
-        </div>` : ""}
+      ${
+        showOther && other
+          ? `<div class="verse__alt">
+               <span class="verse__ref" lang="${otherLang}">${esc(other.ref)} · ${otherLabel}</span>
+               <p class="verse__text" lang="${otherLang}">${esc(other.text)}</p>
+             </div>`
+          : ""
+      }
     </div>`;
 }
 
-/* --------------------------------------------------------------- struggle */
+function renderToday() {
+  const host = $("#page-today");
+  if (!host || !state.content) return;
+
+  const heroId = heroForToday();
+  const entry = todayEntry();
+  const defaultDailyIdx = dailyIndexForToday();
+  const browsingOtherVerse = state.dailyIndex !== defaultDailyIdx;
+
+  const moods = state.content.moods || [];
+  const saTopics = (state.content.topics || [])
+    .filter((x) => x.saContext)
+    .slice(0, 4);
+  const featuredJourneys = (state.journeysData?.journeys || []).slice(0, 3);
+  const speechAvailable = "speechSynthesis" in window;
+
+  host.innerHTML = `
+    <section class="today-hero">
+      <picture class="today-hero__media">
+        <source srcset="assets/img/${esc(heroId)}.webp" type="image/webp">
+        <img src="assets/img/${esc(heroId)}.jpg" alt="" decoding="async">
+      </picture>
+      <div class="today-hero__inner">
+        <div class="today-hero__copy">
+          <p class="today-hero__greeting">${esc(timeGreeting())} · ${esc(t("mastEyebrow"))}</p>
+          <h1>${esc(t("brand"))}</h1>
+          <p class="today-hero__tag">${esc(t("mastTag"))}</p>
+        </div>
+        <div class="today-hero__actions">
+          <a class="btn btn--hero" href="#struggles" data-route="struggles">${esc(t("tellMeWhat"))}</a>
+          <a class="btn btn--hero" href="#breathe" data-route="breathe">${esc(t("navBreathe"))}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="daily-card" aria-labelledby="daily-verse-heading">
+      <div class="daily-card__top">
+        <p class="eyebrow" id="daily-verse-heading" style="margin:0">${esc(t("todayVerseFor"))}</p>
+        ${
+          state.streak.count >= 1
+            ? `<span class="streak-pill">${esc(t("streak"))}: ${state.streak.count} ${esc(
+                state.streak.count === 1 ? t("dayOf") : t("daysLabel")
+              )}</span>`
+            : ""
+        }
+      </div>
+
+      ${entry ? verseBlock(entry, { showOther: true }) : `<p class="muted">${esc(t("searchNone"))}</p>`}
+
+      ${
+        entry
+          ? `<div class="btn-row" style="margin-top:1rem">
+              <button type="button" class="btn btn--primary" id="daily-share-card">${esc(t("shareCardBtn"))}</button>
+              <button type="button" class="btn" id="daily-copy">${esc(t("copyVerse"))}</button>
+              ${
+                speechAvailable
+                  ? `<button type="button" class="btn" data-speak-text="${esc(L(entry).text)}" data-speak-id="daily">${esc(
+                      state.speakingId === "daily" ? t("stopReading") : t("readAloud")
+                    )}</button>`
+                  : ""
+              }
+              <button type="button" class="btn" id="daily-next">${esc(t("nextVerse"))}</button>
+              ${
+                browsingOtherVerse
+                  ? `<button type="button" class="btn btn--quiet" id="daily-reset">${esc(t("backToToday"))}</button>`
+                  : ""
+              }
+            </div>`
+          : ""
+      }
+    </section>
+
+    <section class="section-block" aria-labelledby="mood-heading">
+      <div class="section-head">
+        <h2 id="mood-heading">${esc(t("moodHeading"))}</h2>
+        ${
+          state.lastMood
+            ? `<button type="button" class="btn btn--quiet btn--sm" id="mood-clear">${esc(t("moodClear"))}</button>`
+            : ""
+        }
+        <p class="section-head__sub">${esc(t("moodIntro"))}</p>
+      </div>
+      <div class="mood-grid">
+        ${moods
+          .map(
+            (m) => `
+          <button type="button" class="mood-btn" data-mood="${esc(m.id)}" aria-pressed="${
+              state.lastMood === m.id
+            }">
+            <span class="mood-btn__title">${esc(L(m))}</span>
+            ${m.desc ? `<span class="mood-btn__desc">${esc(L(m.desc))}</span>` : ""}
+          </button>`
+          )
+          .join("")}
+      </div>
+      <div class="mood-panel" id="mood-panel" ${state.lastMood ? "" : "hidden"}>
+        ${state.lastMood ? renderMoodPanelHTML(state.lastMood) : ""}
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="sa-spotlight-heading">
+      <div class="section-head">
+        <h2 id="sa-spotlight-heading">${esc(t("saSpotlightHeading"))}</h2>
+        <a class="btn btn--quiet btn--sm" href="#struggles" data-route="struggles">${esc(t("viewAllStruggles"))} →</a>
+        <p class="section-head__sub">${esc(t("saSpotlightIntro"))}</p>
+      </div>
+      <div class="spotlight-grid">
+        ${saTopics.map((topic) => topicCard(topic)).join("")}
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="journeys-preview-heading">
+      <div class="section-head">
+        <h2 id="journeys-preview-heading">${esc(t("journeysPreviewHeading"))}</h2>
+        <a class="btn btn--quiet btn--sm" href="#journeys" data-route="journeys">${esc(t("viewAllJourneys"))} →</a>
+        <p class="section-head__sub">${esc(t("journeysPreviewIntro"))}</p>
+      </div>
+      <div class="journey-grid">
+        ${featuredJourneys.map((j) => journeyCardHTML(j)).join("")}
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="sanctuary-promo">
+        <div class="sanctuary-promo__copy">
+          <h2 style="margin-bottom:.35rem">${esc(t("breatheCardHeading"))}</h2>
+          <p class="muted" style="margin:0">${esc(t("breatheCardIntro"))}</p>
+        </div>
+        <a class="btn btn--primary" href="#breathe" data-route="breathe">${esc(t("breatheCardCta"))}</a>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="crisis-strip">
+        <p style="margin:0;max-width:44rem"><strong>${esc(t("crisisBannerText"))}</strong></p>
+        <a class="btn btn--danger-outline" href="#help" data-route="help">${esc(t("crisisBannerCta"))}</a>
+      </div>
+    </section>
+  `;
+}
+
+function renderMoodPanelHTML(moodId) {
+  const moodObj = (state.content?.moods || []).find((m) => m.id === moodId);
+  if (!moodObj) return "";
+
+  const matchingTopics = (state.content?.topics || [])
+    .filter((tp) => Array.isArray(tp.moods) && tp.moods.includes(moodId))
+    .slice(0, 3);
+  const matchingPrayer = (state.prayersData?.prayers || []).find(
+    (p) => Array.isArray(p.moods) && p.moods.includes(moodId)
+  );
+  const matchingJourney = (state.journeysData?.journeys || []).find(
+    (j) => Array.isArray(j.moods) && j.moods.includes(moodId)
+  );
+
+  return `
+    <p class="eyebrow">${esc(L(moodObj))}</p>
+    <div class="mood-panel__grid">
+      <div>
+        <h3 style="margin-bottom:.5rem">${esc(t("moodRecommendedTopics"))}</h3>
+        ${
+          matchingTopics.length
+            ? `<div class="stack">${matchingTopics
+                .map(
+                  (tp) => `
+              <a class="topic-card" href="#topic/${esc(tp.slug)}" data-open-topic="${esc(tp.slug)}" style="text-decoration:none">
+                <span class="topic-card__name">${esc(L(tp.title))}</span>
+                <span class="topic-card__summary">${esc(L(tp.intro))}</span>
+              </a>`
+                )
+                .join("")}</div>`
+            : `<p class="muted">${esc(t("moodNoMatch"))}</p>`
+        }
+      </div>
+
+      <div class="stack">
+        ${
+          matchingPrayer
+            ? `<div>
+                <h3 style="margin-bottom:.45rem">${esc(t("moodTailoredPrayer"))}</h3>
+                <div class="mood-panel__prayer">
+                  <p style="margin:0">${esc(L(matchingPrayer.text))}</p>
+                </div>
+              </div>`
+            : ""
+        }
+        ${
+          matchingJourney
+            ? `<div class="card card--soft">
+                <p class="eyebrow">${esc(t("moodRecommendedJourney"))}</p>
+                <h3 style="margin-bottom:.35rem">${esc(L(matchingJourney.title))}</h3>
+                <p class="muted" style="margin-bottom:.85rem">${esc(L(matchingJourney.summary))}</p>
+                <a class="btn btn--primary btn--sm" href="#journey/${esc(matchingJourney.slug)}" data-open-journey="${esc(
+                  matchingJourney.slug
+                )}">${esc(t("moodStartJourney"))}</a>
+              </div>`
+            : ""
+        }
+      </div>
+    </div>
+  `;
+}
+
+/* --------------------------------------------------------------- struggles */
 
 function filteredTopics() {
-  const topics = state.content.topics;
+  const topics = state.content?.topics || [];
   const q = state.query.trim().toLowerCase();
+
   return topics.filter((topic) => {
-    // "saved" is a pseudo-group, not a real group id, so it must not be
-    // applied here -- doing so empties the list before the saved-check runs.
-    if (state.group !== "all" && state.group !== "saved" && topic.group !== state.group) return false;
+    if (state.saOnly && !topic.saContext) return false;
+    if (state.group === "saved" && !state.saved.includes(topic.slug)) return false;
+    if (state.group !== "all" && state.group !== "saved" && topic.group !== state.group) {
+      return false;
+    }
     if (!q) return true;
-    // Match in BOTH languages regardless of the interface language: someone
-    // reading in Afrikaans still searches "debt", and vice versa. On a
-    // bilingual site, searching one language only is a dead end.
+
     const hay = [
-      topic.title.af, topic.title.en,
-      topic.intro.af, topic.intro.en,
-      ...topic.passages.flatMap((p) => [
-        p.af.ref, p.af.text, p.en.ref, p.en.text,
-        p.field.af, p.field.en,
+      topic.title?.af,
+      topic.title?.en,
+      topic.intro?.af,
+      topic.intro?.en,
+      topic.saContext?.af,
+      topic.saContext?.en,
+      ...(topic.moods || []),
+      ...(topic.passages || []).flatMap((p) => [
+        p.af?.ref,
+        p.af?.text,
+        p.en?.ref,
+        p.en?.text,
+        p.field?.af,
+        p.field?.en,
       ]),
-    ].join(" ").toLowerCase();
+    ]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
+
     return hay.includes(q);
   });
 }
 
-function renderStruggle() {
-  const host = $("#page-struggle");
-  if (!state.content) return;
+function renderStruggles() {
+  const host = $("#page-struggles");
+  if (!host || !state.content) return;
 
-  const groups = state.content.groups;
-  const list = filteredTopics();
+  const groups = state.content.groups || [];
+  const totalCount = state.content.topics?.length || 0;
 
   host.innerHTML = `
-    <div class="hero">
-      <h2>${esc(t("struggleHeading"))}</h2>
-      <p class="measure" style="margin-inline:auto">${esc(t("struggleIntro"))}</p>
+    <div class="page-head">
+      <p class="eyebrow">${esc(totalCount)} ${esc(t("topicsCount"))}</p>
+      <h1>${esc(t("struggleHeading"))}</h1>
+      <p>${esc(t("struggleIntro"))}</p>
     </div>
 
-    <div class="card" style="margin-bottom:1.5rem">
+    <div class="search-panel">
       <label class="field__label" for="topic-search">${esc(t("searchLabel"))}</label>
       <input class="search" id="topic-search" type="search" autocomplete="off"
              placeholder="${esc(t("searchPlaceholder"))}" value="${esc(state.query)}">
-      <div class="chips" style="margin-top:1rem" role="group">
-        <button class="chip" data-group="all" aria-pressed="${state.group === "all"}">${esc(t("filterAll"))}</button>
-        <button class="chip" data-group="saved" aria-pressed="${state.group === "saved"}">${esc(t("filterSaved"))}</button>
-        ${groups.map((g) => `<button class="chip" data-group="${esc(g.id)}" aria-pressed="${state.group === g.id}">${esc(L(g))}</button>`).join("")}
+      <div class="chips" style="margin-top:.9rem;margin-bottom:0" role="group" aria-label="${esc(t("filterAll"))}">
+        <button type="button" class="chip" data-group="all" aria-pressed="${state.group === "all"}">${esc(t("filterAll"))}</button>
+        <button type="button" class="chip" data-group="saved" aria-pressed="${state.group === "saved"}">${esc(t("filterSaved"))}</button>
+        <button type="button" class="chip chip--sa" id="toggle-sa-only" aria-pressed="${state.saOnly}">${esc(t("saFocusFilter"))}</button>
+        ${groups
+          .map(
+            (g) =>
+              `<button type="button" class="chip" data-group="${esc(g.id)}" aria-pressed="${
+                state.group === g.id
+              }">${esc(L(g))}</button>`
+          )
+          .join("")}
       </div>
     </div>
 
@@ -412,19 +939,15 @@ function renderStruggle() {
 
 function renderTopicResults() {
   const host = $("#topic-results");
-  if (!host) return;
+  if (!host || !state.content) return;
 
-  let list = filteredTopics();
-  if (state.group === "saved") list = list.filter((x) => state.saved.includes(x.slug));
-
+  const list = filteredTopics();
   if (!list.length) {
     host.innerHTML = `<p class="muted center" style="padding:2rem 0">${esc(t("searchNone"))}</p>`;
     return;
   }
 
-  // When no group filter is active, show topics under their group headings so
-  // the library reads as a map rather than one long undifferentiated list.
-  if (state.group === "all" && !state.query) {
+  if (state.group === "all" && !state.query.trim() && !state.saOnly) {
     host.innerHTML = state.content.groups
       .map((group) => {
         const topics = list.filter((x) => x.group === group.id);
@@ -447,616 +970,1666 @@ function renderTopicResults() {
 
 function topicCard(topic) {
   const isSaved = state.saved.includes(topic.slug);
+  const groupObj = state.content.groups.find((g) => g.id === topic.group);
   return `
-    <button class="topic-card" data-topic="${esc(topic.slug)}" aria-pressed="${state.topic === topic.slug}">
-      <span class="topic-card__name">${isSaved ? "★ " : ""}${esc(L(topic.title))}</span>
-      <span class="topic-card__meta">${esc(L(state.content.groups.find((g) => g.id === topic.group)))} · ${topic.passages.length}</span>
-    </button>`;
+    <a class="topic-card" href="#topic/${esc(topic.slug)}" data-open-topic="${esc(topic.slug)}"
+       style="text-decoration:none" aria-pressed="${state.topicSlug === topic.slug}">
+      <div class="topic-card__top">
+        <span class="topic-card__name">${isSaved ? "★ " : ""}${esc(L(topic.title))}</span>
+        ${topic.saContext ? `<span class="badge badge--sa">${esc(t("saFocusBadge"))}</span>` : ""}
+      </div>
+      <span class="topic-card__summary">${esc(L(topic.intro))}</span>
+      <span class="topic-card__meta">${esc(L(groupObj))} · ${topic.passages.length} ${esc(t("passagesLabel"))}</span>
+    </a>`;
 }
 
-/* ----------------------------------------------------------------- reader */
+/* ------------------------------------------------------------------- topic */
 
-function renderReader() {
-  const host = $("#page-reader");
-  if (!host || !state.content || !state.topic) return;
-  const topic = state.content.topics.find((x) => x.slug === state.topic);
-  if (!topic) return;
+function renderTopic() {
+  const host = $("#page-topic");
+  if (!host || !state.content) return;
 
-  if (state.passage >= topic.passages.length) state.passage = 0;
-  const passage = topic.passages[state.passage];
+  const topic = state.content.topics.find((x) => x.slug === state.topicSlug);
+  if (!topic) {
+    host.innerHTML = `
+      <div class="card measure--center center">
+        <h2>${esc(t("noTopicSelected"))}</h2>
+        <div class="btn-row" style="justify-content:center;margin-top:1rem">
+          <a class="btn btn--primary" href="#struggles" data-route="struggles">${esc(t("browseTopics"))}</a>
+        </div>
+      </div>`;
+    return;
+  }
+
+  if (state.passageIdx >= topic.passages.length) state.passageIdx = 0;
+  const passage = topic.passages[state.passageIdx];
   const isSaved = state.saved.includes(topic.slug);
-  const otherLang = state.lang === "af" ? "en" : "af";
+  const groupObj = state.content.groups.find((g) => g.id === topic.group);
+  const pastoral = L(topic.pastoral);
+  const speechAvailable = "speechSynthesis" in window;
+  const speakKey = `topic-${topic.slug}-${state.passageIdx}`;
+
+  // Related topics: same group or overlapping moods
+  const related = (state.content.topics || [])
+    .filter((other) => other.slug !== topic.slug)
+    .map((other) => {
+      let score = other.group === topic.group ? 2 : 0;
+      if (Array.isArray(topic.moods) && Array.isArray(other.moods)) {
+        score += other.moods.filter((m) => topic.moods.includes(m)).length;
+      }
+      return { other, score };
+    })
+    .filter((item) => item.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map((item) => item.other);
+
+  // Contextual SA helplines matching topic.helpTags
+  const helpTags = topic.helpTags || [];
+  const contextualHelp = helpTags.length
+    ? (state.help?.cards || [])
+        .filter((c) => Array.isArray(c.tags) && c.tags.some((tag) => helpTags.includes(tag)))
+        .slice(0, 3)
+    : [];
 
   host.innerHTML = `
-    <article class="card">
-      <header class="reader__head">
-        <p class="eyebrow">${esc(L(state.content.groups.find((g) => g.id === topic.group)))}</p>
-        <h2>${esc(L(topic.title))}</h2>
-        <p class="muted">${esc(L(topic.intro))}</p>
-      </header>
-
-      ${verseBlock(passage, { showOther: true })}
-
-      <section class="reader__section">
-        <h3>${esc(t("whatSays"))}</h3>
-        <p>${esc(L(topic.pastoral).reflect)}</p>
-      </section>
-
-      <section class="reader__section">
-        <h3>${esc(t("prayer"))}</h3>
-        <div class="prayer-box"><p style="margin:0">${esc(L(topic.pastoral).prayer)}</p></div>
-      </section>
-
-      <section class="reader__section reader__section--step">
-        <h3>${esc(t("step"))}</h3>
-        <div class="step-box"><p style="margin:0">${esc(L(topic.pastoral).step)}</p></div>
-      </section>
-
-      <div class="btn-row" style="margin-top:1.5rem">
-        ${state.lang === "en" ? `<button class="btn" data-speak="en">${esc(t("readAloud"))}</button>` : ""}
-        <button class="btn" data-alt="${esc(otherLang)}">${esc(t("showOther"))}</button>
-        <button class="btn" id="toggle-saved" data-topic="${esc(topic.slug)}">${esc(isSaved ? t("savedTopic") : t("saveTopic"))}</button>
-        <button class="btn" data-journal="${esc(topic.slug)}">${esc(t("writeHere"))}</button>
+    <div class="measure--center">
+      <div style="margin-bottom:1rem">
+        <a class="btn btn--quiet btn--sm" href="#struggles" data-route="struggles">← ${esc(t("browseTopics"))}</a>
       </div>
 
-      <nav class="pager">
-        <button class="btn" id="prev-passage" ${topic.passages.length < 2 ? "disabled" : ""}>${esc(t("prev"))}</button>
-        <span class="pager__pos">${state.passage + 1} ${esc(t("verseOf"))} ${topic.passages.length}</span>
-        <button class="btn" id="next-passage" ${topic.passages.length < 2 ? "disabled" : ""}>${esc(t("next"))}</button>
-      </nav>
-    </article>
+      <article class="card reader">
+        <header class="reader__head">
+          <div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.4rem">
+            <p class="eyebrow" style="margin:0">${esc(L(groupObj))}</p>
+            ${topic.saContext ? `<span class="badge badge--sa">${esc(t("saFocusBadge"))}</span>` : ""}
+          </div>
+          <h1>${esc(L(topic.title))}</h1>
+          <p class="muted" style="font-size:1rem;margin:0">${esc(L(topic.intro))}</p>
+          ${
+            topic.saContext
+              ? `<div class="sa-context-box">
+                   <strong>${esc(t("saContextHeading"))}:</strong> ${esc(L(topic.saContext))}
+                 </div>`
+              : ""
+          }
+        </header>
+
+        ${
+          topic.passages.length > 1
+            ? `<div class="passage-tabs" role="tablist" aria-label="${esc(t("passagesLabel"))}">
+                ${topic.passages
+                  .map(
+                    (p, idx) => `
+                  <button type="button" class="passage-tab" data-passage-idx="${idx}"
+                          aria-selected="${idx === state.passageIdx}">
+                    ${esc(L(p).ref)}
+                  </button>`
+                  )
+                  .join("")}
+              </div>`
+            : ""
+        }
+
+        ${verseBlock(passage, { showOther: true })}
+
+        <div class="btn-row" style="margin-top:.85rem">
+          <button type="button" class="btn btn--primary btn--sm" id="topic-share-card">${esc(t("shareCardBtn"))}</button>
+          <button type="button" class="btn btn--sm" id="topic-copy-verse">${esc(t("copyVerse"))}</button>
+          ${
+            speechAvailable
+              ? `<button type="button" class="btn btn--sm" data-speak-text="${esc(L(passage).text)}" data-speak-id="${esc(speakKey)}">${esc(
+                  state.speakingId === speakKey ? t("stopReading") : t("readAloud")
+                )}</button>`
+              : ""
+          }
+          <button type="button" class="btn btn--sm" id="toggle-saved" data-topic="${esc(topic.slug)}" aria-pressed="${isSaved}">
+            ${isSaved ? "★ " : "☆ "}${esc(isSaved ? t("savedTopic") : t("saveTopic"))}
+          </button>
+          <button type="button" class="btn btn--soft btn--sm" id="toggle-quick-journal">
+            ${esc(t("writeHere"))}
+          </button>
+        </div>
+
+        <div class="inline-journal" id="inline-journal" ${state.quickJournalOpen ? "" : "hidden"}>
+          <label class="field__label" for="quick-journal-input">${esc(t("quickJournalHeading"))}</label>
+          <div class="field" style="margin-bottom:.65rem">
+            <textarea id="quick-journal-input" style="min-height:6.5rem"
+                      placeholder="${esc(t("quickJournalPlaceholder"))}"></textarea>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn--primary btn--sm" id="quick-journal-save">${esc(t("quickJournalSave"))}</button>
+          </div>
+        </div>
+
+        <section class="reader__section">
+          <h3>${esc(t("whatSays"))}</h3>
+          <p>${esc(pastoral.reflect)}</p>
+        </section>
+
+        <section class="reader__section">
+          <h3>${esc(t("prayer"))}</h3>
+          <div class="prayer-box"><p style="margin:0">${esc(pastoral.prayer)}</p></div>
+        </section>
+
+        <section class="reader__section reader__section--step">
+          <h3>${esc(t("step"))}</h3>
+          <div class="step-box"><p style="margin:0">${esc(pastoral.step)}</p></div>
+        </section>
+
+        ${
+          topic.passages.length > 1
+            ? `<nav class="pager" aria-label="${esc(t("passagesLabel"))}">
+                <button type="button" class="btn" id="prev-passage">${esc(t("prev"))}</button>
+                <span class="pager__pos">${state.passageIdx + 1} ${esc(t("verseOf"))} ${topic.passages.length}</span>
+                <button type="button" class="btn" id="next-passage">${esc(t("next"))}</button>
+              </nav>`
+            : ""
+        }
+      </article>
+
+      ${
+        contextualHelp.length
+          ? `<section class="help-strip" aria-labelledby="topic-help-heading">
+               <div class="section-head" style="margin-bottom:.75rem">
+                 <h3 id="topic-help-heading" style="margin:0">${esc(t("stepHelp"))}</h3>
+                 <a class="btn btn--quiet btn--sm" href="#help" data-route="help">${esc(t("crisisBannerCta"))} →</a>
+               </div>
+               <div class="help-list">
+                 ${contextualHelp.map((c) => helpCardHTML(c, { compact: true })).join("")}
+               </div>
+             </section>`
+          : ""
+      }
+
+      ${
+        related.length
+          ? `<section class="related-topics" aria-labelledby="related-heading">
+               <h3 id="related-heading" style="margin-bottom:.75rem">${esc(t("relatedTopicsHeading"))}</h3>
+               <div class="related-grid">${related.map(topicCard).join("")}</div>
+             </section>`
+          : ""
+      }
+    </div>
   `;
 }
 
-function openTopic(slug, { passage = 0 } = {}) {
-  const topic = state.content?.topics.find((x) => x.slug === slug);
-  if (!topic) return;
-  state.topic = slug;
-  state.passage = state.positions[slug] ?? passage;
-  if (state.passage >= topic.passages.length) state.passage = 0;
-  // Keep the slug in the URL so a particular topic can be linked to directly.
-  setPage("struggle", { topic: slug, keepScroll: false });
-  renderTopicResults();
-  renderReader();
-  $("#page-reader")?.scrollIntoView({ behavior: "smooth", block: "start" });
+/* ---------------------------------------------------------------- journeys */
+
+function journeyCardHTML(j) {
+  const done = state.journeys[j.slug] || [];
+  const total = j.daysCount || j.days?.length || 7;
+  const pct = Math.round((done.length / total) * 100);
+  const completed = done.length >= total;
+  const cta = done.length ? t("journeyContinue") : t("journeyStart");
+
+  return `
+    <article class="journey-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem">
+        <h3 class="journey-card__title">${esc(L(j.title))}</h3>
+        ${completed ? `<span class="badge badge--answered">${esc(t("journeyCompletedBadge"))}</span>` : ""}
+      </div>
+      <p class="journey-card__summary">${esc(L(j.summary))}</p>
+      <div class="progress-meta">
+        <span>${esc(fmt(t("journeyProgress"), { done: done.length, total }))}</span>
+        <span>${pct}%</span>
+      </div>
+      <div class="progress-bar" aria-hidden="true">
+        <div class="progress-bar__fill" style="width:${pct}%"></div>
+      </div>
+      <div style="margin-top:.35rem">
+        <a class="btn btn--primary btn--sm" href="#journey/${esc(j.slug)}" data-open-journey="${esc(j.slug)}">${esc(cta)}</a>
+      </div>
+    </article>`;
 }
 
-function stepPassage(delta) {
-  const topic = state.content?.topics.find((x) => x.slug === state.topic);
-  if (!topic || topic.passages.length < 2) return;
-  state.passage = (state.passage + delta + topic.passages.length) % topic.passages.length;
-  state.positions[state.topic] = state.passage;
-  store.savePositions(state.positions);
-  renderReader();
+function renderJourneys() {
+  const host = $("#page-journeys");
+  if (!host) return;
+  const journeys = state.journeysData?.journeys || [];
+
+  host.innerHTML = `
+    <div class="page-head">
+      <h1>${esc(t("journeysHeading"))}</h1>
+      <p>${esc(t("journeysIntro"))}</p>
+    </div>
+    <div class="journey-grid">
+      ${journeys.map((j) => journeyCardHTML(j)).join("")}
+    </div>
+  `;
 }
 
-/* ---------------------------------------------------------------- journal */
-
-function renderJournal() {
-  const host = $("#page-journal");
+function renderJourneyReader() {
+  const host = $("#page-journey");
   if (!host) return;
 
-  const dateFmt = new Intl.DateTimeFormat(state.lang === "af" ? "af-ZA" : "en-ZA", {
-    dateStyle: "medium", timeStyle: "short",
+  const journey = (state.journeysData?.journeys || []).find(
+    (j) => j.slug === state.journeySlug
+  );
+  if (!journey) return navigateTo({ page: "journeys" }, { replace: true });
+
+  const days = journey.days || [];
+  const currentDay = days.find((d) => d.day === state.journeyDay) || days[0];
+  const doneDays = state.journeys[journey.slug] || [];
+  const isDayDone = doneDays.includes(currentDay.day);
+  const allDone = doneDays.length >= days.length;
+  const pct = Math.round((doneDays.length / days.length) * 100);
+  const speechAvailable = "speechSynthesis" in window;
+  const speakKey = `journey-${journey.slug}-${currentDay.day}`;
+
+  host.innerHTML = `
+    <div class="measure--center">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:1rem">
+        <a class="btn btn--quiet btn--sm" href="#journeys" data-route="journeys">← ${esc(t("journeyBackToList"))}</a>
+        ${
+          doneDays.length
+            ? `<button type="button" class="btn btn--quiet btn--sm" id="journey-reset" data-slug="${esc(journey.slug)}">${esc(
+                t("journeyReset")
+              )}</button>`
+            : ""
+        }
+      </div>
+
+      <article class="card">
+        <header class="reader__head">
+          <p class="eyebrow">${esc(fmt(t("journeyProgress"), { done: doneDays.length, total: days.length }))}</p>
+          <h1>${esc(L(journey.title))}</h1>
+          <p class="muted">${esc(L(journey.summary))}</p>
+          <div class="progress-bar" aria-hidden="true" style="margin-top:.85rem">
+            <div class="progress-bar__fill" style="width:${pct}%"></div>
+          </div>
+        </header>
+
+        <div class="day-tabs" role="tablist" aria-label="${esc(t("journeysHeading"))}">
+          ${days
+            .map((d) => {
+              const done = doneDays.includes(d.day);
+              const active = d.day === currentDay.day;
+              return `
+                <button type="button" class="day-tab${done ? " is-done" : ""}"
+                        data-journey-day="${d.day}"
+                        aria-current="${active ? "step" : "false"}">
+                  ${done ? "✓ " : ""}${esc(t("journeyDay"))} ${d.day}
+                </button>`;
+            })
+            .join("")}
+        </div>
+
+        <p class="eyebrow">${esc(fmt(t("journeyDayOf"), { n: currentDay.day }))}</p>
+        <h2>${esc(L(currentDay.title))}</h2>
+
+        ${verseBlock(currentDay.passage, { showOther: true })}
+
+        <div class="btn-row" style="margin-top:.75rem">
+          <button type="button" class="btn btn--sm" id="journey-share-card">${esc(t("shareCardBtn"))}</button>
+          <button type="button" class="btn btn--sm" id="journey-copy-verse">${esc(t("copyVerse"))}</button>
+          ${
+            speechAvailable
+              ? `<button type="button" class="btn btn--sm" data-speak-text="${esc(L(currentDay.passage).text)}" data-speak-id="${esc(
+                  speakKey
+                )}">${esc(state.speakingId === speakKey ? t("stopReading") : t("readAloud"))}</button>`
+              : ""
+          }
+        </div>
+
+        <section class="reader__section">
+          <h3>${esc(t("whatSays"))}</h3>
+          <p>${esc(L(currentDay.reflect))}</p>
+        </section>
+
+        <section class="reader__section">
+          <h3>${esc(t("prayer"))}</h3>
+          <div class="prayer-box"><p style="margin:0">${esc(L(currentDay.prayer))}</p></div>
+        </section>
+
+        <section class="reader__section reader__section--step">
+          <h3>${esc(t("step"))}</h3>
+          <div class="step-box"><p style="margin:0">${esc(L(currentDay.step))}</p></div>
+        </section>
+
+        <div class="btn-row" style="margin-top:1.5rem;justify-content:space-between">
+          <button type="button" class="btn ${isDayDone ? "btn--soft" : "btn--primary"}" id="journey-toggle-day"
+                  data-slug="${esc(journey.slug)}" data-day="${currentDay.day}">
+            ${isDayDone ? "✓ " : ""}${esc(isDayDone ? t("journeyCompletedDay") : t("journeyMarkComplete"))}
+          </button>
+          ${
+            currentDay.topicSlug
+              ? `<a class="btn" href="#topic/${esc(currentDay.topicSlug)}" data-open-topic="${esc(currentDay.topicSlug)}">${esc(
+                  t("journeyRelatedTopic")
+                )}</a>`
+              : ""
+          }
+        </div>
+
+        ${
+          allDone
+            ? `<div class="journey-complete" role="status">
+                 <h3 style="margin-bottom:.35rem">${esc(t("journeyCelebrationTitle"))}</h3>
+                 <p style="margin:0">${esc(t("journeyCelebrationBody"))}</p>
+               </div>`
+            : ""
+        }
+
+        <nav class="pager">
+          <button type="button" class="btn" id="journey-prev-day" ${currentDay.day <= 1 ? "disabled" : ""}>${esc(t("prev"))}</button>
+          <span class="pager__pos">${esc(fmt(t("journeyDayOf"), { n: currentDay.day }))}</span>
+          <button type="button" class="btn" id="journey-next-day" ${currentDay.day >= days.length ? "disabled" : ""}>${esc(t("next"))}</button>
+        </nav>
+      </article>
+    </div>
+  `;
+}
+
+/* ----------------------------------------------------- prayer room & breathe */
+
+function renderBreathePage() {
+  const host = $("#page-breathe");
+  if (!host) return;
+
+  host.innerHTML = `
+    <div class="page-head">
+      <h1>${esc(t("breatheHeading"))}</h1>
+      <p>${esc(t("breatheIntro"))}</p>
+    </div>
+    <div id="breathe-mount"></div>
+  `;
+
+  const mountEl = $("#breathe-mount", host);
+  breatheCtrl.mount(mountEl, {
+    prayers: state.prayersData?.breathPrayers || [],
+    lang: state.lang,
+    strings: STRINGS[state.lang],
+  });
+}
+
+function renderPrayerRoom() {
+  const host = $("#page-prayer");
+  if (!host) return;
+
+  if (state.prayerTab !== "breathe") {
+    breatheCtrl.destroy();
+  }
+
+  host.innerHTML = `
+    <div class="page-head">
+      <h1>${esc(t("prayerHeading"))}</h1>
+      <p>${esc(t("prayerIntro"))}</p>
+    </div>
+
+    <div class="prayer-tabs" role="tablist" aria-label="${esc(t("prayerHeading"))}">
+      <button type="button" class="chip" data-prayer-tab="library" aria-pressed="${state.prayerTab === "library"}">${esc(
+        t("prayerTabLibrary")
+      )}</button>
+      <button type="button" class="chip" data-prayer-tab="personal" aria-pressed="${state.prayerTab === "personal"}">${esc(
+        t("prayerTabPersonal")
+      )}</button>
+      <button type="button" class="chip" data-prayer-tab="breathe" aria-pressed="${state.prayerTab === "breathe"}">${esc(
+        t("prayerTabBreathe")
+      )}</button>
+    </div>
+
+    <div id="prayer-tab-body"></div>
+  `;
+
+  const body = $("#prayer-tab-body", host);
+  if (state.prayerTab === "library") renderPrayerLibrary(body);
+  else if (state.prayerTab === "personal") renderPersonalPrayers(body);
+  else {
+    breatheCtrl.mount(body, {
+      prayers: state.prayersData?.breathPrayers || [],
+      lang: state.lang,
+      strings: STRINGS[state.lang],
+    });
+  }
+}
+
+function renderPrayerLibrary(host) {
+  const categories = state.prayersData?.categories || [];
+  const all = state.prayersData?.prayers || [];
+  const speechAvailable = "speechSynthesis" in window;
+
+  const list = all.filter((p) => {
+    if (state.prayerCategory === "saved") return state.savedPrayers.includes(p.id);
+    if (state.prayerCategory !== "all") return p.category === state.prayerCategory;
+    return true;
   });
 
   host.innerHTML = `
-    <div class="hero">
-      <h2>${esc(t("journalHeading"))}</h2>
-      <p class="measure" style="margin-inline:auto">${esc(t("journalIntro"))}</p>
+    <div class="chips" role="group">
+      <button type="button" class="chip" data-prayer-cat="all" aria-pressed="${state.prayerCategory === "all"}">${esc(
+        t("prayerFilterAll")
+      )}</button>
+      <button type="button" class="chip" data-prayer-cat="saved" aria-pressed="${state.prayerCategory === "saved"}">${esc(
+        t("prayerFilterSaved")
+      )}</button>
+      ${categories
+        .map(
+          (c) => `
+        <button type="button" class="chip" data-prayer-cat="${esc(c.id)}" aria-pressed="${
+            state.prayerCategory === c.id
+          }">${esc(L(c))}</button>`
+        )
+        .join("")}
     </div>
 
-    <div class="card measure" style="margin-inline:auto">
-      <div class="card" style="background:var(--bg-alt);box-shadow:none;margin-bottom:1.25rem">
-        <h3 style="font-family:var(--sans);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">${esc(t("promptsHeading"))}</h3>
-        <div class="prompt-list">
-          ${t("prompts").map((p) => `<button class="prompt-btn" data-prompt="${esc(p)}">${esc(p)}</button>`).join("")}
-        </div>
-      </div>
-
-      <div class="field">
-        <label class="field__label" for="journal-input">${esc(t("journalLabel"))}</label>
-        <textarea id="journal-input" placeholder="${esc(t("journalPlaceholder"))}">${esc(state.journalDraft)}</textarea>
-        <p class="field__hint">${esc(t("journalIntro"))}</p>
-      </div>
-
-      <div class="btn-row">
-        <button class="btn btn--primary" id="journal-save">${esc(t("saveEntry"))}</button>
-        <button class="btn" id="journal-export">${esc(t("export"))}</button>
-      </div>
-      <p class="muted" id="journal-status" role="status" aria-live="polite" style="margin-top:.75rem"></p>
-    </div>
-
-    <div class="measure" style="margin:1.5rem auto 0">
-      ${state.journal.length
-        ? state.journal.map((entry) => `
-            <div class="journal-entry">
-              <div class="journal-entry__meta">
-                <time datetime="${esc(entry.at)}">${esc(dateFmt.format(new Date(entry.at)))}</time>
-                <button class="journal-entry__del" data-delete="${esc(entry.id)}" aria-label="${esc(t("delete"))}">${esc(t("delete"))}</button>
+    <div class="prayer-grid">
+      ${list
+        .map((p) => {
+          const isSaved = state.savedPrayers.includes(p.id);
+          const speakKey = `prayer-${p.id}`;
+          return `
+            <article class="prayer-card">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem">
+                <h2 class="prayer-card__title">${esc(L(p.title))}</h2>
+                ${isSaved ? `<span class="badge badge--brand">★</span>` : ""}
               </div>
-              <p class="journal-entry__text">${esc(entry.text)}</p>
-            </div>`).join("")
-        : `<p class="muted center">${esc(t("noEntries"))}</p>`}
+              ${p.subtitle ? `<p class="prayer-card__sub">${esc(L(p.subtitle))}</p>` : ""}
+              <p class="prayer-card__body">${esc(L(p.text))}</p>
+              ${p.ref ? `<p class="prayer-card__ref">${esc(L(p.ref))}</p>` : ""}
+              <div class="btn-row" style="margin-top:auto">
+                <button type="button" class="btn btn--sm" data-copy-prayer="${esc(p.id)}">${esc(t("prayerCopy"))}</button>
+                ${
+                  speechAvailable
+                    ? `<button type="button" class="btn btn--sm" data-speak-text="${esc(L(p.text))}" data-speak-id="${esc(
+                        speakKey
+                      )}">${esc(state.speakingId === speakKey ? t("stopReading") : t("readAloud"))}</button>`
+                    : ""
+                }
+                <button type="button" class="btn btn--sm" data-save-prayer="${esc(p.id)}" aria-pressed="${isSaved}">
+                  ${isSaved ? "★ " : ""}${esc(isSaved ? t("prayerSaved") : t("prayerSave"))}
+                </button>
+              </div>
+            </article>`;
+        })
+        .join("")}
     </div>
   `;
 }
 
-/* ------------------------------------------------------------------- help */
+function renderPersonalPrayers(host) {
+  const catLabels = t("prayerCategoryLabels") || {};
+  const list = state.prayers.filter((p) =>
+    state.personalPrayerFilter === "answered" ? p.answered : !p.answered
+  );
+  const dateFmt = new Intl.DateTimeFormat(t("locale"), { dateStyle: "medium" });
+
+  host.innerHTML = `
+    <div class="mypath-grid">
+      <div class="card">
+        <h2 style="margin-bottom:.4rem">${esc(t("myPrayersHeading"))}</h2>
+        <p class="muted" style="margin-bottom:1.1rem">${esc(t("myPrayersIntro"))}</p>
+
+        <form id="personal-prayer-form">
+          <div class="field">
+            <label class="field__label" for="prayer-text-input">${esc(t("prayerAddLabel"))}</label>
+            <textarea id="prayer-text-input" style="min-height:6rem"
+                      placeholder="${esc(t("prayerAddPlaceholder"))}" required></textarea>
+          </div>
+          <div class="field">
+            <label class="field__label" for="prayer-cat-select">${esc(t("prayerCategoryLabel"))}</label>
+            <select id="prayer-cat-select">
+              ${Object.entries(catLabels)
+                .map(([k, label]) => `<option value="${esc(k)}">${esc(label)}</option>`)
+                .join("")}
+            </select>
+          </div>
+          <button type="submit" class="btn btn--primary">${esc(t("prayerAddBtn"))}</button>
+        </form>
+      </div>
+
+      <div>
+        <div class="chips" role="group">
+          <button type="button" class="chip" data-personal-filter="active" aria-pressed="${
+            state.personalPrayerFilter === "active"
+          }">${esc(t("prayerTabActive"))} (${state.prayers.filter((p) => !p.answered).length})</button>
+          <button type="button" class="chip" data-personal-filter="answered" aria-pressed="${
+            state.personalPrayerFilter === "answered"
+          }">${esc(t("prayerTabAnswered"))} (${state.prayers.filter((p) => p.answered).length})</button>
+        </div>
+
+        <div class="prayer-list">
+          ${
+            list.length
+              ? list
+                  .map((item) => {
+                    const catLabel = catLabels[item.category] || item.category;
+                    const answering = state.answeringPrayerId === item.id;
+                    return `
+                      <article class="personal-prayer-card${item.answered ? " is-answered" : ""}">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.45rem">
+                          <span class="badge">${esc(catLabel)}</span>
+                          <span class="muted" style="font-size:.78rem">
+                            ${esc(dateFmt.format(new Date(item.at)))}
+                            ${
+                              item.answered
+                                ? ` · <span class="badge badge--answered">${esc(t("prayerAnsweredBadge"))}</span>`
+                                : ""
+                            }
+                          </span>
+                        </div>
+                        <p style="margin:0 0 .75rem;white-space:pre-wrap">${esc(item.text)}</p>
+                        ${
+                          item.answered && item.note
+                            ? `<div class="gratitude-note"><strong>${esc(t("prayerGratitudePrompt"))}:</strong> ${esc(
+                                item.note
+                              )}</div>`
+                            : ""
+                        }
+                        ${
+                          answering
+                            ? `<div class="inline-journal" style="margin-top:.75rem">
+                                 <label class="field__label" for="gratitude-input-${esc(item.id)}">${esc(
+                                   t("prayerGratitudePrompt")
+                                 )}</label>
+                                 <input type="text" id="gratitude-input-${esc(item.id)}"
+                                        placeholder="${esc(t("prayerGratitudePlaceholder"))}">
+                                 <div class="btn-row" style="margin-top:.65rem">
+                                   <button type="button" class="btn btn--primary btn--sm" data-confirm-answer="${esc(
+                                     item.id
+                                   )}">${esc(t("prayerSaveAnswer"))}</button>
+                                   <button type="button" class="btn btn--quiet btn--sm" data-cancel-answer>${esc(
+                                     t("prayerCancel")
+                                   )}</button>
+                                 </div>
+                               </div>`
+                            : `<div class="btn-row" style="margin-top:.7rem">
+                                 ${
+                                   item.answered
+                                     ? `<button type="button" class="btn btn--sm" data-reopen-prayer="${esc(item.id)}">${esc(
+                                         t("prayerReopen")
+                                       )}</button>`
+                                     : `<button type="button" class="btn btn--soft btn--sm" data-start-answer="${esc(item.id)}">${esc(
+                                         t("prayerMarkAnswered")
+                                       )}</button>`
+                                 }
+                                 <button type="button" class="btn btn--quiet btn--sm" data-delete-prayer="${esc(item.id)}">${esc(
+                                   t("prayerDelete")
+                                 )}</button>
+                               </div>`
+                        }
+                      </article>`;
+                  })
+                  .join("")
+              : `<p class="muted">${esc(
+                  state.personalPrayerFilter === "answered"
+                    ? t("prayerEmptyAnswered")
+                    : t("prayerEmptyActive")
+                )}</p>`
+          }
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ------------------------------------------------------------------ mypath */
+
+function renderMyPath() {
+  const host = $("#page-mypath");
+  if (!host) return;
+
+  const answeredCount = state.prayers.filter((p) => p.answered).length;
+  const activeJourneysCount = Object.keys(state.journeys || {}).length;
+  const savedTopicObjs = (state.saved || [])
+    .map((slug) => state.content?.topics.find((x) => x.slug === slug))
+    .filter(Boolean);
+  const allJourneys = state.journeysData?.journeys || [];
+  const startedJourneys = allJourneys.filter((j) => (state.journeys[j.slug] || []).length > 0);
+
+  const dateFmt = new Intl.DateTimeFormat(t("locale"), {
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
+  const journalList =
+    state.journalFilter === "topic"
+      ? state.journal.filter((e) => e.topicSlug)
+      : state.journal;
+
+  host.innerHTML = `
+    <div class="page-head">
+      <h1>${esc(t("myPathHeading"))}</h1>
+      <p>${esc(t("myPathIntro"))}</p>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-card__value">${state.streak.count}</div>
+        <div class="stat-card__label">${esc(t("myPathStreakLabel"))}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__value">${savedTopicObjs.length}</div>
+        <div class="stat-card__label">${esc(t("myPathSavedLabel"))}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__value">${activeJourneysCount}</div>
+        <div class="stat-card__label">${esc(t("myPathJourneysLabel"))}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__value">${answeredCount}</div>
+        <div class="stat-card__label">${esc(t("myPathAnsweredLabel"))}</div>
+      </div>
+    </div>
+
+    <div class="mypath-grid">
+      <div class="card">
+        <h2 style="margin-bottom:.4rem">${esc(t("myPathJournalHeading"))}</h2>
+        <p class="muted" style="margin-bottom:1rem">${esc(t("journalIntro"))}</p>
+
+        <div class="card card--tinted" style="margin-bottom:1rem;padding:1rem">
+          <p class="eyebrow">${esc(t("promptsHeading"))}</p>
+          <div class="prompt-list">
+            ${(t("prompts") || [])
+              .map((p) => `<button type="button" class="prompt-btn" data-prompt="${esc(p)}">${esc(p)}</button>`)
+              .join("")}
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="journal-input">${esc(t("journalLabel"))}</label>
+          <textarea id="journal-input" placeholder="${esc(t("journalPlaceholder"))}">${esc(state.journalDraft)}</textarea>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn--primary" id="journal-save">${esc(t("saveEntry"))}</button>
+        </div>
+
+        <hr style="border:0;border-top:1px solid var(--line);margin:1.5rem 0 1rem">
+
+        <div class="chips" role="group">
+          <button type="button" class="chip" data-journal-filter="all" aria-pressed="${state.journalFilter === "all"}">${esc(
+            t("myPathJournalFilterAll")
+          )} (${state.journal.length})</button>
+          <button type="button" class="chip" data-journal-filter="topic" aria-pressed="${state.journalFilter === "topic"}">${esc(
+            t("myPathJournalFilterTopic")
+          )}</button>
+        </div>
+
+        ${
+          journalList.length
+            ? journalList
+                .map((entry) => {
+                  const linkedTopic = entry.topicSlug
+                    ? state.content?.topics.find((x) => x.slug === entry.topicSlug)
+                    : null;
+                  return `
+                    <div class="journal-entry">
+                      <div class="journal-entry__meta">
+                        <time datetime="${esc(entry.at)}">${esc(dateFmt.format(new Date(entry.at)))}</time>
+                        ${
+                          linkedTopic
+                            ? `<a class="badge badge--brand" href="#topic/${esc(linkedTopic.slug)}" data-open-topic="${esc(
+                                linkedTopic.slug
+                              )}" style="text-decoration:none">${esc(L(linkedTopic.title))}</a>`
+                            : ""
+                        }
+                        <button type="button" class="journal-entry__del" data-delete-entry="${esc(entry.id)}">${esc(
+                          t("delete")
+                        )}</button>
+                      </div>
+                      <p class="journal-entry__text">${esc(entry.text)}</p>
+                    </div>`;
+                })
+                .join("")
+            : `<p class="muted">${esc(t("noEntries"))}</p>`
+        }
+      </div>
+
+      <div class="stack-lg">
+        <div class="card">
+          <h2 style="margin-bottom:.75rem">${esc(t("myPathSavedTopicsHeading"))}</h2>
+          ${
+            savedTopicObjs.length
+              ? `<div class="stack">${savedTopicObjs.map(topicCard).join("")}</div>`
+              : `<p class="muted" style="margin-bottom:.75rem">${esc(t("noTopicSelected"))}</p>
+                 <a class="btn btn--sm" href="#struggles" data-route="struggles">${esc(t("browseTopics"))}</a>`
+          }
+        </div>
+
+        <div class="card">
+          <h2 style="margin-bottom:.75rem">${esc(t("myPathActiveJourneysHeading"))}</h2>
+          ${
+            startedJourneys.length
+              ? `<div class="stack">${startedJourneys.map(journeyCardHTML).join("")}</div>`
+              : `<a class="btn btn--sm" href="#journeys" data-route="journeys">${esc(t("viewAllJourneys"))}</a>`
+          }
+        </div>
+
+        <div class="backup-panel">
+          <h2 style="margin-bottom:.65rem">${esc(t("myPathBackupHeading"))}</h2>
+          <div class="btn-row">
+            <button type="button" class="btn btn--sm" id="backup-export">${esc(t("exportBackup"))}</button>
+            <label class="btn btn--sm file-input-label">
+              <span>${esc(t("importBackup"))}</span>
+              <input type="file" id="backup-import" accept=".json,application/json">
+            </label>
+            <button type="button" class="btn btn--sm" id="mypath-print">${esc(t("myPathPrint"))}</button>
+            <button type="button" class="btn btn--danger-outline btn--sm" id="clear-all-data">${esc(
+              t("clearAllData")
+            )}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* -------------------------------------------------------------------- help */
+
+function helpCardHTML(card, { compact = false } = {}) {
+  const tagLabels = t("helpTagLabels") || {};
+  return `
+    <article class="help-item${card.urgent ? " help-item--urgent" : ""}">
+      <div class="help-item__head">
+        <span class="help-item__name">${esc(L(card.name))}</span>
+        <span class="badge ${card.free ? "badge--brand" : ""}">
+          ${esc(card.free ? t("helpFreeBadge") : t("helpStandardRateBadge"))}
+        </span>
+      </div>
+      <p class="help-item__desc">${esc(L(card.desc))}</p>
+
+      <div class="help-action-row">
+        ${(card.numbers || [])
+          .map(
+            (n) =>
+              `<a class="help-chip--tel" href="tel:${esc(n.tel.replace(/\s+/g, ""))}">${esc(
+                t("helpCall")
+              )}: ${esc(n.tel)}</a>`
+          )
+          .join("")}
+        ${
+          card.whatsapp
+            ? `<a class="help-chip help-chip--wa" href="https://wa.me/${esc(
+                card.whatsapp.replace(/[^\d]/g, "").replace(/^0/, "27")
+              )}" target="_blank" rel="noopener">${esc(t("helpWhatsApp"))}: ${esc(card.whatsapp)}</a>`
+            : ""
+        }
+        ${
+          card.ussd
+            ? `<a class="help-chip help-chip--ussd" href="tel:${encodeURIComponent(card.ussd)}">${esc(
+                t("helpUssd")
+              )}: ${esc(card.ussd)}</a>`
+            : ""
+        }
+        ${
+          !compact && card.sms?.length
+            ? card.sms
+                .map((s) => `<span class="help-chip">${esc(t("helpSms"))}: ${esc(s)}</span>`)
+                .join("")
+            : ""
+        }
+      </div>
+
+      ${
+        !compact && card.whatToExpect
+          ? `<details class="what-to-expect">
+               <summary>${esc(t("helpWhatToExpect"))}</summary>
+               <div class="what-to-expect__body">${esc(L(card.whatToExpect))}</div>
+             </details>`
+          : ""
+      }
+
+      ${
+        !compact && card.hours?.length
+          ? `<div class="help-item__meta">${esc(t("helpHours"))}: ${esc(
+              card.hours.map((h) => L(h)).join(" · ")
+            )}</div>`
+          : ""
+      }
+      ${
+        !compact && Array.isArray(card.tags) && card.tags.length
+          ? `<div class="chips" style="margin:.6rem 0 0">
+               ${card.tags
+                 .map((tg) => `<span class="badge">${esc(tagLabels[tg] || tg)}</span>`)
+                 .join("")}
+             </div>`
+          : ""
+      }
+      ${
+        card.operator
+          ? `<div class="help-item__operator">
+               ${esc(L(card.operator))}
+               ${card.verified ? ` · ${esc(t("verified"))} ${esc(card.verified)}` : ""}
+               ${
+                 !compact && card.url
+                   ? ` · <a href="${esc(card.url)}" target="_blank" rel="noopener">${esc(t("helpWebsite"))}</a>`
+                   : ""
+               }
+             </div>`
+          : ""
+      }
+    </article>`;
+}
 
 function renderHelp() {
   const host = $("#page-help");
+  if (!host) return;
   if (!state.help?.cards?.length) {
-    if (host && state.help) host.innerHTML = `<div class="hero"><h2>${esc(t("helpHeading"))}</h2><p>${esc(t("helpUnavailable"))}</p><p><a href="tel:112">112</a> · <a href="tel:10111">10111</a></p></div>`;
+    host.innerHTML = `
+      <div class="page-head">
+        <h1>${esc(t("helpHeading"))}</h1>
+        <p>${esc(t("helpUnavailable"))}</p>
+        <p><a href="tel:112">112</a> · <a href="tel:10111">10111</a> · <a href="tel:0800567567">0800 567 567</a></p>
+      </div>`;
     return;
   }
 
   const emergency = state.help.emergency || [];
-  const cards = state.help.cards.filter((c) =>
-    !c.mode || c.mode === "both" || (state.helpMode === "someone" ? c.mode === "other" : c.mode === "me")
-  );
+  const tagLabels = t("helpTagLabels") || {};
+
+  const cards = state.help.cards.filter((c) => {
+    const modeOk =
+      !c.mode ||
+      c.mode === "both" ||
+      (state.helpMode === "someone" ? c.mode === "other" : c.mode === "me");
+    if (!modeOk) return false;
+    if (state.helpUrgentOnly && !c.urgent) return false;
+    if (state.helpTag !== "all" && !(c.tags || []).includes(state.helpTag)) return false;
+    return true;
+  });
 
   host.innerHTML = `
-    <div class="hero">
-      <h2>${esc(t("helpHeading"))}</h2>
-      <p class="measure" style="margin-inline:auto">${esc(t("helpIntro"))}</p>
+    <div class="page-head">
+      <h1>${esc(t("helpHeading"))}</h1>
+      <p>${esc(t("helpIntro"))}</p>
     </div>
 
-    <div class="emergency measure" style="margin-inline:auto">
+    <div class="emergency measure--center" style="margin-bottom:1.35rem">
       <h3>${esc(t("emergencyHeading"))}</h3>
-      <p style="margin:0 0 .5rem">${esc(t("helpNote"))}</p>
-      <ul>
-        ${emergency.map((c) => `<li><strong>${esc(L(c.name))}</strong> — <a href="tel:${esc(c.tel.replace(/\s/g, ""))}">${esc(c.tel)}</a></li>`).join("")}
-      </ul>
+      <p style="margin:0">${esc(t("helpNote"))}</p>
+      <div class="emergency__links">
+        ${emergency
+          .map(
+            (e) =>
+              `<a class="emergency-chip" href="tel:${esc(e.tel.replace(/\s+/g, ""))}">${esc(
+                L(e.name)
+              )}: ${esc(e.tel)}</a>`
+          )
+          .join("")}
+      </div>
     </div>
 
-    <div class="chips measure" style="margin-inline:auto" role="group">
-      <button class="chip" data-helpmode="me" aria-pressed="${state.helpMode === "me"}">${esc(t("helpMe"))}</button>
-      <button class="chip" data-helpmode="someone" aria-pressed="${state.helpMode === "someone"}">${esc(t("helpSomeone"))}</button>
+    <div class="card card--soft measure--center" style="margin-bottom:1.35rem">
+      <p style="margin:0">${esc(t("helpReassurance"))}</p>
     </div>
 
-    <div class="help-list measure" style="margin-inline:auto">
-      ${cards.map((card) => `
-        <div class="help-item">
-          <div class="help-item__name">${esc(L(card.name))}</div>
-          <p class="help-item__desc">${esc(L(card.desc))}</p>
-          ${(card.numbers || []).map((n) => `
-            <a class="help-item__num" href="tel:${esc(n.tel.replace(/\s/g, ""))}">${esc(n.tel)}</a>`).join("")}
-          ${(card.sms || []).map((n) => `<div class="help-item__meta">SMS ${esc(n)}</div>`).join("")}
-          ${(card.hours || []).map((h) => `<div class="help-item__meta">${esc(L(h))}</div>`).join("")}
-          ${card.operator ? `<div class="help-item__operator">${esc(L(card.operator))}</div>` : ""}
-          ${card.verified ? `<div class="help-item__meta">${esc(t("verified"))} ${esc(card.verified)}</div>` : ""}
-        </div>`).join("")}
+    <div class="help-filters">
+      <div class="seg-control" style="max-width:34rem" role="group">
+        <button type="button" class="seg-btn" data-helpmode="me" aria-pressed="${state.helpMode === "me"}">${esc(
+          t("helpMe")
+        )}</button>
+        <button type="button" class="seg-btn" data-helpmode="someone" aria-pressed="${state.helpMode === "someone"}">${esc(
+          t("helpSomeone")
+        )}</button>
+      </div>
+
+      <div class="chips" role="group">
+        <button type="button" class="chip" data-helptag="all" aria-pressed="${state.helpTag === "all"}">${esc(
+          t("helpFilterAll")
+        )}</button>
+        <button type="button" class="chip chip--sa" id="help-urgent-toggle" aria-pressed="${state.helpUrgentOnly}">${esc(
+          t("helpUrgentOnly")
+        )}</button>
+        ${Object.entries(tagLabels)
+          .map(
+            ([id, label]) =>
+              `<button type="button" class="chip" data-helptag="${esc(id)}" aria-pressed="${
+                state.helpTag === id
+              }">${esc(label)}</button>`
+          )
+          .join("")}
+      </div>
     </div>
-  `;
-}
 
-/* ------------------------------------------------------------------ share */
-
-function renderShare() {
-  const host = $("#page-share");
-  if (!host) return;
-  const help = state.help?.cards?.[0];
-  const entry = todayEntry();
-
-  const cards = [];
-  if (state.topic) {
-    const topic = state.content.topics.find((x) => x.slug === state.topic);
-    if (topic) {
-      // Share can render before the reader has clamped state.passage, so pick
-      // the verse defensively rather than indexing off the end of the array.
-      const idx = Math.min(state.passage, topic.passages.length - 1);
-      const verse = topic.passages[idx];
-      cards.push({
-        title: t("sharePrayer"),
-        text: `${L(topic.pastoral).prayer}\n\n— ${t("brand")}`,
-      });
-      cards.push({
-        title: t("shareCardVerse"),
-        text: `${L(verse).text}\n— ${L(verse).ref}`,
-      });
+    ${
+      cards.length
+        ? `<div class="help-list">${cards.map((c) => helpCardHTML(c)).join("")}</div>`
+        : `<div class="card center">
+             <p class="muted">${esc(t("helpNoMatches"))}</p>
+             <button type="button" class="btn btn--sm" id="help-reset-filters">${esc(t("helpFilterAll"))}</button>
+           </div>`
     }
-  } else if (entry) {
-    cards.push({ title: t("shareCardVerse"), text: `${L(entry).text}\n— ${L(entry).ref}` });
-  }
-  if (help) {
-    cards.push({
-      title: t("shareCardHelp"),
-      text: `${L(help.name)}\n${(help.numbers || []).map((n) => n.tel).join(" · ")}\n\n${t("helpNote")}`,
-    });
-  }
-
-  host.innerHTML = `
-    <div class="hero">
-      <h2>${esc(t("shareHeading"))}</h2>
-      <p class="measure" style="margin-inline:auto">${esc(t("shareIntro"))}</p>
-    </div>
-    <div class="share-grid measure" style="margin-inline:auto">
-      ${cards.map((c, i) => `
-        <div class="share-card">
-          <h3>${esc(c.title)}</h3>
-          <p style="white-space:pre-wrap">${esc(c.text)}</p>
-          <div class="btn-row">
-            <button class="btn" data-share-copy="${i}">${esc(t("shareCopy"))}</button>
-            <a class="btn" data-share-wa="${i}" href="#">${esc(t("shareWhatsApp"))}</a>
-            <a class="btn" data-share-sms="${i}" href="#">${esc(t("shareSms"))}</a>
-          </div>
-        </div>`).join("")}
-    </div>
   `;
-
-  // Cards are rendered escaped; the share actions re-read the same source text
-  // from state so nothing depends on scraping the DOM back out.
-  $("#page-share").dataset.cards = JSON.stringify(cards);
 }
 
-/* ------------------------------------------------------------------ about */
+/* ------------------------------------------------------------------- about */
 
 function renderAbout() {
   const host = $("#page-about");
   if (!host || !state.content) return;
-  const copy = ABOUT[state.lang];
+
+  const copy = ABOUT[state.lang] || ABOUT.af;
   const sources = state.content.sources || {};
+  const images = state.credits?.images || [];
+  const licences = state.credits?.licences || {};
+  const isStandalone =
+    window.matchMedia?.("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
 
   host.innerHTML = `
-    <div class="hero"><h2>${esc(t("aboutHeading"))}</h2></div>
+    <div class="page-head">
+      <h1>${esc(t("aboutHeading"))}</h1>
+    </div>
 
-    <div class="prose measure" style="margin-inline:auto">
-      <h3>${esc(t("aboutWhat"))}</h3>
+    <div class="prose measure--center">
+      <h2>${esc(t("aboutWhat"))}</h2>
       ${copy.what.map((p) => `<p>${esc(p)}</p>`).join("")}
 
-      <h3>${esc(t("aboutPrivacy"))}</h3>
+      <div class="install-card">
+        <h3 style="margin-top:0">${esc(t("aboutInstallHeading"))}</h3>
+        ${
+          isStandalone
+            ? `<p style="margin:0">${esc(t("aboutInstalled"))}</p>`
+            : state.deferredInstallPrompt
+            ? `<button type="button" class="btn btn--primary" id="pwa-install-btn">${esc(t("installApp"))}</button>`
+            : `<p style="margin:0">${esc(t("aboutInstallManual"))}</p>`
+        }
+      </div>
+
+      <h2>${esc(t("aboutPrivacy"))}</h2>
       ${copy.privacy.map((p) => `<p>${esc(p)}</p>`).join("")}
 
-      <h3>${esc(t("aboutSources"))}</h3>
+      <h2>${esc(t("aboutSourcesHeading"))}</h2>
       <div class="source-note">
-        <p style="margin:0 0 .5rem">${esc(state.lang === "af"
-          ? "Alle Skrifwerk is werklik uit openbare-domein-vertalings opgehaal, nooit met die hand getik nie."
-          : "All Scripture text is fetched from public-domain translations, never hand-typed.")}</p>
         <ul style="margin:0;padding-left:1.1rem">
-          <li>${esc(sources.af?.label || "")} — <a href="${esc(sources.af?.url || "#")}" rel="noopener">${esc(sources.af?.via || "")}</a></li>
-          <li>${esc(sources.en?.label || "")} — <a href="${esc(sources.en?.url || "#")}" rel="noopener">${esc(sources.en?.via || "")}</a></li>
+          <li>${esc(sources.af?.label || "")} — <a href="${esc(sources.af?.url || "#")}" target="_blank" rel="noopener">${esc(
+            sources.af?.via || ""
+          )}</a></li>
+          <li>${esc(sources.en?.label || "")} — <a href="${esc(sources.en?.url || "#")}" target="_blank" rel="noopener">${esc(
+            sources.en?.via || ""
+          )}</a></li>
         </ul>
       </div>
 
-      <h3>${esc(t("aboutLimits"))}</h3>
+      <h2>${esc(t("aboutLimits"))}</h2>
       ${copy.limits.map((p) => `<p>${esc(p)}</p>`).join("")}
 
-      <h3>${esc(t("aboutImages"))}</h3>
-      ${renderImageCredits()}
+      <h2>${esc(t("aboutImages"))}</h2>
+      ${
+        images.length
+          ? `<ul class="credits">
+               ${images
+                 .map(
+                   (img) => `
+                 <li>
+                   <span class="credits__subject">${esc(L(img.subject))}</span><br>
+                   <span class="muted">${esc(t("imageBy"))} ${esc(img.artist)} · ${esc(
+                     L(licences[img.licence]) || img.licence
+                   )} · <a href="${esc(img.page)}" target="_blank" rel="noopener">${esc(img.licence)}</a></span>
+                 </li>`
+                 )
+                 .join("")}
+             </ul>`
+          : ""
+      }
 
-      <h3>${esc(t("aboutWho"))}</h3>
+      <h2>${esc(t("aboutWho"))}</h2>
       <p>${esc(L(CREATOR.blurb))}</p>
-      <p><a href="${esc(CREATOR.url)}" rel="noopener">${esc(CREATOR.name)}</a></p>
+      <p><a href="${esc(CREATOR.url)}" target="_blank" rel="noopener">${esc(CREATOR.name)}</a></p>
     </div>
   `;
 }
 
-/* Image credits.
-   Two of the four photographs are CC BY-SA, which legally requires attribution
-   and that modified copies keep the same licence, so the credit is rendered
-   from data/credits.json on the page rather than only living in the repo. */
-function renderImageCredits() {
-  const images = state.credits?.images || [];
-  if (!images.length) return "";
-  const licences = state.credits.licences || {};
-  return `
-    <ul class="credits">
-      ${images.map((img) => `
-        <li>
-          <span class="credits__subject">${esc(L(img.subject))}</span><br>
-          <span class="muted">${esc(t("imageBy"))} ${esc(img.artist)} · ${esc(L(licences[img.licence] || { [state.lang]: img.licence }))} · <a href="${esc(img.page)}" rel="noopener">${esc(img.licence)}</a></span>
-        </li>`).join("")}
-    </ul>`;
-}
+/* ------------------------------------------------------------ interactions */
 
-/* ----------------------------------------------------------------- footer */
-
-function renderFooter() {
-  $("#footer-note").textContent = t("footerNote");
-  $("#footer-rights").textContent = t("rights");
-  const credit = $("#footer-credit-label");
-  if (credit) credit.textContent = L(CREATOR.label) + " ";
-}
-
-/* ------------------------------------------------------------ interaction */
-
-function bindGlobal() {
-  document.addEventListener("click", (e) => {
-    const lang = e.target.closest("[data-lang]");
-    if (lang) { setLanguage(lang.dataset.lang); return; }
-
-    const nav = e.target.closest("[data-page]");
-    if (nav) { e.preventDefault(); setPage(nav.dataset.page); return; }
-
-    const chip = e.target.closest(".chip[data-group]");
-    if (chip) { state.group = chip.dataset.group; state.query = ""; renderStruggle(); return; }
-
-    // Order matters: the save button and the journal link also carry
-    // data-topic, so their specific handlers must be tested before the
-    // generic "open this topic" handler, or they open the topic instead.
-    const save = e.target.closest("#toggle-saved");
-    if (save) {
-      state.saved = store.toggleSavedTopic(save.dataset.topic, state.saved);
-      renderReader();
-      renderTopicResults();
-      toast(t("savedTopic"));
-      return;
-    }
-
-    const journalLink = e.target.closest("[data-journal]");
-    if (journalLink) { setPage("journal"); return; }
-
-    const card = e.target.closest("[data-topic]");
-    if (card) { openTopic(card.dataset.topic); return; }
-
-    if (e.target.closest("#prev-passage")) return stepPassage(-1);
-    if (e.target.closest("#next-passage")) return stepPassage(1);
-
-    if (e.target.closest("#daily-next")) {
-      const total = state.daily.entries.length;
-      state.overrideDismissed = true; // let the reader browse the archive
-      if (total) state.dailyIndex = ((state.dailyIndex ?? 0) + 1) % total;
-      renderToday();
-      return;
-    }
-    if (e.target.closest("#daily-reset")) { state.overrideDismissed = false; state.dailyIndex = dailyIndexForToday(); renderToday(); return; }
-    if (e.target.closest("#daily-struggle")) return setPage("struggle");
-
-    const helpMode = e.target.closest("[data-helpmode]");
-    if (helpMode) { state.helpMode = helpMode.dataset.helpmode; renderHelp(); return; }
-
-    const prompt = e.target.closest("[data-prompt]");
-    if (prompt) {
-      const box = $("#journal-input");
-      if (box) { box.value = box.value ? `${box.value}\n${prompt.dataset.prompt}\n` : `${prompt.dataset.prompt}\n`; state.journalDraft = box.value; box.focus(); }
-      return;
-    }
-
-    if (e.target.closest("#journal-save")) return saveJournal();
-    if (e.target.closest("#journal-export")) return exportJournal();
-
-    const del = e.target.closest("[data-delete]");
-    if (del) {
-      if (confirm(t("confirmDelete"))) {
-        const next = store.removeEntry(del.dataset.delete);
-        if (next) { state.journal = next; renderJournal(); }
-        else { const status = $("#journal-status"); if (status) status.textContent = t("deleteFailed"); }
-      }
-      return;
-    }
-
-    // Read aloud is English-only. Afrikaans text-to-speech is unintelligible on
-    // most system voices, which made the feature actively harmful rather than
-    // merely unhelpful, so the button is not offered at all in Afrikaans.
-    const speak = e.target.closest("[data-speak]");
-    if (speak) return speakVerse(speak.dataset.speak);
-
-    // Separate from read-aloud: this only reveals the other-language text.
-    // Previously it carried data-speak, so choosing to *see* the Afrikaans also
-    // started reading it aloud in a mangled accent.
-    const alt = e.target.closest("[data-alt]");
-    if (alt) return showAltLang(alt.dataset.alt);
-
-    const copy = e.target.closest("[data-share-copy]");
-    if (copy) return shareText("copy", Number(copy.dataset.shareCopy));
-    const wa = e.target.closest("[data-share-wa]");
-    // These are anchors for keyboard/touch parity with the buttons, so stop the
-    // default "#" navigation before handing off to WhatsApp.
-    if (wa) { e.preventDefault(); return shareText("wa", Number(wa.dataset.shareWa)); }
-    const sms = e.target.closest("[data-share-sms]");
-    if (sms) { e.preventDefault(); return shareText("sms", Number(sms.dataset.shareSms)); }
-  });
-
-  // Arrow keys move between nav links, matching the tablist pattern. The
-  // original site had this and it is genuinely easier with a keyboard.
-  $(".nav__bar").addEventListener("keydown", (e) => {
-    const keys = ["ArrowRight", "ArrowLeft", "Home", "End"];
-    if (!keys.includes(e.key)) return;
-    const links = $$(".nav__link");
-    const i = links.indexOf(document.activeElement);
-    if (i < 0) return;
-    e.preventDefault();
-    const next =
-      e.key === "Home" ? links[0]
-      : e.key === "End" ? links[links.length - 1]
-      : links[(i + (e.key === "ArrowRight" ? 1 : -1) + links.length) % links.length];
-    next.focus();
-    setPage(next.dataset.page);
-  });
-
-  document.addEventListener("input", (e) => {
-    if (e.target.id === "journal-input") state.journalDraft = e.target.value;
-    if (e.target.id === "topic-search") {
-      state.query = e.target.value;
-      state.group = "all";
-      renderStruggle();
-      const box = $("#topic-search");
-      if (box) { box.focus(); box.setSelectionRange(box.value.length, box.value.length); }
-    }
-  });
-
-  window.addEventListener("hashchange", () => {
-    const slug = routeTopicFromHash();
-    const page = routeFromHash();
-    if (page === "struggle" && slug) openTopic(slug);
-    else setPage(page);
-  });
-
-  window.addEventListener("online", () => { state.online = true; renderNav(); });
-  window.addEventListener("offline", () => { state.online = false; renderNav(); });
-}
-
-function setLanguage(lang) {
-  if (!STRINGS[lang] || lang === state.lang) return;
-  state.lang = lang;
-  store.setLang(lang);
-  render();
-  if (state.page === "struggle" && state.topic) renderReader();
-}
-
-function saveJournal() {
-  const box = $("#journal-input");
-  const status = $("#journal-status");
-  if (!box) return;
-  const text = box.value.trim();
-  if (!text) return;
-  const next = store.addEntry(text);
-  if (!next) { if (status) status.textContent = t("saveFailed"); return; }
-  state.journal = next;
-  state.journalDraft = "";
-  box.value = "";
-  if (status) status.textContent = t("saved");
-  renderJournal();
-  const again = $("#journal-status");
-  if (again) again.textContent = t("saved");
-}
-
-function exportJournal() {
-  const payload = {
-    app: "Pad van Genade",
-    exported: new Date().toISOString(),
-    language: state.lang,
-    journal: state.journal,
-    savedTopics: state.saved.map((slug) => state.content.topics.find((x) => x.slug === slug)?.title[state.lang] ?? slug),
-  };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `pad-van-genade-${new Date().toISOString().slice(0, 10)}.json`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
-}
-
-function speakVerse(lang) {
-  if (lang !== "en") return;
-  const topic = state.content?.topics.find((x) => x.slug === state.topic);
-  if (!topic) return;
-  const passage = topic.passages[state.passage];
-  if (!("speechSynthesis" in window)) return;
-  speechSynthesis.cancel();
-  const utter = new SpeechSynthesisUtterance(passage.en.text);
-  utter.lang = "en-ZA";
-  utter.rate = 0.95;
-  speechSynthesis.speak(utter);
-}
-
-/* Bring the other-language rendering of the verse into view. Purely visual:
-   no speech, so it cannot hijack the "read aloud" action. */
-function showAltLang() {
-  const alt = $("#page-reader .verse__alt");
-  if (!alt) return;
-  alt.scrollIntoView({ behavior: "smooth", block: "center" });
-  alt.classList.remove("is-flagged");
-  // Restart the animation so repeated presses replay it.
-  void alt.offsetWidth;
-  alt.classList.add("is-flagged");
-}
-
-function shareText(kind, index) {
-  const host = $("#page-share");
-  const cards = JSON.parse(host?.dataset.cards || "[]");
-  const text = cards[index]?.text;
-  if (!text) return;
-
-  if (kind === "wa") {
-    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-  } else if (kind === "sms") {
-    window.location.href = `sms:?&body=${encodeURIComponent(text)}`;
-  } else {
-    navigator.clipboard?.writeText(text).then(() => toast(t("shareCopied"))).catch(() => toast(t("shareCopied")));
+async function copyText(text) {
+  if (!navigator.clipboard?.writeText) {
+    toast(t("copyFailed"));
+    return false;
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    toast(t("copiedVerse"));
+    return true;
+  } catch {
+    toast(t("copyFailed"));
+    return false;
   }
 }
 
-let toastTimer;
+function stopSpeaking() {
+  if ("speechSynthesis" in window) {
+    try {
+      speechSynthesis.cancel();
+    } catch {
+      /* ignore */
+    }
+  }
+  state.speakingId = null;
+}
+
+function toggleSpeak(text, speakId) {
+  if (!("speechSynthesis" in window)) {
+    toast(t("readingUnsupported"));
+    return;
+  }
+  if (state.speakingId === speakId) {
+    stopSpeaking();
+    renderVisiblePage();
+    return;
+  }
+  stopSpeaking();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = t("locale");
+  utter.rate = 0.95;
+  state.speakingId = speakId;
+  utter.onend = () => {
+    if (state.speakingId === speakId) {
+      state.speakingId = null;
+      renderVisiblePage();
+    }
+  };
+  utter.onerror = () => {
+    if (state.speakingId === speakId) {
+      state.speakingId = null;
+      renderVisiblePage();
+    }
+  };
+  speechSynthesis.speak(utter);
+  renderVisiblePage();
+}
+
 function toast(message) {
   const el = $("#toast");
   if (!el) return;
   el.textContent = message;
   el.dataset.show = "true";
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => (el.dataset.show = "false"), 2400);
+  toastTimer = setTimeout(() => {
+    el.dataset.show = "false";
+  }, 2600);
 }
 
-/* ------------------------------------------------------------------ shell */
+function openVerseCard(passage, fieldObj) {
+  const v = L(passage);
+  openShareCardModal({
+    text: v.text,
+    ref: v.ref,
+    field: fieldObj ? L(fieldObj) : "",
+    lang: state.lang,
+    strings: STRINGS[state.lang],
+    heroSlugs: heroSlugs(),
+    initialHero: heroForToday(),
+    credits: state.credits?.images || [],
+    onToast: toast,
+  });
+}
 
-function renderShell() {
-  document.getElementById("app").innerHTML = `
-    <a class="skip-link" href="#main">${esc(STRINGS[state.lang].skipToContent)}</a>
+function bindGlobal() {
+  document.addEventListener("click", (e) => {
+    // Close comfort popover on outside click
+    if (
+      state.comfortOpen &&
+      !e.target.closest("#comfort-popover") &&
+      !e.target.closest("#comfort-trigger")
+    ) {
+      state.comfortOpen = false;
+      renderHeaderState();
+    }
 
-    <header class="masthead">
-      <div class="wrap masthead__row">
-        <div class="masthead__panel">
-          <p class="masthead__eyebrow" id="mast-eyebrow"></p>
-          <h1 id="brand-name"></h1>
-          <p class="masthead__tag" id="brand-tag"></p>
-          <p class="masthead__tag" id="mast-tag" style="margin-top:.75rem;font-family:var(--sans);font-size:.95rem"></p>
-          <div class="masthead__actions">
-            <button class="btn masthead__cta" data-page="struggle" id="hero-cta"></button>
-            <button class="btn masthead__cta" data-page="help" id="hero-help">${esc(t("helpHeading"))}</button>
-            <!-- The nav switcher sits below a full-height hero, so on a phone it
-                 is off-screen until you scroll. Offer it here too, so the
-                 language can be set before diving into the content. -->
-            <div class="langswitch langswitch--hero" id="hero-lang" role="group"
-                 aria-label="Language / Taal"></div>
-            <span class="chip" id="offline-badge" hidden style="background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff"></span>
-          </div>
-        </div>
-      </div>
-    </header>
+    if (e.target.closest("#comfort-trigger")) {
+      state.comfortOpen = !state.comfortOpen;
+      renderHeaderState();
+      return;
+    }
 
-    <nav class="nav" aria-label="Main">
-      <div class="wrap nav__bar">
-        <div class="nav__inner" id="nav-inner"></div>
-        <div class="langswitch" id="lang-switch"></div>
-      </div>
-    </nav>
+    const themeBtn = e.target.closest("[data-set-theme]");
+    if (themeBtn) {
+      state.theme = themeBtn.dataset.setTheme;
+      store.setTheme(state.theme);
+      applyComfort();
+      renderHeaderState();
+      return;
+    }
 
-    <main id="main">
-      <div class="wrap">
-        <section class="page" id="page-today"></section>
-        <section class="page" id="page-struggle" hidden></section>
-        <section class="page" id="page-reader" hidden></section>
-        <section class="page" id="page-journal" hidden></section>
-        <section class="page" id="page-help" hidden></section>
-        <section class="page" id="page-share" hidden></section>
-        <section class="page" id="page-about" hidden></section>
-      </div>
-    </main>
+    const sizeBtn = e.target.closest("[data-set-size]");
+    if (sizeBtn) {
+      state.textSize = sizeBtn.dataset.setSize;
+      store.setTextSize(state.textSize);
+      applyComfort();
+      renderHeaderState();
+      return;
+    }
 
-    <footer class="footer">
-      <div class="wrap footer__inner">
-        <p class="footer__note" id="footer-note"></p>
-        <div>
-          <div class="footer__links">
-            <a href="#/help" data-page="help">${esc(STRINGS[state.lang].navHelp)}</a>
-            <a href="#/about" data-page="about">${esc(STRINGS[state.lang].navAbout)}</a>
-          </div>
-          <p class="muted" style="margin:.5rem 0 0" id="footer-rights"></p>
-          <p class="footer__credit">
-            <span id="footer-credit-label"></span>
-            <a href="${esc(CREATOR.url)}" rel="noopener" id="footer-credit-name">${esc(CREATOR.name)}</a>
-          </p>
-        </div>
-      </div>
-    </footer>
+    const langBtn = e.target.closest("[data-lang]");
+    if (langBtn) {
+      const next = langBtn.dataset.lang;
+      if (STRINGS[next] && next !== state.lang) {
+        state.lang = next;
+        store.setLang(next);
+        renderAll();
+      }
+      return;
+    }
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  `;
+    const routeLink = e.target.closest("[data-route]");
+    if (routeLink) {
+      e.preventDefault();
+      navigateTo({ page: routeLink.dataset.route });
+      return;
+    }
+
+    const openTopicEl = e.target.closest("[data-open-topic]");
+    if (openTopicEl) {
+      e.preventDefault();
+      navigateTo({ page: "topic", slug: openTopicEl.dataset.openTopic });
+      return;
+    }
+
+    const openJourneyEl = e.target.closest("[data-open-journey]");
+    if (openJourneyEl) {
+      e.preventDefault();
+      navigateTo({ page: "journey", slug: openJourneyEl.dataset.openJourney });
+      return;
+    }
+
+    // Today actions
+    if (e.target.closest("#daily-next")) {
+      const total = state.daily?.entries?.length || 0;
+      if (total) state.dailyIndex = (state.dailyIndex + 1) % total;
+      renderToday();
+      return;
+    }
+    if (e.target.closest("#daily-reset")) {
+      state.dailyIndex = dailyIndexForToday();
+      renderToday();
+      return;
+    }
+    if (e.target.closest("#daily-copy")) {
+      const entry = todayEntry();
+      if (entry) {
+        const v = L(entry);
+        copyText(`${v.text}\n— ${v.ref}`);
+      }
+      return;
+    }
+    if (e.target.closest("#daily-share-card")) {
+      const entry = todayEntry();
+      if (entry) openVerseCard(entry, entry.field);
+      return;
+    }
+
+    // Mood triage
+    const moodBtn = e.target.closest("[data-mood]");
+    if (moodBtn) {
+      const id = moodBtn.dataset.mood;
+      state.lastMood = state.lastMood === id ? "" : id;
+      store.setLastMood(state.lastMood);
+      renderToday();
+      return;
+    }
+    if (e.target.closest("#mood-clear")) {
+      state.lastMood = "";
+      store.setLastMood("");
+      renderToday();
+      return;
+    }
+
+    // Struggles filters
+    const groupChip = e.target.closest(".chip[data-group]");
+    if (groupChip) {
+      state.group = groupChip.dataset.group;
+      $$(".chip[data-group]").forEach((c) =>
+        c.setAttribute("aria-pressed", String(c.dataset.group === state.group))
+      );
+      renderTopicResults();
+      return;
+    }
+    if (e.target.closest("#toggle-sa-only")) {
+      state.saOnly = !state.saOnly;
+      $("#toggle-sa-only")?.setAttribute("aria-pressed", String(state.saOnly));
+      renderTopicResults();
+      return;
+    }
+
+    // Topic reader actions
+    const passageTab = e.target.closest("[data-passage-idx]");
+    if (passageTab) {
+      state.passageIdx = Number(passageTab.dataset.passageIdx) || 0;
+      if (state.topicSlug) {
+        state.positions[state.topicSlug] = state.passageIdx;
+        store.savePositions(state.positions);
+      }
+      renderTopic();
+      return;
+    }
+    if (e.target.closest("#prev-passage")) {
+      stepPassage(-1);
+      return;
+    }
+    if (e.target.closest("#next-passage")) {
+      stepPassage(1);
+      return;
+    }
+    if (e.target.closest("#topic-copy-verse")) {
+      const topic = state.content?.topics.find((x) => x.slug === state.topicSlug);
+      const p = topic?.passages[state.passageIdx];
+      if (p) {
+        const v = L(p);
+        copyText(`${v.text}\n— ${v.ref}`);
+      }
+      return;
+    }
+    if (e.target.closest("#topic-share-card")) {
+      const topic = state.content?.topics.find((x) => x.slug === state.topicSlug);
+      const p = topic?.passages[state.passageIdx];
+      if (p) openVerseCard(p, p.field);
+      return;
+    }
+
+    const toggleSave = e.target.closest("#toggle-saved");
+    if (toggleSave) {
+      const slug = toggleSave.dataset.topic;
+      const wasSaved = state.saved.includes(slug);
+      state.saved = store.toggleSavedTopic(slug, state.saved);
+      renderTopic();
+      toast(wasSaved ? t("unsavedToast") : t("savedToast"));
+      return;
+    }
+
+    if (e.target.closest("#toggle-quick-journal")) {
+      state.quickJournalOpen = !state.quickJournalOpen;
+      const box = $("#inline-journal");
+      if (box) {
+        box.hidden = !state.quickJournalOpen;
+        if (state.quickJournalOpen) $("#quick-journal-input")?.focus();
+      }
+      return;
+    }
+    if (e.target.closest("#quick-journal-save")) {
+      const input = $("#quick-journal-input");
+      const text = input?.value.trim();
+      if (!text) return;
+      const next = store.addEntry(text, { topicSlug: state.topicSlug });
+      if (!next) {
+        toast(t("saveFailed"));
+        return;
+      }
+      state.journal = next;
+      state.quickJournalOpen = false;
+      renderTopic();
+      toast(t("saved"));
+      return;
+    }
+
+    // Journey reader actions
+    const jDayBtn = e.target.closest("[data-journey-day]");
+    if (jDayBtn) {
+      state.journeyDay = Number(jDayBtn.dataset.journeyDay) || 1;
+      renderJourneyReader();
+      return;
+    }
+    if (e.target.closest("#journey-prev-day")) {
+      if (state.journeyDay > 1) {
+        state.journeyDay -= 1;
+        renderJourneyReader();
+      }
+      return;
+    }
+    if (e.target.closest("#journey-next-day")) {
+      const j = state.journeysData?.journeys?.find((x) => x.slug === state.journeySlug);
+      if (j && state.journeyDay < j.days.length) {
+        state.journeyDay += 1;
+        renderJourneyReader();
+      }
+      return;
+    }
+    const jToggle = e.target.closest("#journey-toggle-day");
+    if (jToggle) {
+      state.journeys = store.toggleJourneyDay(
+        jToggle.dataset.slug,
+        Number(jToggle.dataset.day)
+      );
+      renderJourneyReader();
+      return;
+    }
+    const jReset = e.target.closest("#journey-reset");
+    if (jReset) {
+      if (confirm(t("journeyConfirmReset"))) {
+        state.journeys = store.resetJourney(jReset.dataset.slug);
+        state.journeyDay = 1;
+        renderJourneyReader();
+      }
+      return;
+    }
+    if (e.target.closest("#journey-copy-verse")) {
+      const j = state.journeysData?.journeys?.find((x) => x.slug === state.journeySlug);
+      const d = j?.days.find((x) => x.day === state.journeyDay);
+      if (d?.passage) {
+        const v = L(d.passage);
+        copyText(`${v.text}\n— ${v.ref}`);
+      }
+      return;
+    }
+    if (e.target.closest("#journey-share-card")) {
+      const j = state.journeysData?.journeys?.find((x) => x.slug === state.journeySlug);
+      const d = j?.days.find((x) => x.day === state.journeyDay);
+      if (d?.passage) openVerseCard(d.passage, d.passage.field);
+      return;
+    }
+
+    // Prayer Room
+    const pTab = e.target.closest("[data-prayer-tab]");
+    if (pTab) {
+      state.prayerTab = pTab.dataset.prayerTab;
+      renderPrayerRoom();
+      return;
+    }
+    const pCat = e.target.closest("[data-prayer-cat]");
+    if (pCat) {
+      state.prayerCategory = pCat.dataset.prayerCat;
+      renderPrayerRoom();
+      return;
+    }
+    const copyPrayer = e.target.closest("[data-copy-prayer]");
+    if (copyPrayer) {
+      const p = (state.prayersData?.prayers || []).find(
+        (x) => x.id === copyPrayer.dataset.copyPrayer
+      );
+      if (p) copyText(`${L(p.title)}\n\n${L(p.text)}`);
+      return;
+    }
+    const savePrayer = e.target.closest("[data-save-prayer]");
+    if (savePrayer) {
+      const id = savePrayer.dataset.savePrayer;
+      const was = state.savedPrayers.includes(id);
+      state.savedPrayers = store.toggleSavedPrayer(id, state.savedPrayers);
+      renderPrayerRoom();
+      toast(was ? t("unsavedToast") : t("prayerSaved"));
+      return;
+    }
+    const pFilter = e.target.closest("[data-personal-filter]");
+    if (pFilter) {
+      state.personalPrayerFilter = pFilter.dataset.personalFilter;
+      state.answeringPrayerId = null;
+      renderPrayerRoom();
+      return;
+    }
+    const startAns = e.target.closest("[data-start-answer]");
+    if (startAns) {
+      state.answeringPrayerId = startAns.dataset.startAnswer;
+      renderPrayerRoom();
+      $(`#gratitude-input-${CSS.escape(state.answeringPrayerId)}`)?.focus();
+      return;
+    }
+    if (e.target.closest("[data-cancel-answer]")) {
+      state.answeringPrayerId = null;
+      renderPrayerRoom();
+      return;
+    }
+    const confirmAns = e.target.closest("[data-confirm-answer]");
+    if (confirmAns) {
+      const id = confirmAns.dataset.confirmAnswer;
+      const note = $(`#gratitude-input-${CSS.escape(id)}`)?.value || "";
+      const next = store.togglePrayerAnswered(id, note);
+      if (next) state.prayers = next;
+      state.answeringPrayerId = null;
+      renderPrayerRoom();
+      return;
+    }
+    const reopenP = e.target.closest("[data-reopen-prayer]");
+    if (reopenP) {
+      const next = store.togglePrayerAnswered(reopenP.dataset.reopenPrayer, null);
+      if (next) state.prayers = next;
+      renderPrayerRoom();
+      return;
+    }
+    const delP = e.target.closest("[data-delete-prayer]");
+    if (delP) {
+      if (confirm(t("prayerConfirmDelete"))) {
+        const next = store.deletePrayer(delP.dataset.deletePrayer);
+        if (next) state.prayers = next;
+        renderPrayerRoom();
+      }
+      return;
+    }
+
+    // My Path & Journal
+    const promptBtn = e.target.closest("[data-prompt]");
+    if (promptBtn) {
+      const box = $("#journal-input");
+      if (box) {
+        box.value = box.value
+          ? `${box.value}\n${promptBtn.dataset.prompt}\n`
+          : `${promptBtn.dataset.prompt}\n`;
+        state.journalDraft = box.value;
+        box.focus();
+      }
+      return;
+    }
+    if (e.target.closest("#journal-save")) {
+      const box = $("#journal-input");
+      const text = box?.value.trim();
+      if (!text) return;
+      const next = store.addEntry(text);
+      if (!next) {
+        toast(t("saveFailed"));
+        return;
+      }
+      state.journal = next;
+      state.journalDraft = "";
+      renderMyPath();
+      toast(t("saved"));
+      return;
+    }
+    const jFilter = e.target.closest("[data-journal-filter]");
+    if (jFilter) {
+      state.journalFilter = jFilter.dataset.journalFilter;
+      renderMyPath();
+      return;
+    }
+    const delEntry = e.target.closest("[data-delete-entry]");
+    if (delEntry) {
+      if (confirm(t("confirmDelete"))) {
+        const next = store.removeEntry(delEntry.dataset.deleteEntry);
+        if (next) {
+          state.journal = next;
+          renderMyPath();
+        } else {
+          toast(t("deleteFailed"));
+        }
+      }
+      return;
+    }
+    if (e.target.closest("#backup-export")) {
+      const payload = store.exportAllData();
+      const blob = new Blob([JSON.stringify(payload, null, 2)], {
+        type: "application/json",
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `pad-van-genade-backup-${localISODate()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      return;
+    }
+    if (e.target.closest("#mypath-print")) {
+      window.print();
+      return;
+    }
+    if (e.target.closest("#clear-all-data")) {
+      if (confirm(t("myPathConfirmClearAll"))) {
+        store.clearAllData();
+        Object.assign(
+          state,
+          store.loadSaved((state.content?.topics || []).map((x) => x.slug))
+        );
+        state.lastMood = "";
+        renderAll();
+        toast(t("myPathCleared"));
+      }
+      return;
+    }
+
+    // Help filters
+    const helpMode = e.target.closest("[data-helpmode]");
+    if (helpMode) {
+      state.helpMode = helpMode.dataset.helpmode;
+      renderHelp();
+      return;
+    }
+    const helpTag = e.target.closest("[data-helptag]");
+    if (helpTag) {
+      state.helpTag = helpTag.dataset.helptag;
+      renderHelp();
+      return;
+    }
+    if (e.target.closest("#help-urgent-toggle")) {
+      state.helpUrgentOnly = !state.helpUrgentOnly;
+      renderHelp();
+      return;
+    }
+    if (e.target.closest("#help-reset-filters")) {
+      state.helpTag = "all";
+      state.helpUrgentOnly = false;
+      renderHelp();
+      return;
+    }
+
+    // Speech Read Aloud
+    const speakBtn = e.target.closest("[data-speak-text]");
+    if (speakBtn) {
+      toggleSpeak(speakBtn.dataset.speakText, speakBtn.dataset.speakId);
+      return;
+    }
+
+    // PWA Install
+    if (e.target.closest("#pwa-install-btn") && state.deferredInstallPrompt) {
+      state.deferredInstallPrompt.prompt();
+      state.deferredInstallPrompt.userChoice.finally(() => {
+        state.deferredInstallPrompt = null;
+        renderAbout();
+      });
+    }
+  });
+
+  // Form submissions (personal prayer)
+  document.addEventListener("submit", (e) => {
+    if (e.target.id === "personal-prayer-form") {
+      e.preventDefault();
+      const input = $("#prayer-text-input");
+      const select = $("#prayer-cat-select");
+      const text = input?.value.trim();
+      if (!text) return;
+      const next = store.addPrayer({
+        text,
+        category: select?.value || "algemeen",
+      });
+      if (!next) {
+        toast(t("saveFailed"));
+        return;
+      }
+      state.prayers = next;
+      renderPrayerRoom();
+      toast(t("saved"));
+    }
+  });
+
+  // Debounced live search preserving input focus (never rebuild #page-struggles)
+  document.addEventListener("input", (e) => {
+    if (e.target.id === "journal-input") {
+      state.journalDraft = e.target.value;
+      return;
+    }
+    if (e.target.id === "topic-search") {
+      state.query = e.target.value;
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => renderTopicResults(), 120);
+    }
+  });
+
+  // Backup JSON import
+  document.addEventListener("change", async (e) => {
+    if (e.target.id !== "backup-import") return;
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const result = store.importAllData(text);
+      if (!result.ok) {
+        toast(t("myPathImportError"));
+        return;
+      }
+      Object.assign(
+        state,
+        store.loadSaved((state.content?.topics || []).map((x) => x.slug))
+      );
+      renderAll();
+      toast(t("myPathImportSuccess"));
+    } catch {
+      toast(t("myPathImportError"));
+    } finally {
+      e.target.value = "";
+    }
+  });
+
+  // Keyboard arrow navigation in top nav
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && state.comfortOpen) {
+      state.comfortOpen = false;
+      renderHeaderState();
+      $("#comfort-trigger")?.focus();
+      return;
+    }
+    if (!e.target.closest("#top-nav")) return;
+    const keys = ["ArrowRight", "ArrowLeft", "Home", "End"];
+    if (!keys.includes(e.key)) return;
+    const links = $$("#top-nav .nav__link");
+    const i = links.indexOf(document.activeElement);
+    if (i < 0 || !links.length) return;
+    e.preventDefault();
+    const next =
+      e.key === "Home"
+        ? links[0]
+        : e.key === "End"
+        ? links[links.length - 1]
+        : links[(i + (e.key === "ArrowRight" ? 1 : -1) + links.length) % links.length];
+    next.focus();
+  });
+
+  window.addEventListener("hashchange", () => {
+    navigateTo(parseHash(), { replace: true });
+  });
+
+  window.addEventListener("online", () => {
+    state.online = true;
+    renderHeaderState();
+  });
+
+  window.addEventListener("offline", () => {
+    state.online = false;
+    renderHeaderState();
+  });
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    state.deferredInstallPrompt = e;
+    if (state.page === "about") renderAbout();
+  });
+}
+
+function stepPassage(delta) {
+  const topic = state.content?.topics.find((x) => x.slug === state.topicSlug);
+  if (!topic || topic.passages.length < 2) return;
+  state.passageIdx =
+    (state.passageIdx + delta + topic.passages.length) % topic.passages.length;
+  state.positions[topic.slug] = state.passageIdx;
+  store.savePositions(state.positions);
+  renderTopic();
 }
 
 function renderFatal(err) {
   console.error(err);
   document.getElementById("app").innerHTML = `
     <main class="wrap" style="padding-block:4rem">
-      <div class="card measure" style="margin-inline:auto">
+      <div class="card measure--center">
         <h2>${esc(state.lang === "af" ? "Iets het fout gegaan" : "Something went wrong")}</h2>
-        <p>${esc(state.lang === "af"
-          ? "Die bladsy kon nie laai nie. Laai die bladsy weer of probeer later."
-          : "The page could not load. Reload, or try again later.")}</p>
+        <p>${esc(
+          state.lang === "af"
+            ? "Die bladsy kon nie laai nie. Laai die bladsy weer of probeer later."
+            : "The page could not load. Reload, or try again later."
+        )}</p>
         <pre class="muted" style="white-space:pre-wrap;overflow:auto">${esc(String(err))}</pre>
       </div>
     </main>`;
@@ -1064,9 +2637,7 @@ function renderFatal(err) {
 
 function registerSW() {
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
-    navigator.serviceWorker.register("sw.js").catch(() => {
-      /* Offline support is a bonus, not a requirement. */
-    });
+    navigator.serviceWorker.register("sw.js").catch(() => {});
   }
 }
 

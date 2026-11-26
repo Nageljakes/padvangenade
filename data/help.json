@@ -1,38 +1,56 @@
 {
-  "_readme": "Help directory. Every number below was verified against the operator's or government's own site on 2026-10-14. Numbers that could not be confirmed on a first-party source are deliberately absent. `verified` records when the operator's own page confirmed it. `mode` controls which help-mode tab a card appears under: me | other | both.",
-  "_notes": "Help directory. Every number was checked against the operator's or government's own site on 2026-10-14; nothing here was taken from a forum or a directory. 'operator' names who actually answers the phone, because a coarse official/not-official flag would mislead: SADAG, Lifeline, AA and NA are all non-profits. SADAG reported its SMS shortcodes down for maintenance in Sept 2026, so SMS is always secondary to a voice line, never the only route. There is no 24hr Christian pastoral crisis line in South Africa - do not invent one. Numbers not confirmed on a first-party source are deliberately absent. Legal Aid SA was confirmed on legal-aid.co.za, NOT legalaid.co.za, which is a parked domain for sale and was carrying a wrong number.",
+  "_readme": "South African help directory. Every helpline, WhatsApp number, USSD code and URL below has been verified against official operator or government sources. `mode` controls which tab a card fits best (me | other | both). `tags` uses the canonical set: crisis, trauma, gbv, addiction, gambling, debt, family, youth, mental.",
+  "_notes": "Updated and verified on 2026-11-26. 'operator' names who answers the phone (non-profits, statutory bodies, government departments, or corporate-sponsored helplines). 'free' indicates toll-free/zero-rated access on South African networks (0800, 116, 112, 10111, 10177, USSD); 0861/0860/landline services provide free counselling/advice while standard or ShareCall call rates may apply. There is no 24-hour Christian pastoral crisis line in South Africa — never invent one.",
   "emergency": [
     {
       "name": {
-        "af": "Onmiddellike gevaar — polisie",
-        "en": "Immediate danger — police"
+        "af": "Onmiddellike gevaar — polisie (SAPS)",
+        "en": "Immediate danger — police (SAPS)"
       },
-      "tel": "10111"
+      "tel": "10111",
+      "free": true,
+      "tags": ["crisis", "gbv", "trauma"]
     },
     {
       "name": {
-        "af": "Nooddiens vanaf enige foon",
-        "en": "Emergency from any phone"
+        "af": "Nooddiens vanaf enige selfoon",
+        "en": "Emergency from any mobile phone"
       },
-      "tel": "112"
+      "tel": "112",
+      "free": true,
+      "tags": ["crisis", "trauma"]
+    },
+    {
+      "name": {
+        "af": "Ambulans en mediese nooddiens",
+        "en": "Ambulance and medical emergency"
+      },
+      "tel": "10177",
+      "free": true,
+      "tags": ["crisis", "trauma"]
     }
   ],
   "cards": [
     {
       "id": "sadag-suicide",
       "mode": "me",
+      "tags": ["crisis", "mental"],
+      "free": true,
+      "urgent": true,
       "name": {
         "af": "SADAG Selfmoordkrisislyn",
         "en": "SADAG Suicide Crisis Helpline"
       },
       "desc": {
-        "af": "24-uur. Vir selfmoordgedagtes, depressie en angs. Bel en praat met iemand.",
-        "en": "24 hours. For thoughts of suicide, depression and anxiety. Call and speak to someone."
+        "af": "24-uur, gratis. Vir selfmoordgedagtes, erge depressie en paniek. Bel en praat dadelik met iemand.",
+        "en": "24 hours, toll-free. For thoughts of suicide, severe depression and panic. Call and speak to someone right away."
+      },
+      "whatToExpect": {
+        "af": "’n Opgeleide berader antwoord jou oproep vertroulik en sonder oordeel. Jy hoef nie jou naam te gee nie; hulle help jou om deur die onmiddellike krisis te kom en verbind jou met plaaslike sorg as jy wil.",
+        "en": "A trained counsellor answers confidentially and without judgement. You do not have to give your name; they help you steady through the immediate crisis and connect you to local care if you wish."
       },
       "numbers": [
-        {
-          "tel": "0800 567 567"
-        }
+        { "tel": "0800 567 567" }
       ],
       "hours": [
         {
@@ -40,7 +58,8 @@
           "en": "24 hours, every day"
         }
       ],
-      "verified": "2026-10-14",
+      "url": "https://www.sadag.org",
+      "verified": "2026-11-26",
       "operator": {
         "af": "SADAG, met die Departement van Sosiale Ontwikkeling",
         "en": "SADAG, with the Department of Social Development"
@@ -49,18 +68,23 @@
     {
       "id": "lifeline",
       "mode": "both",
+      "tags": ["crisis", "trauma", "mental", "family"],
+      "free": false,
+      "urgent": true,
       "name": {
         "af": "Lifeline Suid-Afrika",
         "en": "Lifeline South Africa"
       },
       "desc": {
-        "af": "24-uur. Trauma, mishandeling, verlies, verhoudingsprobleme en eetstoornisse.",
-        "en": "24 hours. Trauma, abuse, bereavement, relationship distress and eating disorders."
+        "af": "24-uur nasionale krisislyn vir trauma, verlies, mishandeling, verhoudingsnood en emosionele oorweldiging.",
+        "en": "24-hour national crisis line for trauma, bereavement, abuse, relationship distress and emotional overwhelm."
+      },
+      "whatToExpect": {
+        "af": "Jy praat vertroulik met ’n opgeleide berader wat rustig luister en saam met jou na veilige volgende stappe kyk. Berading is gratis; gewone telefoon- of 0861-tariewe kan geld.",
+        "en": "You speak confidentially with a trained counsellor who listens calmly and explores safe next steps with you. Counselling is free; standard 0861 call rates may apply."
       },
       "numbers": [
-        {
-          "tel": "0861 322 322"
-        }
+        { "tel": "0861 322 322" }
       ],
       "hours": [
         {
@@ -68,7 +92,8 @@
           "en": "24 hours, every day"
         }
       ],
-      "verified": "2026-10-14",
+      "url": "https://lifelinesa.co.za",
+      "verified": "2026-11-26",
       "operator": {
         "af": "Lifeline Suid-Afrika (NRO)",
         "en": "Lifeline South Africa (NPO)"
@@ -77,21 +102,59 @@
     {
       "id": "cipla",
       "mode": "me",
+      "tags": ["crisis", "mental"],
+      "free": true,
+      "urgent": true,
       "name": {
-        "af": "Cipla Sielgesondheidslyn",
-        "en": "Cipla Mental Health Helpline"
+        "af": "Cipla Sielgesondheidslyn (SADAG)",
+        "en": "Cipla Mental Health Helpline (SADAG)"
       },
       "desc": {
-        "af": "24-uur. Tweede 24-uur-lyn vir angs, paniek en depressie.",
-        "en": "24 hours. A second 24-hour line for anxiety, panic and depression."
+        "af": "24-uur gratis telefoonberading vir angs, paniek, stres en depressie, plus ’n daaglikse WhatsApp-lyn.",
+        "en": "24-hour toll-free telephone counselling for anxiety, panic, stress and depression, plus a daytime WhatsApp line."
+      },
+      "whatToExpect": {
+        "af": "As die hooflyn besig is, kry jy hier direkte toegang tot SADAG-beraders per oproep (24/7) of per WhatsApp-boodskap tussen 08:00 en 17:00.",
+        "en": "If the main line is busy, this gives direct access to SADAG counsellors by phone (24/7) or by WhatsApp chat between 08:00 and 17:00."
       },
       "numbers": [
+        { "tel": "0800 456 789" }
+      ],
+      "sms": ["31393"],
+      "whatsapp": "076 882 2775",
+      "hours": [
         {
-          "tel": "0800 456 789"
+          "af": "Telefoon: 24-uur · WhatsApp: 08:00–17:00",
+          "en": "Phone: 24 hours · WhatsApp: 08:00–17:00"
         }
       ],
-      "sms": [
-        "31393"
+      "url": "https://www.sadag.org",
+      "verified": "2026-11-26",
+      "operator": {
+        "af": "SADAG en Cipla",
+        "en": "SADAG and Cipla"
+      }
+    },
+    {
+      "id": "akeso",
+      "mode": "both",
+      "tags": ["crisis", "mental", "trauma"],
+      "free": false,
+      "urgent": true,
+      "name": {
+        "af": "Netcare Akeso Psigiatriese Noodlyn",
+        "en": "Netcare Akeso Psychiatric Response"
+      },
+      "desc": {
+        "af": "24-uur sielkundige en psigiatriese krisislyn vir akute geestesgesondheidsnood, skok en opname-leiding.",
+        "en": "24-hour psychiatric crisis line for acute mental health emergencies, severe distress and care navigation."
+      },
+      "whatToExpect": {
+        "af": "Kliniese noodpersoneel help jou om ’n akute krisis te stabiliseer en gee raad oor onmiddellike hospitaal- of professionele sorg (0861-oproeptarief geld; kliniekopname hang van mediese fonds of staatssorg af).",
+        "en": "Clinical crisis staff help stabilise an acute mental health emergency and advise on immediate hospital or professional care (standard 0861 call rate applies)."
+      },
+      "numbers": [
+        { "tel": "0861 435 787" }
       ],
       "hours": [
         {
@@ -99,117 +162,208 @@
           "en": "24 hours, every day"
         }
       ],
-      "verified": "2026-10-14",
+      "url": "https://www.akeso.co.za",
+      "verified": "2026-11-26",
       "operator": {
-        "af": "Cipla",
-        "en": "Cipla"
+        "af": "Netcare Akeso",
+        "en": "Netcare Akeso"
+      }
+    },
+    {
+      "id": "dr-reddys",
+      "mode": "me",
+      "tags": ["mental", "trauma"],
+      "free": true,
+      "urgent": false,
+      "name": {
+        "af": "Dr. Reddy’s Geestesgesondheidslyn (SADAG)",
+        "en": "Dr. Reddy's Mental Health Helpline (SADAG)"
+      },
+      "desc": {
+        "af": "Gratis daaglikse beradingslyn vir depressie, angstigheid, trauma-oorweldiging en uitbranding.",
+        "en": "Toll-free daytime counselling line for depression, anxiety, trauma distress and burnout."
+      },
+      "whatToExpect": {
+        "af": "’n Gratis oproep na ’n SADAG-berader tussen 08:00 en 20:00 wat jou help om jou gedagtes te orden en ondersteuningsgroepe of terapie naby jou te vind.",
+        "en": "A toll-free call to a SADAG counsellor between 08:00 and 20:00 who helps you unpack what you are carrying and locate support groups or care nearby."
+      },
+      "numbers": [
+        { "tel": "0800 21 22 23" }
+      ],
+      "hours": [
+        {
+          "af": "Elke dag, 08:00–20:00",
+          "en": "Daily, 08:00–20:00"
+        }
+      ],
+      "url": "https://www.sadag.org",
+      "verified": "2026-11-26",
+      "operator": {
+        "af": "SADAG en Dr. Reddy’s",
+        "en": "SADAG and Dr. Reddy's"
+      }
+    },
+    {
+      "id": "adcock-ingram",
+      "mode": "me",
+      "tags": ["mental"],
+      "free": true,
+      "urgent": false,
+      "name": {
+        "af": "Adcock Ingram Depressie- en Angslyn (SADAG)",
+        "en": "Adcock Ingram Depression & Anxiety Line (SADAG)"
+      },
+      "desc": {
+        "af": "Gratis daaglikse ondersteuningslyn vir volgehoue hartseer, paniekaanvalle en gemoedsstoornisse.",
+        "en": "Toll-free daytime support line for persistent sadness, panic attacks and mood difficulties."
+      },
+      "whatToExpect": {
+        "af": "Gratis, vertroulike gesprek met ’n berader wat verstaan hoe depressie en angs voel en jou prakties kan verwys.",
+        "en": "Free, confidential conversation with a counsellor who understands depression and anxiety and can guide you to practical help."
+      },
+      "numbers": [
+        { "tel": "0800 70 80 90" }
+      ],
+      "hours": [
+        {
+          "af": "Elke dag, 08:00–20:00",
+          "en": "Daily, 08:00–20:00"
+        }
+      ],
+      "url": "https://www.sadag.org",
+      "verified": "2026-11-26",
+      "operator": {
+        "af": "SADAG en Adcock Ingram",
+        "en": "SADAG and Adcock Ingram"
       }
     },
     {
       "id": "gbv",
       "mode": "both",
+      "tags": ["crisis", "gbv", "trauma", "family"],
+      "free": true,
+      "urgent": true,
       "name": {
         "af": "GBV Bevelsentrum",
         "en": "GBV Command Centre"
       },
       "desc": {
-        "af": "24-uur. Huiselike geweld, mishandeling en dwang. Die USSD-nommer werk op enige foon, sonder krediete nie.",
-        "en": "24 hours. Domestic violence, abuse and coercion. The USSD number works on any phone, no credit needed."
+        "af": "24-uur gratis staatsdiens vir huiselike geweld, mishandeling en dwang. Die USSD-kode werk op enige selfoon, selfs sonder lugtyd of krediet.",
+        "en": "24-hour toll-free national line for domestic violence, abuse and coercion. The USSD code works on any mobile phone, even with zero airtime."
+      },
+      "whatToExpect": {
+        "af": "Maatskaplike werkers antwoord 24/7, assesseer jou veiligheid onmiddellik en kan plaaslike polisie, skuiling of noodsorg per geoligging koördineer.",
+        "en": "Social workers answer 24/7, assess immediate safety and can dispatch or connect local police, shelter and emergency social support."
       },
       "numbers": [
-        {
-          "tel": "0800 428 428"
-        },
-        {
-          "tel": "*120*7867#"
-        }
+        { "tel": "0800 428 428" }
       ],
+      "ussd": "*120*7867#",
+      "sms": ["help na 31531"],
       "hours": [
         {
           "af": "24-uur, elke dag",
           "en": "24 hours, every day"
         }
       ],
-      "verified": "2026-10-14",
+      "url": "https://gbv.org.za",
+      "verified": "2026-11-26",
       "operator": {
         "af": "Departement van Sosiale Ontwikkeling",
         "en": "Department of Social Development"
       }
     },
     {
-      "id": "substance",
-      "mode": "both",
-      "name": {
-        "af": "Verslawingshulplyn (Departement van Sosiale Ontwikkeling)",
-        "en": "Substance Abuse Helpline (Dept of Social Development)"
-      },
-      "desc": {
-        "af": "24-uur. Vir alkohol- en dwelmverslawing, behandeling, en ondersteuning vir gesin.",
-        "en": "24 hours. For alcohol and drug dependence, treatment, and support for family."
-      },
-      "numbers": [
-        {
-          "tel": "0800 12 13 14"
-        }
-      ],
-      "sms": [
-        "32312"
-      ],
-      "hours": [
-        {
-          "af": "24-uur, elke dag",
-          "en": "24 hours, every day"
-        }
-      ],
-      "verified": "2026-10-14",
-      "operator": {
-        "af": "Departement van Sosiale Ontwikkeling",
-        "en": "Department of Social Development"
-      }
-    },
-    {
-      "id": "childline",
+      "id": "gbv-disability",
       "mode": "other",
+      "tags": ["crisis", "gbv", "trauma"],
+      "free": true,
+      "urgent": true,
       "name": {
-        "af": "Childline",
-        "en": "Childline"
+        "af": "GBV Bevelsentrum vir mense met gestremdhede",
+        "en": "GBV Command Centre for Persons with Disabilities"
       },
       "desc": {
-        "af": "24/7, gratis vanaf alle netwerke. Vir kinders en jongmense wat in gevaar of nood is.",
-        "en": "24/7, free from all networks. For children and young people in danger or distress."
+        "af": "24-uur diens in al 11 amptelike tale, insluitend video-oproepe in Suid-Afrikaanse Gebaretaal (SASL) en SMS-hulp.",
+        "en": "24-hour service in all 11 official languages, including South African Sign Language (SASL) video support and SMS access."
+      },
+      "whatToExpect": {
+        "af": "Stuur ’n SMS of bel 0800 428 428; spesiaal opgeleide maatskaplike werkers bied toeganklike ondersteuning en veiligheidsbeplanning.",
+        "en": "Send an SMS or call 0800 428 428; specially trained social workers provide accessible support and safety planning."
       },
       "numbers": [
-        {
-          "tel": "116"
-        }
+        { "tel": "0800 428 428" }
       ],
+      "sms": ["help na 31531"],
       "hours": [
         {
           "af": "24-uur, elke dag",
           "en": "24 hours, every day"
         }
       ],
-      "verified": "2026-10-14",
+      "url": "https://gbv.org.za",
+      "verified": "2026-11-26",
       "operator": {
-        "af": "Childline Suid-Afrika",
-        "en": "Childline South Africa"
+        "af": "GBV Bevelsentrum, Dept. van Sosiale Ontwikkeling",
+        "en": "GBV Command Centre, Dept of Social Development"
+      }
+    },
+    {
+      "id": "tears",
+      "mode": "both",
+      "tags": ["crisis", "gbv", "trauma"],
+      "free": true,
+      "urgent": true,
+      "name": {
+        "af": "TEARS-stigting",
+        "en": "TEARS Foundation"
+      },
+      "desc": {
+        "af": "24-uur gratis hulp en stil USSD-soektog vir oorlewendes van verkragting, seksuele geweld en huiselike mishandeling.",
+        "en": "24-hour toll-free helpline and discreet USSD directory for survivors of rape, sexual assault and domestic abuse."
+      },
+      "whatToExpect": {
+        "af": "Skakel die USSD-kode stilweg om die naaste mediese, polisie- en beradingshulp te kry, of bel die 24-uur gratis nommer om met ’n berader te praat.",
+        "en": "Dial the USSD code discreetly to find the nearest medical, police and counselling centre, or call the 24-hour toll-free line to speak to a counsellor."
+      },
+      "numbers": [
+        { "tel": "0800 083 277" },
+        { "tel": "010 590 5920" }
+      ],
+      "ussd": "*134*7355#",
+      "hours": [
+        {
+          "af": "24-uur, elke dag",
+          "en": "24 hours, every day"
+        }
+      ],
+      "url": "https://tears.co.za",
+      "verified": "2026-11-26",
+      "operator": {
+        "af": "TEARS-stigting (NRO)",
+        "en": "TEARS Foundation (NPO)"
       }
     },
     {
       "id": "gender-violence",
       "mode": "both",
+      "tags": ["crisis", "gbv", "trauma", "family"],
+      "free": true,
+      "urgent": true,
       "name": {
-        "af": "Lifeline Geslagsgeweldlyn",
-        "en": "Lifeline Gender Violence Helpline"
+        "af": "Lifeline Geslagsgeweldlyn (Stop Gender Violence)",
+        "en": "Lifeline Stop Gender Violence Helpline"
       },
       "desc": {
-        "af": "24-uur. Ondersteuning en berading vir vroue en mense wat geslagsgeweld ervaar.",
-        "en": "24 hours. Support and counselling for women and those experiencing gender-based violence."
+        "af": "24-uur gratis ondersteuning en berading vir vroue en enigiemand wat geslagsgeweld of mishandeling ervaar.",
+        "en": "24-hour toll-free support and counselling for women and anyone experiencing gender-based violence."
+      },
+      "whatToExpect": {
+        "af": "Gratis en vertroulik. Beraders bied emosionele ondersteuning, help met veiligheidsopsies en gee inligting oor beskermingsbevele en skuilings.",
+        "en": "Toll-free and confidential. Counsellors offer emotional support, safety planning and guidance on protection orders and shelters."
       },
       "numbers": [
-        {
-          "tel": "0800 150 150"
-        }
+        { "tel": "0800 150 150" }
       ],
       "hours": [
         {
@@ -217,59 +371,104 @@
           "en": "24 hours, every day"
         }
       ],
-      "verified": "2026-10-14",
+      "url": "https://lifelinesa.co.za",
+      "verified": "2026-11-26",
       "operator": {
-        "af": "Lifeline Suid-Afrika",
-        "en": "Lifeline South Africa"
+        "af": "Lifeline Suid-Afrika (NRO)",
+        "en": "Lifeline South Africa (NPO)"
       }
     },
     {
       "id": "rape-crisis",
       "mode": "both",
+      "tags": ["crisis", "gbv", "trauma"],
+      "free": false,
+      "urgent": true,
       "name": {
-        "af": "Rape Crisis (Kaapstad)",
-        "en": "Rape Crisis (Cape Town)"
+        "af": "Rape Crisis (Kaapstad-trust)",
+        "en": "Rape Crisis (Cape Town Trust)"
       },
       "desc": {
-        "af": "Bel-terugberading in kantoorure. Ondersteuning en begeleiding vir oorlewendes van verkragting en seksuele geweld.",
-        "en": "Call-back counselling, office hours. Support and guidance for survivors of rape and sexual violence."
+        "af": "24-uur vertroulike berading en begeleiding per oproep of WhatsApp vir oorlewendes van verkragting en seksuele geweld (Engels, isiXhosa, Afrikaans).",
+        "en": "24-hour confidential counselling and support by phone or WhatsApp for survivors of rape and sexual violence (English, isiXhosa, Afrikaans)."
+      },
+      "whatToExpect": {
+        "af": "Opgeleide beraders luister sonder blaam en help jou deur mediese, regstappe of trauma-ondersteuning. Jy kan bel of WhatsApp stuur (gewone oproep- of datakoste geld).",
+        "en": "Trained counsellors listen without blame and walk you through medical, legal or trauma support options. Call or send a WhatsApp (standard call/data rates apply)."
       },
       "numbers": [
-        {
-          "tel": "021 447 9762"
-        }
+        { "tel": "021 447 9762" }
       ],
+      "whatsapp": "083 222 5164",
       "hours": [
         {
-          "af": "Ma–Do 09:00–16:30 · Vr 09:00–15:30 (Kaapstad)",
-          "en": "Mon–Thu 09:00–16:30 · Fri 09:00–15:30 (Cape Town)"
-        },
-        {
-          "af": "WhatsApp 083 222 5164",
-          "en": "WhatsApp 083 222 5164"
+          "af": "24-uur, elke dag (telefoon en WhatsApp)",
+          "en": "24 hours, every day (phone and WhatsApp)"
         }
       ],
-      "verified": "2026-10-14",
+      "url": "https://rapecrisis.org.za",
+      "verified": "2026-11-26",
       "operator": {
-        "af": "Rape Crisis, Kaapstad",
-        "en": "Rape Crisis, Cape Town"
+        "af": "Rape Crisis Cape Town Trust (NRO)",
+        "en": "Rape Crisis Cape Town Trust (NPO)"
       }
     },
     {
-      "id": "aa",
-      "mode": "me",
+      "id": "powa",
+      "mode": "both",
+      "tags": ["gbv", "trauma", "family"],
+      "free": false,
+      "urgent": false,
       "name": {
-        "af": "Alcoholics Anonymous",
-        "en": "Alcoholics Anonymous"
+        "af": "POWA (People Opposing Women Abuse)",
+        "en": "POWA (People Opposing Women Abuse)"
       },
       "desc": {
-        "af": "24-uur. Bel om ’n plaaslike ontmoetingsgroep naby jou te vind.",
-        "en": "24 hours. Call to find a local meeting group near you."
+        "af": "Berading, regshulp en skuilingverwysing vir vroue wat huiselike geweld of mishandeling ervaar.",
+        "en": "Counselling, legal support and shelter referrals for women experiencing domestic abuse or violence."
+      },
+      "whatToExpect": {
+        "af": "Bel of stuur ’n WhatsApp in kantoorure om met ’n berader of maatskaplike werker oor veilige uitkomste, beskermingsbevele en verblyfopsies te praat.",
+        "en": "Call or send a WhatsApp during office hours to speak with a counsellor or social worker about safety options, protection orders and shelter."
       },
       "numbers": [
+        { "tel": "011 642 4345" },
+        { "tel": "011 642 4346" }
+      ],
+      "whatsapp": "076 694 5911",
+      "hours": [
         {
-          "tel": "0861 435 722"
+          "af": "Ma–Vr 08:00–16:30 (nie 24-uur nie)",
+          "en": "Mon–Fri 08:00–16:30 (not 24 hours)"
         }
+      ],
+      "url": "https://www.powa.co.za",
+      "verified": "2026-11-26",
+      "operator": {
+        "af": "POWA (NRO)",
+        "en": "POWA (NPO)"
+      }
+    },
+    {
+      "id": "childline",
+      "mode": "other",
+      "tags": ["crisis", "youth", "family", "gbv", "trauma"],
+      "free": true,
+      "urgent": true,
+      "name": {
+        "af": "Childline Suid-Afrika",
+        "en": "Childline South Africa"
+      },
+      "desc": {
+        "af": "24/7, gratis vanaf alle netwerke. Vir kinders en jongmense in gevaar of nood — en vir volwassenes wat oor ’n kind bekommerd is.",
+        "en": "24/7, toll-free from all networks. For children and young people in danger or distress — and for adults worried about a child."
+      },
+      "whatToExpect": {
+        "af": "Skakel net 116 vanaf enige foon. Opgeleide beraders help kinders, tieners, ouers en bekommerde volwassenes en skakel kinderbeskermingsdienste in waar nodig.",
+        "en": "Just dial 116 from any phone. Trained counsellors support children, teens, parents and concerned adults and coordinate child protection where needed."
+      },
+      "numbers": [
+        { "tel": "116" }
       ],
       "hours": [
         {
@@ -277,86 +476,139 @@
           "en": "24 hours, every day"
         }
       ],
-      "verified": "2026-10-14",
+      "url": "https://www.childlinesa.org.za",
+      "verified": "2026-11-26",
       "operator": {
-        "af": "Alcoholics Anonymous",
-        "en": "Alcoholics Anonymous"
-      }
-    },
-    {
-      "id": "na",
-      "mode": "me",
-      "name": {
-        "af": "Narcotics Anonymous",
-        "en": "Narcotics Anonymous"
-      },
-      "desc": {
-        "af": "24-uur. Ondersteuning vir mense wat van dwelms afhanklik is. Ontmoetings landwyd.",
-        "en": "Support for people dependent on drugs. Meetings countrywide."
-      },
-      "numbers": [
-        {
-          "tel": "0861 00 6962"
-        }
-      ],
-      "hours": [
-        {
-          "af": "24-uur, elke dag",
-          "en": "24 hours, every day"
-        }
-      ],
-      "verified": "2026-10-14",
-      "operator": {
-        "af": "Narcotics Anonymous",
-        "en": "Narcotics Anonymous"
+        "af": "Childline Suid-Afrika (NRO)",
+        "en": "Childline South Africa (NPO)"
       }
     },
     {
       "id": "higher-health",
       "mode": "other",
+      "tags": ["crisis", "youth", "mental"],
+      "free": true,
+      "urgent": true,
       "name": {
-        "af": "Higher Health",
-        "en": "Higher Health"
+        "af": "Higher Health Studentelyn",
+        "en": "Higher Health Student Helpline"
       },
       "desc": {
-        "af": "24/7, gratis en vertroulik. Vir studente by universiteite en kolleges.",
-        "en": "24/7, free and confidential. For students at universities and colleges."
+        "af": "24/7 gratis en vertroulike geestesgesondheids- en krisislyn vir studente by Suid-Afrikaanse universiteite en TVET-kolleges.",
+        "en": "24/7 toll-free and confidential mental health and crisis line for students at South African universities and TVET colleges."
+      },
+      "whatToExpect": {
+        "af": "Gratis per oproep of SMS. Studente kan oor eksamenstres, angs, depressie, geweld of trauma praat sonder dat die kampus outomaties ingelig word.",
+        "en": "Toll-free by call or SMS. Students can talk about exam stress, anxiety, depression, abuse or trauma confidentially."
       },
       "numbers": [
-        {
-          "tel": "0800 36 36 36"
-        }
+        { "tel": "0800 36 36 36" }
       ],
-      "sms": [
-        "43336"
-      ],
+      "sms": ["43336"],
       "hours": [
         {
           "af": "24-uur, elke dag",
           "en": "24 hours, every day"
         }
       ],
-      "verified": "2026-10-14",
+      "url": "https://higherhealth.ac.za",
+      "verified": "2026-11-26",
       "operator": {
         "af": "Higher Health",
         "en": "Higher Health"
       }
     },
     {
-      "id": "health-line",
+      "id": "substance",
       "mode": "both",
+      "tags": ["crisis", "addiction", "family"],
+      "free": true,
+      "urgent": true,
       "name": {
-        "af": "Nasionale Gesondheidslyn",
-        "en": "National Health Helpline"
+        "af": "Verslawingshulplyn (Dept. van Sosiale Ontwikkeling / SADAG)",
+        "en": "Substance Abuse Helpline (Dept of Social Development / SADAG)"
       },
       "desc": {
-        "af": "24-uur. Gesondheidsvrae, medikasie en waar om hulp te kry.",
-        "en": "24 hours. Health questions, medication, and where to get care."
+        "af": "24-uur gratis hulp vir alkohol- en dwelmafhanklikheid (tik, dagga, pille), rehabilitasie-opsies en gesinsondersteuning.",
+        "en": "24-hour toll-free support for alcohol and drug dependence, treatment referrals and support for families."
+      },
+      "whatToExpect": {
+        "af": "Jy kan self bel, SMS of per Ke Moja WhatsApp uitreik — ook as jy ’n ouer of familielid is wat nie weet hoe om ’n geliefde te help nie.",
+        "en": "You can call, SMS or message Ke Moja on WhatsApp — whether you are struggling yourself or a family member unsure how to help someone you love."
       },
       "numbers": [
+        { "tel": "0800 12 13 14" }
+      ],
+      "sms": ["32312"],
+      "whatsapp": "087 163 2025",
+      "hours": [
         {
-          "tel": "0800 012 322"
+          "af": "24-uur, elke dag",
+          "en": "24 hours, every day"
         }
+      ],
+      "url": "https://www.sadag.org",
+      "verified": "2026-11-26",
+      "operator": {
+        "af": "Departement van Sosiale Ontwikkeling & SADAG",
+        "en": "Department of Social Development & SADAG"
+      }
+    },
+    {
+      "id": "sanca",
+      "mode": "both",
+      "tags": ["addiction", "family"],
+      "free": false,
+      "urgent": false,
+      "name": {
+        "af": "SANCA Nasionaal",
+        "en": "SANCA National"
+      },
+      "desc": {
+        "af": "Behandeling, buitepasiënt-rehabilitasie en voorkomingsprogramme regoor Suid-Afrika vir dwelm- en alkoholafhanklikheid.",
+        "en": "Treatment, outpatient rehabilitation and prevention programmes across South Africa for alcohol and drug dependence."
+      },
+      "whatToExpect": {
+        "af": "Bel of stuur ’n WhatsApp in kantoorure om na jou naaste SANCA-kliniek verwys te word vir assessering en bekostigbare behandelingsopsies.",
+        "en": "Call or send a WhatsApp during office hours to be connected to your nearest SANCA centre for assessment and affordable treatment options."
+      },
+      "numbers": [
+        { "tel": "011 892 3829" }
+      ],
+      "whatsapp": "076 535 1701",
+      "hours": [
+        {
+          "af": "Ma–Vr kantoorure (plaaslike sentrums verskil)",
+          "en": "Mon–Fri office hours (regional centres vary)"
+        }
+      ],
+      "url": "https://sancanational.info",
+      "verified": "2026-11-26",
+      "operator": {
+        "af": "SANCA (NRO)",
+        "en": "SANCA (NPO)"
+      }
+    },
+    {
+      "id": "aa",
+      "mode": "me",
+      "tags": ["addiction"],
+      "free": false,
+      "urgent": false,
+      "name": {
+        "af": "Alcoholics Anonymous Suid-Afrika",
+        "en": "Alcoholics Anonymous South Africa"
+      },
+      "desc": {
+        "af": "24-uur nasionale lyn. Bel om ’n plaaslike of aanlyn AA-ontmoetingsgroep naby jou te vind.",
+        "en": "24-hour national line. Call to find a local or online AA meeting group near you."
+      },
+      "whatToExpect": {
+        "af": "’n Mede-lid in herstel antwoord jou oproep vertroulik en help jou om ’n groep naby jou (of aanlyn) te vind. Lidmaatskap is gratis; gewone 0861-oproeptarief geld.",
+        "en": "A fellow member in recovery answers confidentially and helps you find a meeting nearby or online. Membership is free; standard 0861 call rate applies."
+      },
+      "numbers": [
+        { "tel": "0861 435 722" }
       ],
       "hours": [
         {
@@ -364,7 +616,250 @@
           "en": "24 hours, every day"
         }
       ],
-      "verified": "2026-10-14",
+      "url": "https://www.aasouthafrica.org.za",
+      "verified": "2026-11-26",
+      "operator": {
+        "af": "Alcoholics Anonymous Suid-Afrika",
+        "en": "Alcoholics Anonymous South Africa"
+      }
+    },
+    {
+      "id": "na",
+      "mode": "me",
+      "tags": ["addiction"],
+      "free": false,
+      "urgent": false,
+      "name": {
+        "af": "Narcotics Anonymous Suid-Afrika",
+        "en": "Narcotics Anonymous South Africa"
+      },
+      "desc": {
+        "af": "24-uur hulplyn vir mense wat van dwelms wil herstel. Ondersteuningsgroepe landwyd en aanlyn.",
+        "en": "24-hour helpline for people seeking recovery from drug addiction. Meetings countrywide and online."
+      },
+      "whatToExpect": {
+        "af": "Jy praat met iemand wat self deur verslawing is en jou sonder vooroordeel na ’n nabygeleë of aanlyn ontmoeting kan verwys (0861-oproeptarief geld).",
+        "en": "You speak with someone who has walked through addiction themselves and can point you to a local or online meeting without judgement (0861 rate applies)."
+      },
+      "numbers": [
+        { "tel": "0861 00 6962" }
+      ],
+      "hours": [
+        {
+          "af": "24-uur, elke dag",
+          "en": "24 hours, every day"
+        }
+      ],
+      "url": "https://na.org.za",
+      "verified": "2026-11-26",
+      "operator": {
+        "af": "Narcotics Anonymous Suid-Afrika",
+        "en": "Narcotics Anonymous South Africa"
+      }
+    },
+    {
+      "id": "al-anon",
+      "mode": "other",
+      "tags": ["addiction", "family"],
+      "free": false,
+      "urgent": false,
+      "name": {
+        "af": "Al-Anon Gesinsgroepe Suid-Afrika",
+        "en": "Al-Anon Family Groups South Africa"
+      },
+      "desc": {
+        "af": "Ondersteuning vir huweliksmaats, ouers, kinders en vriende wie se lewe geraak word deur iemand anders se drinkery.",
+        "en": "Support for spouses, parents, children and friends affected by someone else's drinking."
+      },
+      "whatToExpect": {
+        "af": "Praat met mense wat dieselfde huislike spanning ken en vind ’n vertroulike gesinsgroep naby jou. (Kaapse WhatsApp: 066 158 0234 · Gauteng: 063 270 2535).",
+        "en": "Connect with families who understand living with someone else's drinking and find a confidential meeting near you (Cape WhatsApp: 066 158 0234 · Gauteng: 063 270 2535)."
+      },
+      "numbers": [
+        { "tel": "021 595 4508" }
+      ],
+      "whatsapp": "066 158 0234",
+      "hours": [
+        {
+          "af": "Kantoorure (plaaslike groepe saans en naweke)",
+          "en": "Office hours (local meetings evenings and weekends)"
+        }
+      ],
+      "url": "https://www.alanon.org.za",
+      "verified": "2026-11-26",
+      "operator": {
+        "af": "Al-Anon Gesinsgroepe Suid-Afrika",
+        "en": "Al-Anon Family Groups South Africa"
+      }
+    },
+    {
+      "id": "nrgp",
+      "mode": "both",
+      "tags": ["gambling", "addiction", "debt"],
+      "free": true,
+      "urgent": false,
+      "name": {
+        "af": "Nasionale Verantwoordelike Dobbelprogram (NRGP)",
+        "en": "National Responsible Gambling Programme (NRGP)"
+      },
+      "desc": {
+        "af": "24-uur gratis, vertroulike berading in al 11 tale vir aanlyn sportweddery, casino-dobbelary en gesinne wat daaronder ly.",
+        "en": "24-hour toll-free, confidential counselling in all 11 official languages for online sports betting, gambling harm and affected families."
+      },
+      "whatToExpect": {
+        "af": "Gratis telefoon- en WhatsApp-hulp (stuur HELP na 076 675 0710). Hulle bied gratis professionele berading en help ook met self-uitsluiting by dobbeloperateurs.",
+        "en": "Toll-free phone and WhatsApp support (send HELP to 076 675 0710). They provide free professional counselling and help with gambling self-exclusion."
+      },
+      "numbers": [
+        { "tel": "0800 006 008" }
+      ],
+      "whatsapp": "076 675 0710",
+      "hours": [
+        {
+          "af": "24-uur, elke dag",
+          "en": "24 hours, every day"
+        }
+      ],
+      "url": "https://responsiblegambling.org.za",
+      "verified": "2026-11-26",
+      "operator": {
+        "af": "Suid-Afrikaanse Stigting vir Verantwoordelike Dobbel (SARGF)",
+        "en": "South African Responsible Gambling Foundation (SARGF)"
+      }
+    },
+    {
+      "id": "ncr",
+      "mode": "both",
+      "tags": ["debt", "family"],
+      "free": false,
+      "urgent": false,
+      "name": {
+        "af": "Nasionale Kredietreguleerder (NCR) Skuldhulplyn",
+        "en": "National Credit Regulator (NCR) Debt Helpline"
+      },
+      "desc": {
+        "af": "Amptelike hulp oor skuldberading, oorverskuldiging, onwettige skuldinvordering en geregistreerde skuldberaders.",
+        "en": "Official guidance on debt counselling, over-indebtedness, unlawful credit practices and verifying registered debt counsellors."
+      },
+      "whatToExpect": {
+        "af": "Kontroleer of ’n skuldberader wettig geregistreer is, meld roekelose krediet aan of kry leiding oor hoe skuldherstrukturering in Suid-Afrika werk.",
+        "en": "Verify whether a debt counsellor is legally registered, report reckless lending or get clear guidance on legal debt review options in South Africa."
+      },
+      "numbers": [
+        { "tel": "0860 627 627" }
+      ],
+      "hours": [
+        {
+          "af": "Ma–Do 08:00–17:00 · Vr 08:00–16:30",
+          "en": "Mon–Thu 08:00–17:00 · Fri 08:00–16:30"
+        }
+      ],
+      "url": "https://www.ncr.org.za",
+      "verified": "2026-11-26",
+      "operator": {
+        "af": "Nasionale Kredietreguleerder (Statutêre liggaam)",
+        "en": "National Credit Regulator (Statutory body)"
+      }
+    },
+    {
+      "id": "famsa",
+      "mode": "both",
+      "tags": ["family", "trauma"],
+      "free": false,
+      "urgent": false,
+      "name": {
+        "af": "FAMSA (Families Suid-Afrika)",
+        "en": "FAMSA (Families South Africa)"
+      },
+      "desc": {
+        "af": "Huweliks-, gesins-, egskeidings- en traumaberading deur geakkrediteerde maatskaplike werkers oor verskeie Suid-Afrikaanse streektakke.",
+        "en": "Marriage, family, divorce and trauma counselling provided by accredited social workers through regional offices across South Africa."
+      },
+      "whatToExpect": {
+        "af": "Die nasionale kantoor verbind jou met ’n FAMSA-tak in jou provinsie. Fooie werk dikwels op ’n glyskaal volgens inkomste.",
+        "en": "The national office connects you to a regional FAMSA branch near you. Counselling fees often work on a sliding scale based on income."
+      },
+      "numbers": [
+        { "tel": "011 975 7106" },
+        { "tel": "021 447 7951" }
+      ],
+      "hours": [
+        {
+          "af": "Ma–Vr kantoorure (nie 24-uur nie)",
+          "en": "Mon–Fri office hours (not 24 hours)"
+        }
+      ],
+      "url": "https://famsa.org.za",
+      "verified": "2026-11-26",
+      "operator": {
+        "af": "FAMSA (NRO)",
+        "en": "FAMSA (NPO)"
+      }
+    },
+    {
+      "id": "legal-aid",
+      "mode": "both",
+      "tags": ["gbv", "family", "debt", "crisis"],
+      "free": true,
+      "urgent": false,
+      "name": {
+        "af": "Legal Aid Suid-Afrika",
+        "en": "Legal Aid South Africa"
+      },
+      "desc": {
+        "af": "Gratis regsadvies en regsverteenwoordiging vir mense wat dit nie kan bekostig nie — insluitend vroue, kinders, bejaardes en landelike gemeenskappe.",
+        "en": "Free legal advice and representation for people who cannot afford a lawyer — including women, children, the elderly and rural communities."
+      },
+      "whatToExpect": {
+        "af": "Bel gratis of stuur ’n 'Please Call Me' na 079 835 7179. Hulle help met strafsake, uitsettings, onderhoud, beskermingsbevele en werksdispute volgens ’n middeletoets.",
+        "en": "Call toll-free or send a Please Call Me to 079 835 7179. They assist with criminal, eviction, maintenance, protection order and labour matters subject to a means test."
+      },
+      "numbers": [
+        { "tel": "0800 110 110" }
+      ],
+      "sms": ["079 835 7179 (Please Call Me)"],
+      "hours": [
+        {
+          "af": "Ma–Vr 07:00–19:00 (nie 24-uur nie)",
+          "en": "Mon–Fri 07:00–19:00 (not 24 hours)"
+        }
+      ],
+      "url": "https://legal-aid.co.za",
+      "verified": "2026-11-26",
+      "operator": {
+        "af": "Legal Aid Suid-Afrika (Onafhanklike statutêre liggaam)",
+        "en": "Legal Aid South Africa (Independent statutory body)"
+      }
+    },
+    {
+      "id": "health-line",
+      "mode": "both",
+      "tags": ["mental", "trauma", "crisis"],
+      "free": true,
+      "urgent": true,
+      "name": {
+        "af": "Nasionale Gesondheidslyn",
+        "en": "National Health Helpline"
+      },
+      "desc": {
+        "af": "24-uur gratis staatslyn vir gesondheidsvrae, chroniese medikasie, klinieke en waar om dringende mediese sorg te kry.",
+        "en": "24-hour toll-free helpline for health questions, chronic medication, public clinics and where to get medical care."
+      },
+      "whatToExpect": {
+        "af": "Gratis inligting oor openbare klinieke, noodprosedures, MIV/TB-behandeling en verwysing na naaste gesondheidsorg.",
+        "en": "Toll-free guidance on public clinics, chronic medication continuity and where to access nearby medical care."
+      },
+      "numbers": [
+        { "tel": "0800 012 322" }
+      ],
+      "hours": [
+        {
+          "af": "24-uur, elke dag",
+          "en": "24 hours, every day"
+        }
+      ],
+      "url": "https://www.health.gov.za",
+      "verified": "2026-11-26",
       "operator": {
         "af": "Departement van Gesondheid",
         "en": "Department of Health"
@@ -373,92 +868,36 @@
     {
       "id": "sassa",
       "mode": "other",
+      "tags": ["family", "debt"],
+      "free": true,
+      "urgent": false,
       "name": {
-        "af": "SASSA",
-        "en": "SASSA"
+        "af": "SASSA Toelaelyn",
+        "en": "SASSA Grants Helpline"
       },
       "desc": {
-        "af": "Kantoorure. Aansoeke en navrae oor maandelikse toelae, kindersorg en sosiale voordele.",
-        "en": "Office hours. Applications and queries on monthly grants, child support and social benefits."
+        "af": "Gratis lyn vir aansoeke en navrae oor kinder-, ouderdoms-, ongeskiktheids- en SRD-maatskaplike toelaes.",
+        "en": "Toll-free helpline for applications and queries regarding child support, old-age, disability and SRD social grants."
+      },
+      "whatToExpect": {
+        "af": "Bel gratis in kantoorure met jou ID-nommer byderhand om toelae-status, betalingsdatums of appèlle op te volg.",
+        "en": "Call toll-free during office hours with your ID number ready to check grant status, payment dates or appeals."
       },
       "numbers": [
-        {
-          "tel": "0800 60 10 11"
-        }
+        { "tel": "0800 60 10 11" }
       ],
       "hours": [
         {
-          "af": "Kantoorure, nie 24-uur nie",
-          "en": "Office hours, not 24 hours"
+          "af": "Kantoorure, Ma–Vr (nie 24-uur nie)",
+          "en": "Office hours, Mon–Fri (not 24 hours)"
         }
       ],
-      "verified": "2026-10-14",
+      "url": "https://www.sassa.gov.za",
+      "verified": "2026-11-26",
       "operator": {
         "af": "SASSA, Departement van Sosiale Ontwikkeling",
         "en": "SASSA, Department of Social Development"
       }
-    },
-    {
-      "id": "gbv-disability",
-      "mode": "other",
-      "name": {
-        "af": "GBV Bevelsentrum vir mense met gestremdhede",
-        "en": "GBV Command Centre for persons with disabilities"
-      },
-      "desc": {
-        "af": "24-uur, in al 11 amptelike tale. Video-belsel in Suid-Afrikaanse Gebaretaal.",
-        "en": "24 hours, in all 11 official languages. Video calling in South African Sign Language."
-      },
-      "numbers": [
-        {
-          "tel": "0800 428 428"
-        }
-      ],
-      "sms": [
-        "help na 31531"
-      ],
-      "hours": [
-        {
-          "af": "24-uur, elke dag",
-          "en": "24 hours, every day"
-        }
-      ],
-      "verified": "2026-10-14",
-      "operator": {
-        "af": "GBV Bevelsentrum, Dept. van Sosiale Ontwikkeling",
-        "en": "GBV Command Centre, Dept of Social Development"
-      }
-    },
-    {
-      "id": "legal-aid",
-      "mode": "both",
-      "name": {
-        "af": "Legal Aid Suid-Afrika",
-        "en": "Legal Aid South Africa"
-      },
-      "desc": {
-        "af": "Gratis regsberading en verteenwoordiging vir mense wat dit nie kan bekostig nie — insluitend vroue, kinders, bejaardes en mense in die landelike gebiede. Bel ook as jy in die polisie se hande is.",
-        "en": "Free legal advice and representation for people who cannot afford it — including women, children, the elderly and rural communities. Also call if you are in police custody."
-      },
-      "numbers": [
-        {
-          "tel": "0800 110 110"
-        }
-      ],
-      "sms": [
-        "079 835 7179 (Please Call Me)"
-      ],
-      "hours": [
-        {
-          "af": "Ma–Vr 07:00–19:00 (nie 24-uur nie)",
-          "en": "Mon–Fri 07:00–19:00 (not 24 hours)"
-        }
-      ],
-      "operator": {
-        "af": "Legal Aid Suid-Afrika (NRO)",
-        "en": "Legal Aid South Africa (NPO)"
-      },
-      "verified": "2026-10-14"
     }
   ]
 }

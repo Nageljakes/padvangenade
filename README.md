@@ -1,60 +1,52 @@
-# Pad van Genade
+# Pad van Genade · Path of Grace
 
-**Created by [jaxtech](https://nageljakes.github.io/jaxtechweb)**
+**Gemaak deur / Created by [jaxtech](https://nageljakes.github.io/jaxtechweb)**
 
-**'n Christelike hulpmiddel vir mense wat deur stryd gaan.**
-*A Christian resource for people who are having a hard time.*
+**’n Afrikaanse en Engelse Christelike hulpmiddel vir mense wat deur stryd gaan — gebou vir Suid-Afrika.**
+*A bilingual South African Christian resource for people walking through hard seasons.*
 
-'n Vry, privaat, tweetalige webwerf wat Skrifte, gebed, een praktiese stap vir vandag,
-en werklike Suid-Afrikaanse hulplyne aan Christene bied. Alles werk in die blaaier —
-geen rekening, geen bediener, geen analities.
+’n Gratis, privaat, aflyn-gereed webwerf met egte Skrifteks, eerlike gebed, 7-dae geleide reise, ’n asemhalingsgebed-kamer, ’n privaat gebedslys en joernaal, deelbare WhatsApp-verskaarte en 25 geverifieerde Suid-Afrikaanse hulplyne. Alles werk plaaslik in jou blaaier — geen rekening, geen bediener, geen ontledings of opsporing nie.
 
-A free, private, bilingual site that gives Christians Scripture, prayer, one practical
-step for today, and real South African helplines. Everything runs in the browser — no
-account, no server, no analytics.
+A free, private, offline-first sanctuary offering authentic Scripture, honest prayer, 7-day guided journeys, a Breathe & Pray room, a private prayer list and journal, shareable WhatsApp verse cards, and 25 verified South African helplines. Everything stays in your browser — no account, no server, no analytics.
 
 ---
 
-## Creator / Skepper
+## Skepper / Creator
 
-Built by **jaxtech** — <https://nageljakes.github.io/jaxtechweb>.
-The credit is rendered from a single `CREATOR` constant in `app/js/i18n.js`, used by
-both the footer and the About page, so the name and link cannot drift apart.
+Gebou deur **jaxtech** — <https://nageljakes.github.io/jaxtechweb>.
+Die erkenning kom uit ’n enkele `CREATOR`-konstante in `app/js/i18n.js`, wat deur sowel die voetskrif as die Oor-bladsy gebruik word.
 
-## Wat dit is nie
+## Wat dit nie is nie / What this is not
 
-- Nie 'n kerk of gemeente nie.
-- Nie 'n mediese of sielkundige diens nie.
-- Nie 'n crisisdiens nie — ons kan nie bel nie.
+- Nie ’n kerk of gemeente nie.
+- Nie ’n mediese, psigiatriese of beradingsdiens nie.
+- Nie ’n krisisdiens nie — die webwerf kan nie noodnommers namens jou skakel nie.
 
-As jy in onmiddellike gevaar is, bel **112** of **10111**.
-As jy dink aan selfbeskadiging, bel **0800 567 567** (24 uur) of praat met iemand wat jy vertrou.
+As jy in onmiddellike gevaar is, bel **112**, **10111** (SAPS) of **10177** (Ambulans).
+As jy dink aan selfbeskadiging, bel **0800 567 567** (SADAG, 24 uur tolvry) of **0861 322 322** (Lifeline, 24 uur).
 
 ---
 
 ## Opsomming / At a glance
 
-| | |
+| Kenmerk | Besonderhede |
 |---|---|
-| ** tale | Afrikaans + English, met 'n taalwisselaar |
-| ** Skrifte | Twee openbare-domein-vertalings (sien hieronder) |
-| ** PWA | Installeerbaar, werk aflyn |
-| ** Data | Nul bedieners. Alles in `localStorage` op die toestel |
-| ** Inhoud | 54+ onderwerpe in 6 groepe, 365 dae se daaglikse verse |
-| ** Hulp | 15 geverifieerde SA-dienste |
+| **Tale / Languages** | Afrikaans + Suid-Afrikaanse Engels, met kits-taalwisselaar |
+| **Skrifte / Scripture** | 1953 Afrikaans + Berean Standard Bible (CC0), by boutyd opgehaal |
+| **Inhoud / Content** | 68 onderwerpe (insluitend 14 Suid-Afrikaanse temas), 8 × 7-dae reise, gebedsbiblioteek & 365 daaglikse verse |
+| **Hulplyne / Help** | 25 geverifieerde Suid-Afrikaanse dienste met direkte skakel-, WhatsApp- en USSD-knoppies |
+| **Leesgerief / Comfort** | Outo / Lig (*Karoo Dawn*) / Donker (*Evening Sanctuary*) / Sepia (*Candlelit Bible*) + 3 teksgroottes |
+| **Deel / Share** | Canvas-verskaarte (1:1 & 9:16 WhatsApp Status) |
+| **Privaatheid / Privacy** | Nul bedieners. Alles in `localStorage` (`pvg:*`) met JSON-rugsteun en -herstel |
+| **PWA** | Installeerbaar en werk aflyn via Service Worker |
 
 ---
 
 ## Die Skrifbronne / Scripture sources
 
-Alle Skrifwerk word **met die hand getik nie** nie. Dit word met die hand uit twee
-openbare-domein-vertalings opgehaal tydens die bou, en daarna reg uit die databundel
-gelees. Die boumisluk as enige verwysing nie opgelos kan word nie — 'n plaashouer kan
-nooit by 'n leser uitkom nie.
+Alle Skrifteks word **nooit met die hand getik nie**. Tydens die bouproses word dit uit twee openbare-domein-vertalings opgehaal en in die JSON-databundels verpak. Die bouproses misluk dadelik as enige versverwysing nie opgelos kan word nie.
 
-All Scripture text is **fetched at build time** from two public-domain translations and
-read from the generated data bundle. The build fails loudly rather than emitting a
-placeholder, so a broken reference can never reach a reader.
+All Scripture text is **fetched at build time** from two public-domain translations and compiled into the data bundles. The build fails loudly rather than emitting a placeholder.
 
 | Taal | Vertaling | Bron |
 |---|---|---|
@@ -63,135 +55,55 @@ placeholder, so a broken reference can never reach a reader.
 
 ---
 
-## Bou / Building
+## Bou en ontwikkeling / Building
 
-Die webwerf is 'n **statiese PWA met geen bou-stapie nie** — geen bundler, geen
-verpligtingsafhanklikes. Jy kan dit direk op enige statiese gasheer plaas
-(GitHub Pages, Netlify, Cloudflare Pages, of enige webbediener).
-
-The site is a **static PWA with no build step** — no bundler, no runtime dependencies.
+Die webwerf is ’n **statiese PWA met geen runtime-afhanklikhede nie** — geen bundler nie. Jy kan dit regstreeks op GitHub Pages, Netlify, Cloudflare Pages of enige statiese webbediener plaas.
 
 ```bash
-# Net vir ontwikkeling
+# Plaaslike ontwikkelingsbediener / Local dev server
 python3 -m http.server 8848
 # open http://127.0.0.1:8848
 ```
 
-Die Python-gereedskap in `tools/` is **slegs vir die databundel** en benod nie 'n webbediener nie.
-
-### Die databundel herbou / Rebuilding the data bundle
+### Herbou die databundels / Rebuilding the data bundles
 
 ```bash
-python3 tools/build.py        # -> data/content.json  (onderwerpe + verse)
-python3 tools/build_daily.py  # -> data/daily.json    (365 dae)
+python3 tools/build.py         # -> data/content.json (+ sitemap.xml)
+python3 tools/build_daily.py   # -> data/daily.json
+python3 tools/build_extras.py  # -> data/journeys.json & data/prayers.json
 ```
 
-Albei lees uit `tools/verses.py`, wat die Skrifte ophaal en onder
-`tools/cache/` plaas. Die eerste loop benod internet; daarna werk dit vanuit die
-wapen om die bou te herhaal.
-
-Both read `tools/verses.py`, which fetches Scripture and caches chapters under
-`tools/cache/`. The first run needs network; after that the build is repeatable offline.
-
-### Met `content.src.json` werk / Editing content
-
-`tools/content.src.json` is die redakteurbron. Onderwerpe verwys na Skrifte by
-**boek/hoofstuk/vers** — jy skryf nooit verse- teks self nie.
-
-`tools/content.src.json` is the editorial source. Topics reference Scripture by
-**book/chapter/verse** — you never type verse text yourself.
-
-```jsonc
-{
-  "slug": "voorbeeld",
-  "group": "emosies",                       // verslawing|emosies|geloof|verhoudings|lewe|pyn
-  "title": { "af": "…", "en": "…" },
-  "intro": { "af": "…", "en": "…" },
-  "passages": [
-    { "book": "psa", "ch": 34, "vs": 18,     // book slug, chapter, verse
-      "field": { "af": "Naby die gebroke", "en": "Near the brokenhearted" } }
-  ],
-  "pastoral": {
-    "af": { "reflect": "…", "prayer": "…", "step": "…" },
-    "en": { "reflect": "…", "prayer": "…", "step": "…" }
-  }
-}
-```
-
-Na `python3 tools/build.py` verskyn die onderwerp met **regte** Skrifteks in albei tale.
+Die Python-gereedskap lees uit `tools/verses.py`, wat hoofstukke onder `tools/cache/` kas. Die eerste loop benodig internettoegang; daarna kan die bouproses aflyn herhaal word.
 
 ---
 
 ## Struktuur / Layout
 
+```text
+index.html                 # Static semantic shell (zero inline JS)
+manifest.webmanifest       # PWA manifest with shortcuts
+sw.js                      # Offline-first service worker
+robots.txt                 # Crawler instructions & sitemap link
+sitemap.xml                # Generated canonical sitemap
+assets/                    # SVG/PNG icons, 8 hero landscapes, og-share, credits.json
+app/css/app.css            # Light, Dark & Sepia themes + responsive editorial styles
+app/js/app.js              # SPA router, shell & interactive views
+app/js/i18n.js             # Complete Afrikaans & English UI copy + CREATOR credit
+app/js/store.js            # Resilient localStorage wrapper (pvg:*) + backup/restore
+app/js/breathe.js          # 4-4-6 Breathe & Pray controller
+app/js/share-card.js       # Canvas renderer for 1:1 & 9:16 WhatsApp verse cards
+data/content.json          # BUILT — 68 topics, moods & Scripture passages
+data/daily.json            # BUILT — 365 daily verses
+data/journeys.json         # BUILT — 8 seven-day guided journeys
+data/prayers.json          # BUILT — Prayer library & breath prayers
+data/help.json             # 25 verified South African helplines & USSD/WhatsApp links
+tools/                     # Build scripts, verse fetcher, cache & editorial sources
 ```
-index.html                 # minimal static shell, no inline JS
-manifest.webmanifest       # PWA manifest
-sw.js                      # offline-first service worker
-assets/                    # icons (SVG + rendered PNGs)
-app/css/app.css            # all styling; light + dark are both first-class
-app/js/app.js              # application shell and rendering
-app/js/i18n.js             # every UI string, both languages
-app/js/store.js            # localStorage wrapper, degrades to no-op if blocked
-data/content.json          # BUILT — topics + real verse text
-data/daily.json            # BUILT — 365 daily readings
-data/help.json             # hand-verified helpline directory
-tools/verses.py            # Scripture fetch + verse parsing (cached)
-tools/build.py             # content.src.json -> data/content.json
-tools/build_daily.py       # -> data/daily.json
-tools/content.src.json     # editorial source of truth for topics
-tools/topics/              # draft topic fragments (merged into content.src.json)
-```
 
 ---
 
-## Beelde / Images
+## Privaatheid & Lisensie / Privacy & Licence
 
-The masthead carries one photograph, chosen from four per day by the date so the
-page changes over the year without flickering between visits. Only the chosen
-image is requested; the set totals ~270 KB as WebP.
+Geen bediener. Geen rekening. Geen ontledings nie. Jou joernaal, gebedslys, gestoorde onderwerpe en reisvordering leef uitsluitlik in jou blaaier se `localStorage` en kan enige tyd as JSON uitgevoer of uitgevee word.
 
-| Subject | Licence |
-|---|---|
-| Amphitheatre, Drakensberg (KwaZulu-Natal) | Public domain |
-| Table Mountain above cloud at sunrise (Cape Town) | CC0 |
-| Sunflower field | CC BY-SA 4.0 |
-| Springbok herd, Kgalagadi (Northern Cape) | CC BY-SA 2.0 |
-
-All are reused from Wikimedia Commons, cropped and recompressed for the web with
-no content change. The CC BY-SA images require attribution and that modified
-copies keep the same licence, so the credit is rendered on the site under
-**Oor → Beelde** / **About → Images**, generated from `assets/img/credits.json`.
-Full provenance is in `assets/img/CREDITS.md`.
-
-If scripting is unavailable or an image fails, the masthead falls back to the
-brand gradient rather than appearing empty.
-
-## Privaatheid / Privacy
-
-Geen bediener. Geen rekening. Geen analities. Jou joernaal, gestoorde onderwerpe en
-leesvordering leef slegs in jou blaaier se `localStorage` en word nooit na enige
-adres gestuur nie. Jy kan alles van hier af vee.
-
-No server, no account, no analytics. Your journal, saved topics and reading history live
-only in your browser's local storage and are never sent anywhere. You can clear it all
-from the site.
-
----
-
-## Toestellings / Configuration
-
-- **Taal**: outomatiese by die eerste besoek (volgens `navigator.language`); daarna
-  gerespekteer dit die keuse. `app/js/store.js` → `getLang()`
-- **Bron**: die databundel se `sources`-veld word op die Oor-bladsy gewys
-
----
-
-## Lisensie / Licence
-
-Die kode is vry. Die Skrifte is van openbare-domein-vertalings (sien
-[Bronne](#die-skifbronne--scripture-sources)). Hulp- en kontaktinligting moet asseblief
-akkuraat gehou word — dit is nie mediese advies nie.
-
-The code is free. Scripture is from public-domain translations. Help and contact
-information must be kept accurate — this is not medical advice.
+Die kode is vry om te gebruik en te deel. Beeldkrediete en lisensies word in `assets/img/credits.json` en `assets/img/CREDITS.md` gehou. Hulp- en kontaknommers moet akkuraat gehou word — hierdie webwerf is nie mediese of beradingsadvies nie.

@@ -1,0 +1,966 @@
+{
+  "_readme": "Editorial source for structured SA Prayer Library (7 categories, 28 prayers) + 8 Breathe & Pray pairs. Every Scripture reference & passage is resolved via tools/verses.py.",
+  "categories": [
+    {
+      "id": "oggend",
+      "af": "Oggendgebede",
+      "en": "Morning Prayers"
+    },
+    {
+      "id": "aand",
+      "af": "Aand & Nagrus",
+      "en": "Evening & Night Rest"
+    },
+    {
+      "id": "huis-veiligheid",
+      "af": "Huis & Veiligheid",
+      "en": "Home & Safety"
+    },
+    {
+      "id": "werk-finansies",
+      "af": "Werk & Finansies",
+      "en": "Work & Finances"
+    },
+    {
+      "id": "genesing-rou",
+      "af": "Genesing & Rou",
+      "en": "Healing & Grief"
+    },
+    {
+      "id": "suid-afrika",
+      "af": "Vir Suid-Afrika",
+      "en": "For South Africa"
+    },
+    {
+      "id": "sonder-woorde",
+      "af": "Wanneer Woorde Opraak",
+      "en": "When Words Run Out"
+    }
+  ],
+  "prayers": [
+    {
+      "id": "oggend-nuwe-genade",
+      "category": "oggend",
+      "moods": [
+        "angs",
+        "moeg"
+      ],
+      "title": {
+        "af": "Vir ’n rustige begin van die dag",
+        "en": "For a calm start to the day"
+      },
+      "subtitle": {
+        "af": "Voor die telefoon en verkeer begin",
+        "en": "Before the phone and traffic begin"
+      },
+      "text": {
+        "af": "Here, voordat die geraas van vandag begin, gee ek hierdie dag in U hande. U barmhartigheid is vanmôre nuut. Gee my ’n kalm hart vir elke gesprek, wysheid vir elke besluit en oë wat mense om my werklik raaksien.",
+        "en": "Lord, before today’s noise begins, I place this day into your hands. Your mercies are new this morning. Give me a calm heart for every conversation, wisdom for every choice, and eyes that truly notice the people around me."
+      },
+      "ref": {
+        "book": "lam",
+        "ch": 3,
+        "vs": 23
+      },
+      "topicSlug": "dagelikse-geloof"
+    },
+    {
+      "id": "oggend-krag-vir-moees",
+      "category": "oggend",
+      "moods": [
+        "moeg",
+        "druk"
+      ],
+      "title": {
+        "af": "Wanneer jy moeg wakker word",
+        "en": "When you wake up already tired"
+      },
+      "subtitle": {
+        "af": "As die nag te kort was",
+        "en": "When sleep was not enough"
+      },
+      "text": {
+        "af": "Vader, U weet ek het met ’n leë tenk opgestaan. Ek probeer nie vandag ’n held wees nie; gee my net genoeg krag vir die volgende taak, en leer my om sonder haas in U vrede te werk.",
+        "en": "Father, you know I woke up on an empty tank. I am not trying to be a hero today; just give me enough strength for the next task, and let me walk through the hours in your peace."
+      },
+      "ref": {
+        "book": "isa",
+        "ch": 40,
+        "vs": 31
+      },
+      "topicSlug": "vry-tyd-en-uitgeputheid"
+    },
+    {
+      "id": "oggend-rigting",
+      "category": "oggend",
+      "moods": [
+        "angs",
+        "twyfel"
+      ],
+      "title": {
+        "af": "Wys my die pad vir vandag",
+        "en": "Show me the way I should go"
+      },
+      "subtitle": {
+        "af": "Vir moeilike keuses",
+        "en": "For hard decisions ahead"
+      },
+      "text": {
+        "af": "Here, ek sien nie volgende maand se pad nie, maar U ken elke tree. Laat my vanmôre U goedertierenheid hoor en rig my voetstappe weg van onnodige stryd na dit wat reg en goed is.",
+        "en": "Lord, I cannot see next month’s road, yet you know every step. Let the morning bring word of your unfailing love, and guide my feet toward what is right and wise."
+      },
+      "ref": {
+        "book": "psa",
+        "ch": 143,
+        "vs": 8
+      },
+      "topicSlug": "angs"
+    },
+    {
+      "id": "oggend-gesin-se-uitgaan",
+      "category": "oggend",
+      "moods": [
+        "onveilig",
+        "angs"
+      ],
+      "title": {
+        "af": "Gebed terwyl die gesin uitry",
+        "en": "Prayer as the family heads out"
+      },
+      "subtitle": {
+        "af": "Op die pad skool en werk toe",
+        "en": "For the commute to school and work"
+      },
+      "text": {
+        "af": "Almagtige God, beskerm elkeen in my huis op vandag se paaie, by die skoolhek en by die werkplek. Bewaar ons uitgang en ons ingang en bring ons almal vanaand veilig terug huis toe.",
+        "en": "Almighty God, guard everyone in my household on today’s roads, at school gates, and at work. Watch over our going out and coming in, and bring us safely home tonight."
+      },
+      "ref": {
+        "book": "psa",
+        "ch": 121,
+        "vs": 8
+      },
+      "topicSlug": "misdaad-en-kaping"
+    },
+    {
+      "id": "aand-neerle-van-sorg",
+      "category": "aand",
+      "moods": [
+        "angs",
+        "moeg"
+      ],
+      "title": {
+        "af": "Om vanaand in vrede te gaan slaap",
+        "en": "Lying down in peace tonight"
+      },
+      "subtitle": {
+        "af": "Wanneer die kop nie wil stilraak nie",
+        "en": "When thoughts keep turning at night"
+      },
+      "text": {
+        "af": "Here, die dag is verby — wat reggemaak kon word, het ek gedoen, en wat stukkend bly, los ek in U hande. U sluimer of slaap nie; daarom kan ek my oë vanaand in vrede toemaak.",
+        "en": "Lord, the day is done — what I could mend I did, and what remains unfinished I leave in your hands. You neither slumber nor sleep, so I can close my eyes in peace tonight."
+      },
+      "ref": {
+        "book": "psa",
+        "ch": 4,
+        "vs": 8
+      },
+      "topicSlug": "oordink"
+    },
+    {
+      "id": "aand-vergifnis-en-skoon-blad",
+      "category": "aand",
+      "moods": [
+        "skuld",
+        "rou"
+      ],
+      "title": {
+        "af": "Skoon gewete voor slaaptyd",
+        "en": "A clean conscience before sleep"
+      },
+      "subtitle": {
+        "af": "As jy spyt is oor vandag se woorde",
+        "en": "When you regret how today went"
+      },
+      "text": {
+        "af": "Vader, vergeef my waar ek vandag ongeduldig, hard of ontrou was. Was my hart skoon in Jesus se genade sodat ek nie môre met gister se skuld wakker word nie.",
+        "en": "Father, forgive me where I was impatient, sharp, or unfaithful today. Wash my heart clean in Jesus’ grace so I do not wake up tomorrow carrying today’s guilt."
+      },
+      "ref": {
+        "book": "1jn",
+        "ch": 1,
+        "vs": 9
+      },
+      "topicSlug": "skuldgevoel"
+    },
+    {
+      "id": "aand-nagwaak",
+      "category": "aand",
+      "moods": [
+        "onveilig",
+        "angs"
+      ],
+      "title": {
+        "af": "As ’n mens in die middel van die nag wakker skrik",
+        "en": "When you wake anxious in the middle of the night"
+      },
+      "subtitle": {
+        "af": "Twee-uur in die môre",
+        "en": "At two o’clock in the morning"
+      },
+      "text": {
+        "af": "Here, dis donker en stil om my, maar die nag is nie donker vir U nie. Sit hier by my bed, kalmeer my hartklop en neem hierdie gedagtes wat in die donker groter lyk as wat hulle is.",
+        "en": "Lord, it is dark and quiet around me, yet the night is not dark to you. Sit beside my bed, slow my heartbeat, and lift these thoughts that look bigger in the dark."
+      },
+      "ref": {
+        "book": "psa",
+        "ch": 139,
+        "vs": 12
+      },
+      "topicSlug": "angs"
+    },
+    {
+      "id": "aand-familie-oorsee",
+      "category": "aand",
+      "moods": [
+        "eensaam",
+        "rou"
+      ],
+      "title": {
+        "af": "Aandgebed vir geliefdes oorsee",
+        "en": "Evening prayer for family abroad"
+      },
+      "subtitle": {
+        "af": "Oor tydsones heen",
+        "en": "Across time zones"
+      },
+      "text": {
+        "af": "Here, waar ek nou gaan slaap en my geliefdes aan die ander kant van die wêreld hul dag begin of afsluit, hou ons almal saam in een liefde vas. Troos ons verlange en seën hul werk en rus.",
+        "en": "Lord, as I lie down here and my loved ones across the world begin or end their day, hold us together in one love. Comfort our longing and bless their work and rest."
+      },
+      "ref": {
+        "book": "psa",
+        "ch": 139,
+        "vs": 10
+      },
+      "topicSlug": "emigrasie-en-gesinne-oorsee"
+    },
+    {
+      "id": "huis-skild-oor-plaas-en-erf",
+      "category": "huis-veiligheid",
+      "moods": [
+        "onveilig",
+        "angs"
+      ],
+      "title": {
+        "af": "Skild oor ons huis, hoewe of plaas",
+        "en": "Shield over our home, plot, or farm"
+      },
+      "subtitle": {
+        "af": "Vir vrede binne ons hekke",
+        "en": "For peace inside our gates"
+      },
+      "text": {
+        "af": "Here, U is ’n skild rondom ons en ons toevlug in onveilige tye. Bewaar ons werf, ons bure, ons werkers en ons gesin teen geweld en kwaadwilligheid, en verdryf die verlammende vrees uit ons huis.",
+        "en": "Lord, you are a shield around us and our refuge in unsafe times. Guard our yard, our neighbours, our workers, and our family against violence, and lift paralysing fear from our home."
+      },
+      "ref": {
+        "book": "psa",
+        "ch": 3,
+        "vs": 3
+      },
+      "topicSlug": "plaasaanvalle-en-landelike-vrees"
+    },
+    {
+      "id": "huis-na-misdaad",
+      "category": "huis-veiligheid",
+      "moods": [
+        "onveilig",
+        "rou"
+      ],
+      "title": {
+        "af": "Ná ’n inbraak of kaping",
+        "en": "After a break-in or hijacking"
+      },
+      "subtitle": {
+        "af": "Wanneer jou senuwees steeds rou is",
+        "en": "When your nerves are still raw"
+      },
+      "text": {
+        "af": "Vader, iemand het ons ruimte en veiligheid geskend, en ek skrik steeds vir elke geluid. Maak my huis weer ’n veilige plek binne my hart en lei my stadig na genesing en berading.",
+        "en": "Father, someone violated our space and safety, and I still flinch at every noise. Make my home feel safe inside my heart again and guide me gently toward healing."
+      },
+      "ref": {
+        "book": "psa",
+        "ch": 56,
+        "vs": 3
+      },
+      "topicSlug": "misdaad-en-kaping"
+    },
+    {
+      "id": "huis-geestelike-vrede",
+      "category": "huis-veiligheid",
+      "moods": [
+        "onveilig",
+        "twyfel"
+      ],
+      "title": {
+        "af": "Vry van vrees vir duisternis",
+        "en": "Free from fear of darkness"
+      },
+      "subtitle": {
+        "af": "Christus groter as elke mag",
+        "en": "Christ greater than every power"
+      },
+      "text": {
+        "af": "Here Jesus, U het alle mag oor die duisternis oorwin. Hy wat in ons is, is groter as hy wat in die wêreld is. Geen vloek, vrees of skaduwee het gesag oor hierdie huis wat aan U behoort nie.",
+        "en": "Lord Jesus, you have conquered all power of darkness. Greater is He who is in us than he who is in the world. No curse, fear, or shadow holds authority over this home that belongs to you."
+      },
+      "ref": {
+        "book": "1jn",
+        "ch": 4,
+        "vs": 4
+      },
+      "topicSlug": "geestelike-stryd-en-vrees-vir-duisternis"
+    },
+    {
+      "id": "huis-huwelik-en-kinders",
+      "category": "huis-veiligheid",
+      "moods": [
+        "druk",
+        "moeg"
+      ],
+      "title": {
+        "af": "Vrede tussen man, vrou en kinders",
+        "en": "Peace between spouse and children"
+      },
+      "subtitle": {
+        "af": "As die spanning hoog loop",
+        "en": "When stress runs high indoors"
+      },
+      "text": {
+        "af": "Here, demp die skerp stemme in ons huis en maak ons geduldig met mekaar. Maak van ons voordeur ’n plek waar ons nie maskers hoef te dra nie, maar sagtheid en genade vind.",
+        "en": "Lord, soften sharp voices in our home and make us patient with one another. Make our front door a place where we can drop our masks and find gentleness and grace."
+      },
+      "ref": {
+        "book": "eph",
+        "ch": 4,
+        "vs": 32
+      },
+      "topicSlug": "huweliksgeskis"
+    },
+    {
+      "id": "werk-aflegging-en-soeke",
+      "category": "werk-finansies",
+      "moods": [
+        "druk",
+        "angs"
+      ],
+      "title": {
+        "af": "Wanneer jy werk verloor of werk soek",
+        "en": "When you lose work or are searching"
+      },
+      "subtitle": {
+        "af": "Vir waardigheid en oop deure",
+        "en": "For dignity and open doors"
+      },
+      "text": {
+        "af": "Vader, U weet hoe swaar dit is om rekeninge te sien opstapel sonder vaste inkomste. Gee my hoop wanneer daar geen antwoord op my aansoeke kom nie, en maak op U tyd ’n deur oop wat niemand kan toemaak nie.",
+        "en": "Father, you know how heavy it is to watch bills pile up without steady income. Sustain my hope when applications go unanswered, and open a door in your time that no one can shut."
+      },
+      "ref": {
+        "book": "php",
+        "ch": 4,
+        "vs": 19
+      },
+      "topicSlug": "aflegging-en-nuwe-begin"
+    },
+    {
+      "id": "werk-skuld-en-uitgebreide-gesin",
+      "category": "werk-finansies",
+      "moods": [
+        "druk",
+        "moeg"
+      ],
+      "title": {
+        "af": "Wysheid met geld en familie-eise",
+        "en": "Wisdom with debt and family demands"
+      },
+      "subtitle": {
+        "af": "As een salaris te veel moet dra",
+        "en": "When one salary stretches too far"
+      },
+      "text": {
+        "af": "Here, gee my wysheid oor elke rand, moed om krediteure in die oë te kyk, en liefde gekoppel aan eerlike grense teenoor familie wat op my steun. Laat my nie onder skaamte wegsink nie.",
+        "en": "Lord, give me wisdom with every rand, courage to face creditors, and love paired with honest boundaries for relatives leaning on me. Do not let me sink in shame."
+      },
+      "ref": {
+        "book": "jas",
+        "ch": 1,
+        "vs": 5
+      },
+      "topicSlug": "uitgebreide-gesin-en-finansiele-las"
+    },
+    {
+      "id": "werk-integriteit",
+      "category": "werk-finansies",
+      "moods": [
+        "druk",
+        "twyfel"
+      ],
+      "title": {
+        "af": "Eerlikheid in ’n moeilike werkplek",
+        "en": "Integrity in a compromised workplace"
+      },
+      "subtitle": {
+        "af": "Wanneer jy druk kry om te buig",
+        "en": "When pressured to cut corners"
+      },
+      "text": {
+        "af": "Here, hou my ruggraat regop wanneer oneerlikheid, omkoopgeld of kortpaaie as normaal voorgehou word. U sien wat in die geheim gebeur — beloon getrouheid en beskerm my werk.",
+        "en": "Lord, keep my spine straight when dishonesty, bribes, or shortcuts are treated as normal. You see what happens in secret — honour faithfulness and protect my livelihood."
+      },
+      "ref": {
+        "book": "pro",
+        "ch": 10,
+        "vs": 9
+      },
+      "topicSlug": "integriteit-in-die-werkplek"
+    },
+    {
+      "id": "werk-vry-van-weddery",
+      "category": "werk-finansies",
+      "moods": [
+        "skuld",
+        "druk"
+      ],
+      "title": {
+        "af": "Gebed om los te breek van dobbelary",
+        "en": "Prayer to break free from gambling"
+      },
+      "subtitle": {
+        "af": "Weg van die telefoon en kitsbeloftes",
+        "en": "Away from the betting app"
+      },
+      "text": {
+        "af": "Here Jesus, ek bely dat ek geld en vrede by weddery gesoek het en my eie huis seergemaak het. Breek hierdie aantrekkingskrag en gee my moed om vanaand die waarheid met iemand te deel en hulp te kry.",
+        "en": "Lord Jesus, I confess I chased money and relief through betting and hurt my own household. Break this pull and give me courage tonight to tell the truth to someone and get help."
+      },
+      "ref": {
+        "book": "1co",
+        "ch": 10,
+        "vs": 13
+      },
+      "topicSlug": "aanlyn-weddery-en-sportdobbel"
+    },
+    {
+      "id": "genesing-rou-oor-geliefde",
+      "category": "genesing-rou",
+      "moods": [
+        "rou",
+        "eensaam"
+      ],
+      "title": {
+        "af": "Wanneer jy iemand kosbaars mis",
+        "en": "When you miss someone dearly"
+      },
+      "subtitle": {
+        "af": "In die stil dae ná die begrafnis",
+        "en": "In the quiet days after the funeral"
+      },
+      "text": {
+        "af": "Vader van alle vertroosting, almal het teruggegaan na hul gewone lewe, maar my stoel langs my bly leeg. Dankie dat Jesus self by Lasarus se graf gehuil het. Dra my vandag deur hierdie golf van gemis.",
+        "en": "Father of all comfort, everyone else has returned to normal life, yet the chair beside me stays empty. Thank you that Jesus Himself wept at Lazarus’ grave. Carry me through today’s wave of grief."
+      },
+      "ref": {
+        "book": "2co",
+        "ch": 1,
+        "vs": 3
+      },
+      "topicSlug": "verlies"
+    },
+    {
+      "id": "genesing-chroniese-pyn",
+      "category": "genesing-rou",
+      "moods": [
+        "moeg",
+        "rou"
+      ],
+      "title": {
+        "af": "Vir liggaamlike pyn en lang siekte",
+        "en": "For physical pain and chronic illness"
+      },
+      "subtitle": {
+        "af": "Dag vir dag deur moegheid",
+        "en": "Day by day through weariness"
+      },
+      "text": {
+        "af": "Here, my liggaam voel moeg om te veg en om te verduidelik hoe dit voel. As dit U wil is, genees my — en in elke dag wat dit nog aanhou, vernuwe my innerlike mens met U nabyheid.",
+        "en": "Lord, my body is tired of fighting and tired of explaining how it feels. If it is your will, heal me — and on every day it lingers, renew my inner strength with your nearness."
+      },
+      "ref": {
+        "book": "2co",
+        "ch": 4,
+        "vs": 16
+      },
+      "topicSlug": "siekte-en-chroniese-siekte"
+    },
+    {
+      "id": "genesing-verslawing-in-gesin",
+      "category": "genesing-rou",
+      "moods": [
+        "rou",
+        "angs",
+        "moeg"
+      ],
+      "title": {
+        "af": "Vir ’n geliefde vasgevang in verslawing",
+        "en": "For a loved one caught in addiction"
+      },
+      "subtitle": {
+        "af": "Wanneer jy nie vir hulle kan ophou nie",
+        "en": "When you cannot quit for them"
+      },
+      "text": {
+        "af": "Here Jesus, U ken die seer in ons huis oor drank en dwelms. Ek kan nie iemand anders se hart verander nie, maar U kan. Gee vir my wysheid oor gesonde grense en moenie moed opgee op dié vir wie ek bid nie.",
+        "en": "Lord Jesus, you know the heartache in our home over alcohol and drugs. I cannot change someone else’s heart, but you can. Give me wisdom for healthy boundaries and never let go of the one I pray for."
+      },
+      "ref": {
+        "book": "jhn",
+        "ch": 8,
+        "vs": 36
+      },
+      "topicSlug": "dwelms-en-verslawing-in-die-gesin"
+    },
+    {
+      "id": "genesing-kerkseer",
+      "category": "genesing-rou",
+      "moods": [
+        "twyfel",
+        "rou"
+      ],
+      "title": {
+        "af": "Genesing ná kerkseer",
+        "en": "Healing after church hurt"
+      },
+      "subtitle": {
+        "af": "Om Jesus van menslike foute te skei",
+        "en": "Separating Jesus from human failure"
+      },
+      "text": {
+        "af": "Goeie Herder, U weet hoe seer dit gemaak het om deur medegelowiges of leiers afgebreek te word. Moenie dat menslike sonde my hart vir U toemaak nie. Maak my wond sagkens heel.",
+        "en": "Good Shepherd, you know how deeply it hurt to be wounded by fellow believers or leaders. Do not let human sin close my heart to you. Gently heal this wound."
+      },
+      "ref": {
+        "book": "psa",
+        "ch": 147,
+        "vs": 3
+      },
+      "topicSlug": "kerkseer-en-teleurstelling"
+    },
+    {
+      "id": "sa-krag-en-infrastruktuur",
+      "category": "suid-afrika",
+      "moods": [
+        "moeg",
+        "druk"
+      ],
+      "title": {
+        "af": "Hoop tydens krag- en watertekorte",
+        "en": "Hope during power and water outages"
+      },
+      "subtitle": {
+        "af": "Teen daaglikse uitputting in SA",
+        "en": "Against daily infrastructure fatigue"
+      },
+      "text": {
+        "af": "Here, wanneer die krag afgaan, die krane droog loop en frustrasie hoog styg, herinner my dat U nie aan kabels of munisipaliteite gebonde is nie. Bewaar my geduld en seën die werkers wat eerlik probeer regmaak.",
+        "en": "Lord, when the power cuts out, taps run dry, and frustration rises, remind me that you are not limited by grids or councils. Keep my patience steady and bless those working honestly to repair what is broken."
+      },
+      "ref": {
+        "book": "gal",
+        "ch": 6,
+        "vs": 9
+      },
+      "topicSlug": "kragonderbrekings-en-landmoegheid"
+    },
+    {
+      "id": "sa-boere-en-droogte",
+      "category": "suid-afrika",
+      "moods": [
+        "druk",
+        "angs"
+      ],
+      "title": {
+        "af": "Gebed vir reën, boere en werkers",
+        "en": "Prayer for rain, farmers, and rural workers"
+      },
+      "subtitle": {
+        "af": "Vir die platteland en voedselsekerheid",
+        "en": "For rural towns and livelihoods"
+      },
+      "text": {
+        "af": "Skepper van hemel en aarde, U ken elke droë dam, elke bekommerde boer en elke werkersgesin op ons plase. Stuur reën op die regte tyd, gee wysheid vir droogtejare en beskerm ons landelike gemeenskappe.",
+        "en": "Creator of heaven and earth, you know every dry dam, anxious farmer, and worker’s family across our rural towns. Send rain in season, wisdom for lean years, and protection for our countryside."
+      },
+      "ref": {
+        "book": "2co",
+        "ch": 4,
+        "vs": 18
+      },
+      "topicSlug": "droogte-en-boerderyverlies"
+    },
+    {
+      "id": "sa-versoening",
+      "category": "suid-afrika",
+      "moods": [
+        "rou",
+        "eensaam"
+      ],
+      "title": {
+        "af": "Vir versoening en eenheid in Suid-Afrika",
+        "en": "For reconciliation and unity in South Africa"
+      },
+      "subtitle": {
+        "af": "Oor taal, ras en geskiedenis heen",
+        "en": "Across language, race, and history"
+      },
+      "text": {
+        "af": "Here Jesus, U het vrede gemaak deur U bloed en die skeidsmuur afgebreek. Leer ons in Suid-Afrika om mekaar se pyn te hoor sonder haat, en help U kerk om ’n teken van eenheid en waardigheid vir elkeen te wees.",
+        "en": "Lord Jesus, you made peace by your blood and tore down dividing walls. Teach us in South Africa to hear one another’s pain without hatred, and let your church model unity and dignity for every neighbour."
+      },
+      "ref": {
+        "book": "eph",
+        "ch": 2,
+        "vs": 14
+      },
+      "topicSlug": "versoening-en-eenheid-in-sa"
+    },
+    {
+      "id": "sa-leerders-en-jeug",
+      "category": "suid-afrika",
+      "moods": [
+        "angs",
+        "druk"
+      ],
+      "title": {
+        "af": "Vir matrieks, studente en werklose jeug",
+        "en": "For matrics, students, and unemployed youth"
+      },
+      "subtitle": {
+        "af": "Vir moed vir ’n jonger geslag",
+        "en": "Courage for a younger generation"
+      },
+      "text": {
+        "af": "Vader, seën die jongmense van Suid-Afrika wat onder eksamendruk, onveilige kampusse of werkloosheid swaarkry. Gee aan elkeen wysheid, beskerming en ’n hoopvolle toekoms in U hande.",
+        "en": "Father, bless the young people of South Africa carrying exam pressure, unsafe campuses, or unemployment. Give each one wisdom, protection, and a hopeful future in your hands."
+      },
+      "ref": {
+        "book": "jer",
+        "ch": 29,
+        "vs": 11
+      },
+      "topicSlug": "matric-druk"
+    },
+    {
+      "id": "sonder-woorde-net-naby",
+      "category": "sonder-woorde",
+      "moods": [
+        "moeg",
+        "rou",
+        "twyfel"
+      ],
+      "title": {
+        "af": "Wanneer ek nie weet wat om te bid nie",
+        "en": "When I do not know how to pray"
+      },
+      "subtitle": {
+        "af": "Net ’n sug voor God",
+        "en": "Just a sigh before God"
+      },
+      "text": {
+        "af": "Here, ek het vanaand geen mooi woorde oor nie. Ek sit net hier voor U. Hoor die sug van my hart en vertaal dit in U Gees.",
+        "en": "Lord, I have no polished words left tonight. I am just sitting here before you. Hear the sigh of my heart and translate it by your Spirit."
+      },
+      "ref": {
+        "book": "psa",
+        "ch": 62,
+        "vs": 5
+      },
+      "topicSlug": "gebedslewe"
+    },
+    {
+      "id": "sonder-woorde-trane",
+      "category": "sonder-woorde",
+      "moods": [
+        "rou",
+        "eensaam"
+      ],
+      "title": {
+        "af": "Gebed van net twee woorde",
+        "en": "A prayer of just three words"
+      },
+      "subtitle": {
+        "af": "As die pyn te diep is vir sinne",
+        "en": "When pain is too deep for sentences"
+      },
+      "text": {
+        "af": "Here, help my. Ek weet nie hoe môre gaan werk nie, en ek hoef nie nou voor te gee nie. Hou my net vas.",
+        "en": "Lord, help me. I do not know how tomorrow will work, and I do not need to pretend right now. Just hold me."
+      },
+      "ref": {
+        "book": "psa",
+        "ch": 34,
+        "vs": 18
+      },
+      "topicSlug": "verlies"
+    },
+    {
+      "id": "sonder-woorde-twyfel",
+      "category": "sonder-woorde",
+      "moods": [
+        "twyfel",
+        "angs"
+      ],
+      "title": {
+        "af": "Ek glo — help my ongeloof",
+        "en": "I believe — help my unbelief"
+      },
+      "subtitle": {
+        "af": "As geloof skaars voel",
+        "en": "When faith feels razor-thin"
+      },
+      "text": {
+        "af": "Jesus, ek wil glo, maar my hart wankel. Moenie my wegwys oor my vrae nie; kom my swak geloof te hulp.",
+        "en": "Jesus, I want to believe, yet my heart wavers. Do not turn me away for my questions; help my fragile faith."
+      },
+      "ref": {
+        "book": "mrk",
+        "ch": 9,
+        "vs": 24
+      },
+      "topicSlug": "tweyfel-oor-jou"
+    },
+    {
+      "id": "sonder-woorde-vrede",
+      "category": "sonder-woorde",
+      "moods": [
+        "angs",
+        "onveilig"
+      ],
+      "title": {
+        "af": "Spreek vrede oor my storm",
+        "en": "Speak peace over my storm"
+      },
+      "subtitle": {
+        "af": "Een rustige asemteug",
+        "en": "One steady breath"
+      },
+      "text": {
+        "af": "Prins van Vrede, alles binne my voel onstuimig. Spreek een woord van stilte in my siel in, sodat ek weer kan asemhaal.",
+        "en": "Prince of Peace, everything inside me feels stormy. Speak one word of calm into my soul so I can breathe again."
+      },
+      "ref": {
+        "book": "jhn",
+        "ch": 14,
+        "vs": 27
+      },
+      "topicSlug": "angs"
+    }
+  ],
+  "breathPrayers": [
+    {
+      "id": "bp-herder",
+      "title": {
+        "af": "Die Here is my Herder",
+        "en": "The LORD Is My Shepherd"
+      },
+      "inhale": {
+        "af": "Die Here is my Herder...",
+        "en": "The LORD is my shepherd..."
+      },
+      "exhale": {
+        "af": "...niks sal my ontbreek nie.",
+        "en": "...I shall not want."
+      },
+      "passage": {
+        "book": "psa",
+        "ch": 23,
+        "vs": 1,
+        "field": {
+          "af": "Sorg van die Herder",
+          "en": "Care of the Shepherd"
+        }
+      }
+    },
+    {
+      "id": "bp-stil-tot-god",
+      "title": {
+        "af": "Wees stil tot God",
+        "en": "Rest in God Alone"
+      },
+      "inhale": {
+        "af": "Wees net stil tot God, my siel...",
+        "en": "Rest in God alone, my soul..."
+      },
+      "exhale": {
+        "af": "...van Hom is my verwagting.",
+        "en": "...my hope comes from Him."
+      },
+      "passage": {
+        "book": "psa",
+        "ch": 62,
+        "vs": 5,
+        "field": {
+          "af": "Stil vertroue",
+          "en": "Quiet expectation"
+        }
+      }
+    },
+    {
+      "id": "bp-vrede-van-christus",
+      "title": {
+        "af": "Sy Vrede vir Jou Hart",
+        "en": "His Peace for Your Heart"
+      },
+      "inhale": {
+        "af": "Jesus, U gee U vrede...",
+        "en": "Jesus, You give Your peace..."
+      },
+      "exhale": {
+        "af": "...my hart hoef nie bang te wees nie.",
+        "en": "...my heart need not be afraid."
+      },
+      "passage": {
+        "book": "jhn",
+        "ch": 14,
+        "vs": 27,
+        "field": {
+          "af": "Vrede sonder vrees",
+          "en": "Peace without fear"
+        }
+      }
+    },
+    {
+      "id": "bp-werp-sorg",
+      "title": {
+        "af": "Werp Alle Bekommernis",
+        "en": "Cast All Your Anxiety"
+      },
+      "inhale": {
+        "af": "Ek lê vandag se vrees neer...",
+        "en": "I lay today’s worry down..."
+      },
+      "exhale": {
+        "af": "...want U sorg vir my.",
+        "en": "...because You care for me."
+      },
+      "passage": {
+        "book": "1pe",
+        "ch": 5,
+        "vs": 7,
+        "field": {
+          "af": "Hy sorg vir jou",
+          "en": "He cares for you"
+        }
+      }
+    },
+    {
+      "id": "bp-naby-gebroke",
+      "title": {
+        "af": "Naby die Gebroke Hart",
+        "en": "Near the Brokenhearted"
+      },
+      "inhale": {
+        "af": "Selfs in my seer...",
+        "en": "Even in my ache..."
+      },
+      "exhale": {
+        "af": "...is die Here vlak by my.",
+        "en": "...the LORD is near to me."
+      },
+      "passage": {
+        "book": "psa",
+        "ch": 34,
+        "vs": 18,
+        "field": {
+          "af": "God se nabyheid",
+          "en": "God’s nearness"
+        }
+      }
+    },
+    {
+      "id": "bp-genade-genoeg",
+      "title": {
+        "af": "My Genade Is Genoeg",
+        "en": "My Grace Is Sufficient"
+      },
+      "inhale": {
+        "af": "Waar ek swak en moeg is...",
+        "en": "Where I am weak and tired..."
+      },
+      "exhale": {
+        "af": "...is U genade vir my genoeg.",
+        "en": "...Your grace is enough for me."
+      },
+      "passage": {
+        "book": "2co",
+        "ch": 12,
+        "vs": 9,
+        "field": {
+          "af": "Krag in swakheid",
+          "en": "Strength in weakness"
+        }
+      }
+    },
+    {
+      "id": "bp-nie-alleen",
+      "title": {
+        "af": "Nooit Verlaat Nie",
+        "en": "Never Forsaken"
+      },
+      "inhale": {
+        "af": "U gaan voor my uit...",
+        "en": "You go before me..."
+      },
+      "exhale": {
+        "af": "...U sal my nooit begewe nie.",
+        "en": "...You will never leave me."
+      },
+      "passage": {
+        "book": "deu",
+        "ch": 31,
+        "vs": 8,
+        "field": {
+          "af": "God gaan saam",
+          "en": "God goes with you"
+        }
+      }
+    },
+    {
+      "id": "bp-skuilplek",
+      "title": {
+        "af": "Skuil by die Allerhoogste",
+        "en": "Shelter of the Most High"
+      },
+      "inhale": {
+        "af": "Onder U beskerming...",
+        "en": "Under Your shelter..."
+      },
+      "exhale": {
+        "af": "...vind my hart vanaand rus.",
+        "en": "...my heart finds rest tonight."
+      },
+      "passage": {
+        "book": "psa",
+        "ch": 91,
+        "vs": 1,
+        "field": {
+          "af": "Veilige skuilplek",
+          "en": "Safe dwelling"
+        }
+      }
+    }
+  ]
+}

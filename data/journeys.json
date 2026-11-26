@@ -1,0 +1,2076 @@
+{
+ "version": 1,
+ "journeys": [
+  {
+   "id": "sewe-dae-deur-angs",
+   "slug": "sewe-dae-deur-angs",
+   "title": {
+    "af": "7 Dae deur Angs en Oorweldiging",
+    "en": "7 Days Through Anxiety & Overwhelm"
+   },
+   "summary": {
+    "af": "’n Sagte week om ’n gejaagde gedagtegang stil te maak, bekommernis by God neer te lê en weer asem te skep.",
+    "en": "A gentle week to quiet a racing mind, lay your worries before God, and breathe again."
+   },
+   "daysCount": 7,
+   "hero": "fynbos-dawn",
+   "moods": [
+    "angs",
+    "moeg"
+   ],
+   "days": [
+    {
+     "day": 1,
+     "title": {
+      "af": "Jy hoef nie alles vandag op te los nie",
+      "en": "You don’t have to solve all of tomorrow today"
+     },
+     "passage": {
+      "field": {
+       "af": "Net vandag se krag",
+       "en": "Grace for today only"
+      },
+      "af": {
+       "ref": "Matteus 6:34",
+       "text": "Kwel julle dus nie oor môre nie, want môre sal hom oor sy eie dinge kwel. Elke dag het genoeg aan sy eie kwaad."
+      },
+      "en": {
+       "ref": "Matthew 6:34",
+       "text": "Therefore do not worry about tomorrow, for tomorrow will worry about itself. Today has enough trouble of its own."
+      }
+     },
+     "reflect": {
+      "af": "Angs sleep dikwels volgende maand se probleme in vanaand se slaapkamer in. Jesus vra nie dat jy die toekoms moet beheer nie; Hy ontmoet jou net in vandag se genade.",
+      "en": "Anxiety drags next month’s problems into tonight’s bedroom. Jesus does not ask you to manage the whole future right now; He meets you in today’s portion of grace."
+     },
+     "prayer": {
+      "af": "Here, my gedagtes hardloop vooruit na dinge wat ek nie kan beheer nie. Trek my terug na vandag toe en gee my vrede vir die volgende uur.",
+      "en": "Lord, my mind races ahead to things I cannot control. Gently pull me back into today and give me peace for the next hour."
+     },
+     "step": {
+      "af": "Skryf een bekommernis op papier neer en skryf langsaan: ‘Nie vir vanaand nie.’ Sit die papier eenkant.",
+      "en": "Write down one recurring worry on paper and write beside it: ‘Not for tonight.’ Put the page aside."
+     },
+     "topicSlug": "angs"
+    },
+    {
+     "day": 2,
+     "title": {
+      "af": "Gee oor wat te swaar vir jou skouers is",
+      "en": "Hand over what is too heavy for your shoulders"
+     },
+     "passage": {
+      "field": {
+       "af": "Hy sorg vir jou",
+       "en": "He cares for you"
+      },
+      "af": {
+       "ref": "1 Petrus 5:7",
+       "text": "Werp al julle bekommernis op Hom, want Hy sorg vir julle."
+      },
+      "en": {
+       "ref": "1 Peter 5:7",
+       "text": "Cast all your anxiety on Him, because He cares for you."
+      }
+     },
+     "reflect": {
+      "af": "Om jou bekommernisse op die Here te werp beteken nie jy gee nie om nie — dit beteken jy erken Hy gee meer om as wat jy alleen kan dra.",
+      "en": "Casting your anxiety on God does not mean you stop caring — it means you admit He cares even more than you can carry alone."
+     },
+     "prayer": {
+      "af": "Vader, ek gee vir U die vrees oor my werk, my gesin en my gesondheid. Ek het nie die krag om alles self reg te hou nie.",
+      "en": "Father, I hand over my fear about work, family, and health. I do not have the strength to hold everything together myself."
+     },
+     "step": {
+      "af": "Maak jou hande fisies oop tydens gebed as ’n teken dat jy vandag een swaar las neerlê.",
+      "en": "Open your palms physically while praying as a quiet sign that you are releasing one heavy burden today."
+     },
+     "topicSlug": "oordink"
+    },
+    {
+     "day": 3,
+     "title": {
+      "af": "Die vrede wat jou verstand bewaak",
+      "en": "The peace that stands guard over your mind"
+     },
+     "passage": {
+      "field": {
+       "af": "’n Wag by jou hart",
+       "en": "A guard at your heart"
+      },
+      "af": {
+       "ref": "Filippense 4:7",
+       "text": "En die vrede van God, wat alle verstand te bowe gaan, sal julle harte en julle sinne bewaar in Christus Jesus."
+      },
+      "en": {
+       "ref": "Philippians 4:7",
+       "text": "And the peace of God, which surpasses all understanding, will guard your hearts and your minds in Christ Jesus."
+      }
+     },
+     "reflect": {
+      "af": "God se vrede is nie ’n gevoel wat eers kom as elke rekening betaal is nie; dit is ’n wagpos wat binne jou hart staan terwyl die storm nog waai.",
+      "en": "God’s peace is not a feeling that waits until every bill is paid; it is a sentry standing guard over your heart while the storm still blows."
+     },
+     "prayer": {
+      "af": "Here Jesus, staan wag by die deur van my gedagtes wanneer paniek wil inbreek. Bring U stilte in my binneste.",
+      "en": "Lord Jesus, stand guard at the door of my thoughts when panic tries to break in. Bring your quiet into my chest."
+     },
+     "step": {
+      "af": "Doen vyf minute lank die asemhalingsgebed op Pad van Genade voor jy jou foon of nuus nagaan.",
+      "en": "Spend five minutes with the Breathe & Pray screen on Pad van Genade before checking your phone or the news."
+     },
+     "topicSlug": "angs"
+    },
+    {
+     "day": 4,
+     "title": {
+      "af": "Krag, liefde en ’n helder kop",
+      "en": "Power, love, and a sound mind"
+     },
+     "passage": {
+      "field": {
+       "af": "Nie ’n gees van vrees nie",
+       "en": "Not a spirit of fear"
+      },
+      "af": {
+       "ref": "2 Timoteus 1:7",
+       "text": "Want God het ons nie ’n gees van vreesagtigheid gegee nie, maar van krag en liefde en selfbeheersing."
+      },
+      "en": {
+       "ref": "2 Timothy 1:7",
+       "text": "For God has not given us a spirit of fear, but of power, love, and self-control."
+      }
+     },
+     "reflect": {
+      "af": "Vrees fluister dat jy magteloos is. God se Gees herinner jou sagkens dat jy nie alleen is nie — jy het toegang tot kalmte en wysheid.",
+      "en": "Fear whispers that you are helpless. God’s Spirit gently reminds you that you are not alone — you are given steadiness, love, and clarity."
+     },
+     "prayer": {
+      "af": "Heilige Gees, kalmeer my senuweestelsel en vervang my vrees met ’n nugter, rustige gemoed.",
+      "en": "Holy Spirit, steady my nervous system and replace my fear with a calm, clear mind."
+     },
+     "step": {
+      "af": "Gaan stap vir 15 minute buite sonder oorfone en let op drie tekens van God se skepping rondom jou.",
+      "en": "Walk outside for 15 minutes without earphones and notice three signs of God’s creation around you."
+     },
+     "topicSlug": "vrees"
+    },
+    {
+     "day": 5,
+     "title": {
+      "af": "Kom na My toe vir rus",
+      "en": "Come to Me for real rest"
+     },
+     "passage": {
+      "field": {
+       "af": "Rus vir wie moeg is",
+       "en": "Rest for the weary"
+      },
+      "af": {
+       "ref": "Matteus 11:28",
+       "text": "Kom na My toe, almal wat vermoeid en belas is, en Ek sal julle rus gee."
+      },
+      "en": {
+       "ref": "Matthew 11:28",
+       "text": "Come to Me, all you who are weary and burdened, and I will give you rest."
+      }
+     },
+     "reflect": {
+      "af": "Jesus sê nie: ‘Presteer eers beter en kom dan’ nie. Hy nooi jou juis omdat jy moeg, gespanne en belas is.",
+      "en": "Jesus does not say, ‘Fix yourself first, then come.’ He invites you precisely because you are tired, tense, and weighed down."
+     },
+     "prayer": {
+      "af": "Here, ek is moeg van sterk lyk. Ek kom net soos ek is en rus by U voete.",
+      "en": "Lord, I am tired of pretending to be strong. I come just as I am and rest at your feet."
+     },
+     "step": {
+      "af": "Skakel kennisgewings vir een uur vanaand af en gaan slaap 30 minute vroeër as gewoonlik.",
+      "en": "Silence phone notifications for one hour tonight and go to sleep 30 minutes earlier than usual."
+     },
+     "topicSlug": "vry-tyd-en-uitgeputheid"
+    },
+    {
+     "day": 6,
+     "title": {
+      "af": "God ken jou naam en jou pad",
+      "en": "God knows your name and your road"
+     },
+     "passage": {
+      "field": {
+       "af": "Jy is Myne",
+       "en": "You are Mine"
+      },
+      "af": {
+       "ref": "Jesaja 43:1",
+       "text": "Maar nou, so sê die HERE, jou Skepper, o Jakob, en jou Formeerder, o Israel: Wees nie bevrees nie, want Ek het jou verlos; Ek het jou by jou naam geroep; jy is myne!"
+      },
+      "en": {
+       "ref": "Isaiah 43:1",
+       "text": "Now this is what the LORD says— He who created you, O Jacob, and He who formed you, O Israel: “Do not fear, for I have redeemed you; I have called you by your name; you are Mine!"
+      }
+     },
+     "reflect": {
+      "af": "Selfs wanneer angs jou laat voel jy val uitmekaar, het God jou by jou naam geroep. Jy behoort aan Hom, nie aan jou vrese nie.",
+      "en": "Even when anxiety makes you feel like you are unravelling, God has called you by name. You belong to Him, not to your fears."
+     },
+     "prayer": {
+      "af": "Dankie, Vader, dat ek aan U behoort selfs op dae wanneer my hart bewe. Hou my styf vas.",
+      "en": "Thank you, Father, that I belong to you even on days when my heart shakes. Hold me fast."
+     },
+     "step": {
+      "af": "Stuur ’n eerlike boodskap aan een vertroude vriend of familielid en vra hulle om vandag vir jou te bid.",
+      "en": "Send an honest message to one trusted friend or family member asking them to pray for you today."
+     },
+     "topicSlug": "angs"
+    },
+    {
+     "day": 7,
+     "title": {
+      "af": "Stil vertroue vir die pad vorentoe",
+      "en": "Quiet trust for the road ahead"
+     },
+     "passage": {
+      "field": {
+       "af": "My verwagting is van Hom",
+       "en": "My hope comes from Him"
+      },
+      "af": {
+       "ref": "Psalms 62:5",
+       "text": "Wees net maar stil tot God, my siel, want van Hom is my verwagting!"
+      },
+      "en": {
+       "ref": "Psalms 62:5",
+       "text": "Rest in God alone, O my soul, for my hope comes from Him."
+      }
+     },
+     "reflect": {
+      "af": "Na ’n week van stilword is al jou omstandighede dalk nog dieselfde, maar jy staan nie meer alleen daarin nie. Jou anker hou.",
+      "en": "After a week of slowing down, your circumstances may still look the same, yet you are no longer standing in them alone. Your anchor holds."
+     },
+     "prayer": {
+      "af": "Here, dankie dat U my deur hierdie week gedra het. Leer my om elke dag terug te keer na U stilte.",
+      "en": "Lord, thank you for carrying me through this week. Teach me to return daily to your stillness."
+     },
+     "step": {
+      "af": "Skryf een kort dankbaarheidsreël in jou joernaal op My Pad oor iets wat hierdie week ligter geword het.",
+      "en": "Write one short line of gratitude in your My Path journal about something that felt lighter this week."
+     },
+     "topicSlug": "angs"
+    }
+   ]
+  },
+  {
+   "id": "na-misdaad-en-trauma",
+   "slug": "na-misdaad-en-trauma",
+   "title": {
+    "af": "7 Dae ná Misdaad & Trauma",
+    "en": "7 Days After Crime & Trauma"
+   },
+   "summary": {
+    "af": "Vir wanneer ’n kaping, inbraak, aanval of geweld jou veiligheid gebreek het en elke geluid jou steeds laat skrik.",
+    "en": "For when a hijacking, break-in, assault, or violence has shattered your sense of safety and every sound still startles you."
+   },
+   "daysCount": 7,
+   "hero": "highveld-clearing",
+   "moods": [
+    "onveilig",
+    "angs",
+    "rou"
+   ],
+   "days": [
+    {
+     "day": 1,
+     "title": {
+      "af": "Jou skrik is nie swakheid nie",
+      "en": "Your shock is not a lack of faith"
+     },
+     "passage": {
+      "field": {
+       "af": "Naby die verslae gees",
+       "en": "Near the crushed in spirit"
+      },
+      "af": {
+       "ref": "Psalms 34:18",
+       "text": "Die HERE is naby die wat gebroke is van hart, en Hy verlos die wat verslae is van gees."
+      },
+      "en": {
+       "ref": "Psalms 34:18",
+       "text": "The LORD is near to the brokenhearted; He saves the contrite in spirit."
+      }
+     },
+     "reflect": {
+      "af": "Ná trauma bly jou liggaam op hoë gereedheid — hartkloppings, nagmerries en skrik vir hekke of motors is hoe God se liggaam probeer oorleef. Hy verwyt jou nie; Hy sit langs jou.",
+      "en": "After trauma your body stays on high alert — a racing pulse, nightmares, flinching at gates or headlights are survival responses. God does not scold you for them; He sits right beside you."
+     },
+     "prayer": {
+      "af": "Here, my lyf en gedagtes bewe steeds ná wat gebeur het. Wees naby my in hierdie skok en hou my veilig vanaand.",
+      "en": "Lord, my body and mind are still shaking after what happened. Stay close to me in this shock and hold me safe tonight."
+     },
+     "step": {
+      "af": "Erken vandag sonder skuld dat jy deur trauma gegaan het. Drink water, eet iets ligs en moenie jou dwing om normaal voor te gee nie.",
+      "en": "Acknowledge honestly today that you survived trauma. Drink water, eat something simple, and stop forcing yourself to act normal."
+     },
+     "topicSlug": "misdaad-en-kaping"
+    },
+    {
+     "day": 2,
+     "title": {
+      "af": "Wanneer ek bang is, vertrou ek op U",
+      "en": "When I am afraid, I put my trust in You"
+     },
+     "passage": {
+      "field": {
+       "af": "Vertroue midde-in vrees",
+       "en": "Trust right inside fear"
+      },
+      "af": {
+       "ref": "Psalms 56:3",
+       "text": "Die dag as ek vrees, sal ék op U vertrou."
+      },
+      "en": {
+       "ref": "Psalms 56:3",
+       "text": "When I am afraid, I put my trust in You."
+      }
+     },
+     "reflect": {
+      "af": "Dawid het nie geskryf ‘Ek is nooit bang nie.’ Hy het geskryf ‘Die dag as ek vrees, vertrou ek op U.’ Geloof en vrees kan in dieselfde oomblik in dieselfde hart bestaan.",
+      "en": "David did not write ‘I am never afraid.’ He wrote ‘When I am afraid, I put my trust in You.’ Faith and fear can sit in the same heart in the same moment."
+     },
+     "prayer": {
+      "af": "Vader, ek is nog bang. Ek bring nie ’n dapper gesig na U toe nie — ek bring net my eerlike vrees en my hand in U hand.",
+      "en": "Father, I am still afraid. I am not bringing a brave face to you — only my honest fear and my hand in yours."
+     },
+     "step": {
+      "af": "As beelde terugflits, noem hardop vyf dinge wat jy nou in die kamer kan sien en drie dinge waaraan jy kan raak om jou na die hede terug te bring.",
+      "en": "If flashbacks hit, name aloud five things you can see in the room right now and three things you can touch to anchor yourself in the present."
+     },
+     "topicSlug": "misdaad-en-kaping"
+    },
+    {
+     "day": 3,
+     "title": {
+      "af": "Skuil onder Sy vlerke",
+      "en": "Shelter beneath His wings"
+     },
+     "passage": {
+      "field": {
+       "af": "Veilig onder Sy vleuels",
+       "en": "Refuge under His wings"
+      },
+      "af": {
+       "ref": "Psalms 91:4",
+       "text": "Hy sal jou dek met sy vlerke, en onder sy vleuels sal jy skuil; sy trou is ’n skild en pantser."
+      },
+      "en": {
+       "ref": "Psalms 91:4",
+       "text": "He will cover you with His feathers; under His wings you will find refuge; His faithfulness is a shield and rampart."
+      }
+     },
+     "reflect": {
+      "af": "Ons sluit deure, skakel alarms aan en bid om beskerming — en dis wys. Maar die diepste skuiling is om te weet ons siel is in God se veilige bewaring.",
+      "en": "We lock gates, set alarms, and take wise precautions — and rightly so. Yet our deepest shelter is knowing our souls rest in God’s safekeeping."
+     },
+     "prayer": {
+      "af": "Here, trek ’n laer van vrede om my huis, my kinders en my slaap vanaand. Laat my rus vind onder U vleuels.",
+      "en": "Lord, place a hedge of peace around my home, my children, and my sleep tonight. Let me find shelter under your wings."
+     },
+     "step": {
+      "af": "Doen een praktiese veiligheidstap saam met jou huishouding of buurtwag sodat jy nie magteloos voel nie, en gee daarna die nag aan God oor.",
+      "en": "Take one practical safety step with your household or neighbourhood watch so you do not feel helpless, then entrust the night to God."
+     },
+     "topicSlug": "plaasaanvalle-en-landelike-vrees"
+    },
+    {
+     "day": 4,
+     "title": {
+      "af": "Die Here bewaar jou siel",
+      "en": "The LORD watches over your life"
+     },
+     "passage": {
+      "field": {
+       "af": "Bewaring by elke ingang",
+       "en": "Guarded in coming and going"
+      },
+      "af": {
+       "ref": "Psalms 121:7",
+       "text": "Die HERE sal jou bewaar vir elke onheil; jou siel sal Hy bewaar."
+      },
+      "en": {
+       "ref": "Psalms 121:7",
+       "text": "The LORD will guard you from all evil; He will preserve your soul."
+      }
+     },
+     "reflect": {
+      "af": "Elke keer as jy weer in jou motor klim of by die hek inry, kan ou vrees wakker word. Die Here stap saam met jou deur daardie hek.",
+      "en": "Every time you get back into the car or pull into the driveway, old panic can flare up. The Lord walks with you through that gate."
+     },
+     "prayer": {
+      "af": "Bewaar my uitgang en my ingang, Here. Gee my moed om weer te ry en weer te lewe sonder dat vrees my hele lewe steel.",
+      "en": "Guard my going out and my coming in, Lord. Give me courage to drive again and live again without fear stealing my whole life."
+     },
+     "step": {
+      "af": "Vra vandag iemand om die eerste keer saam met jou te ry of te stap na ’n plek wat vir jou moeilik voel.",
+      "en": "Ask someone to drive or walk with you today on a route or errand that still feels frightening."
+     },
+     "topicSlug": "misdaad-en-kaping"
+    },
+    {
+     "day": 5,
+     "title": {
+      "af": "Hy verbind ook die onsigbare wonde",
+      "en": "He binds up the invisible wounds"
+     },
+     "passage": {
+      "field": {
+       "af": "Genesing van die hart",
+       "en": "Healing of the heart"
+      },
+      "af": {
+       "ref": "Psalms 147:3",
+       "text": "Hy genees die wat gebroke is van hart, en Hy verbind hulle wonde."
+      },
+      "en": {
+       "ref": "Psalms 147:3",
+       "text": "He heals the brokenhearted and binds up their wounds."
+      }
+     },
+     "reflect": {
+      "af": "Miskien het jy geen sigbare bloukolle nie, maar jou slaap, geduld en vertroue is stukkend. Trauma-berading is nie ’n gebrek aan geloof nie — dis ’n instrument van God se genesing.",
+      "en": "Perhaps you have no visible bruises, yet your sleep, patience, and trust are fractured. Trauma counselling is not a lack of faith — it is one of God’s instruments for healing."
+     },
+     "prayer": {
+      "af": "Here, verbind die wonde wat niemand anders sien nie. Lei my na die regte berader of ondersteuningsgroep.",
+      "en": "Lord, bind up the wounds no one else can see. Guide me to the right counsellor or support person."
+     },
+     "step": {
+      "af": "Kontak vandag ’n trauma-berader, Lifeline (0861 322 322), of SADAG (0800 567 567) as nagmerries of paniek langer as ’n paar weke aanhou.",
+      "en": "Reach out today to a trauma counsellor, Lifeline (0861 322 322), or SADAG (0800 567 567) if nightmares or panic persist."
+     },
+     "topicSlug": "kindertyd-trauma"
+    },
+    {
+     "day": 6,
+     "title": {
+      "af": "Wat moet ons doen met die woede?",
+      "en": "What do we do with the anger?"
+     },
+     "passage": {
+      "field": {
+       "af": "Geregtigheid in God se hande",
+       "en": "Justice in God’s hands"
+      },
+      "af": {
+       "ref": "Romeine 12:19",
+       "text": "Moenie julle wreek nie, geliefdes, maar gee plek vir die toorn; want daar is geskrywe: Aan My kom die wraak toe, Ek sal vergeld, spreek die Here."
+      },
+      "en": {
+       "ref": "Romans 12:19",
+       "text": "Do not avenge yourselves, beloved, but leave room for God’s wrath. For it is written: “Vengeance is Mine; I will repay, says the Lord.”"
+      }
+     },
+     "reflect": {
+      "af": "Ná ’n misdaad voel ’n mens woede, magteloosheid en soms begeerte na wraak. Jy hoef nie te maak asof die kwaad nie gebeur het nie — maar jy kan die regspraak in God se hande neerlê sodat bitterheid jou nie verder vernietig nie.",
+      "en": "After a crime it is normal to feel rage and helplessness. You never have to pretend the evil was small — yet you can place ultimate justice in God’s hands so bitterness does not keep hurting you."
+     },
+     "prayer": {
+      "af": "Regverdige God, U het alles gesien wat gebeur het. Neem hierdie woede uit my hande sodat haat nie my huis oorneem nie.",
+      "en": "Righteous God, you saw every detail of what happened. Take this rage from my hands so hatred does not move into my home."
+     },
+     "step": {
+      "af": "Skryf eerlik in jou joernaal wat die voorval van jou gesteel het, en gee daardie lys vandag vir God.",
+      "en": "Write honestly in your journal what the incident stole from you, and hand that list to God today."
+     },
+     "topicSlug": "haat"
+    },
+    {
+     "day": 7,
+     "title": {
+      "af": "Stap stadig terug in die lig",
+      "en": "Stepping slowly back into the light"
+     },
+     "passage": {
+      "field": {
+       "af": "Die Here is getrou",
+       "en": "The Lord is faithful"
+      },
+      "af": {
+       "ref": "2 Tessalonisense 3:3",
+       "text": "Maar die Here is getrou; Hy sal julle versterk en bewaar van die Bose."
+      },
+      "en": {
+       "ref": "2 Thessalonians 3:3",
+       "text": "But the Lord is faithful, and He will strengthen you and guard you from the evil one."
+      }
+     },
+     "reflect": {
+      "af": "Genesing gebeur selde oornag. Dit kom in klein tree — een rustiger nag, een oomblik van lag saam met jou mense, een besef dat die duisternis nie die laaste woord het nie.",
+      "en": "Healing rarely arrives overnight. It comes in small steps — one calmer night, one moment of laughter with family, one quiet certainty that darkness does not have the final word."
+     },
+     "prayer": {
+      "af": "Getroue Here, versterk my en beskerm my teen die bose. Help my om elke week ’n bietjie meer vry te asem.",
+      "en": "Faithful Lord, strengthen me and guard me from evil. Help me breathe a little more freely each week."
+     },
+     "step": {
+      "af": "Beplan een rustige, veilige oomblik saam met mense vir wie jy lief is hierdie naweek.",
+      "en": "Plan one quiet, safe moment with people you love this weekend."
+     },
+     "topicSlug": "misdaad-en-kaping"
+    }
+   ]
+  },
+  {
+   "id": "finansiele-druk-en-voorsiening",
+   "slug": "finansiele-druk-en-voorsiening",
+   "title": {
+    "af": "7 Dae deur Finansiële Druk & Voorsiening",
+    "en": "7 Days Through Financial Pressure & Provision"
+   },
+   "summary": {
+    "af": "Vir wanneer skuld, stygende pryse, uitgebreide gesinsverpligtinge of aflegging jou nagte kort maak.",
+    "en": "For when debt, rising living costs, extended family responsibilities, or retrenchment keep you awake at night."
+   },
+   "daysCount": 7,
+   "hero": "sunflowers",
+   "moods": [
+    "druk",
+    "angs",
+    "skuld"
+   ],
+   "days": [
+    {
+     "day": 1,
+     "title": {
+      "af": "Jou waarde lê nie in jou bankbalans nie",
+      "en": "Your worth is not your bank balance"
+     },
+     "passage": {
+      "field": {
+       "af": "Meer as kos en klere",
+       "en": "More than food and clothes"
+      },
+      "af": {
+       "ref": "Matteus 6:25",
+       "text": "Daarom sê Ek vir julle: Moenie julle kwel oor jul lewe—wat julle sal eet en wat julle sal drink nie; of oor jul liggaam—wat julle sal aantrek nie. Is die lewe nie meer as die voedsel en die liggaam as die klere nie?"
+      },
+      "en": {
+       "ref": "Matthew 6:25",
+       "text": "Therefore I tell you, do not worry about your life, what you will eat or drink; or about your body, what you will wear. Is not life more than food, and the body more than clothes?"
+      }
+     },
+     "reflect": {
+      "af": "Finansiële druk probeer jou oortuig dat jy ’n mislukking is. God se Woord skei jou menswaardigheid van jou maandelikse staat.",
+      "en": "Financial pressure tries to convince you that you are a failure. God’s Word separates your dignity from your monthly statement."
+     },
+     "prayer": {
+      "af": "Vader, wanneer die getalle nie klop nie, herinner my dat U my liefhet en dat my waarde veilig by U is.",
+      "en": "Father, when the numbers do not add up, remind me that you love me and that my worth is safe in you."
+     },
+     "step": {
+      "af": "Haal een diep asemteug en kyk vandag eerlik na een rekening wat jy vermy het, sonder selfverwyt.",
+      "en": "Take a slow breath and look honestly at one bill or statement you have been avoiding, without self-condemnation."
+     },
+     "topicSlug": "skuldsprong"
+    },
+    {
+     "day": 2,
+     "title": {
+      "af": "Die moed om raad te vra",
+      "en": "The courage to ask for wise counsel"
+     },
+     "passage": {
+      "field": {
+       "af": "Loskom uit skuldbande",
+       "en": "Breaking debt’s grip"
+      },
+      "af": {
+       "ref": "Spreuke 22:7",
+       "text": "Die ryke heers oor die armes, en hy wat leen, is ’n slaaf van die man wat uitleen."
+      },
+      "en": {
+       "ref": "Proverbs 22:7",
+       "text": "The rich rule over the poor, and the borrower is slave to the lender."
+      }
+     },
+     "reflect": {
+      "af": "Skuld groei in die donker en in skaamte. Die eerste stap na vryheid is om die lig aan te skakel en eerlik te tel wat jy skuld.",
+      "en": "Debt thrives in secrecy and shame. The first step toward freedom is turning on the light and counting honestly what is owed."
+     },
+     "prayer": {
+      "af": "Here, gee my nederigheid en helderheid om my skuld sonder skande op papier te sit en wyse hulp te soek.",
+      "en": "Lord, give me humility and clarity to put every debt on paper without shame and seek wise help."
+     },
+     "step": {
+      "af": "Maak ’n eenvoudige lys van jou skulde of kontak die Nasionale Kredietreguleerder (0860 627 627) vir geregistreerde skuldberading.",
+      "en": "Make a simple list of your debts or contact the National Credit Regulator (0860 627 627) for registered debt counselling."
+     },
+     "topicSlug": "skuldsprong"
+    },
+    {
+     "day": 3,
+     "title": {
+      "af": "Omgee vir jou eie huis én jou uitgebreide gesin",
+      "en": "Caring for family without breaking yourself"
+     },
+     "passage": {
+      "field": {
+       "af": "Sorg vir jou huisgesin",
+       "en": "Caring for your household"
+      },
+      "af": {
+       "ref": "1 Timoteus 5:8",
+       "text": "Maar iemand wat vir sy eie mense, en veral sy huisgenote, nie sorg nie, het die geloof verloën en is slegter as ’n ongelowige."
+      },
+      "en": {
+       "ref": "1 Timothy 5:8",
+       "text": "If anyone does not provide for his own, and especially his own household, he has denied the faith and is worse than an unbeliever."
+      }
+     },
+     "reflect": {
+      "af": "In Suid-Afrika dra baie mense ’n hele uitgebreide familie op een salaris. Om gesonde grense te stel beteken nie jy is selfsugtig nie — dis wysheid sodat jy nie self ondergaan nie.",
+      "en": "In South Africa many breadwinners carry an extended family on one salary. Setting honest boundaries is not selfishness — it is stewardship so everyone does not sink together."
+     },
+     "prayer": {
+      "af": "Here, gee my ’n liefdevolle maar eerlike tong om grense met familie te deel sonder skuldgevoel.",
+      "en": "Lord, give me a loving yet honest voice to share clear boundaries with family without crushing guilt."
+     },
+     "step": {
+      "af": "Bepaal ’n vaste, volhoubare bedrag vir gesinsondersteuning voordat iemand vra, en hou daarby.",
+      "en": "Decide on a fixed, sustainable amount for family help before requests arrive, and stick to it."
+     },
+     "topicSlug": "uitgebreide-gesin-en-finansiele-las"
+    },
+    {
+     "day": 4,
+     "title": {
+      "af": "Vry van die strik van kitsgeld",
+      "en": "Free from the trap of quick money"
+     },
+     "passage": {
+      "field": {
+       "af": "Tevredenheid en Sy belofte",
+       "en": "Contentment and His promise"
+      },
+      "af": {
+       "ref": "Hebreërs 13:5",
+       "text": "Julle gedrag moet vry van geldgierigheid wees. Wees tevrede met wat julle het, want Hy het gesê: Ek sal jou nooit begewe en jou nooit verlaat nie."
+      },
+      "en": {
+       "ref": "Hebrews 13:5",
+       "text": "Keep your lives free from the love of money and be content with what you have, for God has said: “Never will I leave you, never will I forsake you.”"
+      }
+     },
+     "reflect": {
+      "af": "Wanhoop dryf baie na aanlyn sportweddery of hoërente-lenings. God se belofte is beter as die volgende kans: Ek sal jou nooit begewe nie.",
+      "en": "Desperation pushes many toward online sports betting or mashonisa loans. God’s promise is steadier than any gamble: I will never forsake you."
+     },
+     "prayer": {
+      "af": "Here, breek die versoeking van kitsoplossings en leer my om op U trou te vertrou.",
+      "en": "Lord, break the lure of quick fixes and teach me to trust your steady provision."
+     },
+     "step": {
+      "af": "As weddery deel van jou druk is, blokkeer vandag jou toegang op die apps en bel 0800 006 008 (Responsible Gambling SA).",
+      "en": "If betting is part of the strain, block your access on betting apps today and call 0800 006 008 (Responsible Gambling SA)."
+     },
+     "topicSlug": "aanlyn-weddery-en-sportdobbel"
+    },
+    {
+     "day": 5,
+     "title": {
+      "af": "Deur die waters van werkloosheid en aflegging",
+      "en": "Through the waters of retrenchment and job loss"
+     },
+     "passage": {
+      "field": {
+       "af": "Ek is by jou in die waters",
+       "en": "With you through the waters"
+      },
+      "af": {
+       "ref": "Jesaja 43:2",
+       "text": "As jy deur die water gaan, is Ek by jou; en deur die riviere—hulle sal jou nie oorstroom nie; as jy deur vuur gaan, sal jy jou nie skroei nie, en die vlam sal jou nie brand nie."
+      },
+      "en": {
+       "ref": "Isaiah 43:2",
+       "text": "When you pass through the waters, I will be with you; and when you go through the rivers, they will not overwhelm you. When you walk through the fire, you will not be scorched; the flames will not set you ablaze."
+      }
+     },
+     "reflect": {
+      "af": "God belowe nie dat daar nooit ’n storm of aflegging sal wees nie; Hy belowe dat die waters jou nie sal oorstroom omdat Hy self saam met jou daardeur loop nie.",
+      "en": "God does not promise we will never face a storm or retrenchment; He promises the waters will not sweep us away because He walks through them with us."
+     },
+     "prayer": {
+      "af": "Vader, gee my krag om weer op te staan, my CV op te dateer en deure te klop al voel my moed min.",
+      "en": "Father, give me strength to rise again, update my CV, and knock on doors even when my hope feels thin."
+     },
+     "step": {
+      "af": "Kontak vandag een persoon in jou netwerk — nie om te smeek nie, net om eerlik te laat weet dat jy beskikbaar is vir werk.",
+      "en": "Message one person in your network today — not begging, just honestly letting them know what work you are looking for."
+     },
+     "topicSlug": "aflegging-en-nuwe-begin"
+    },
+    {
+     "day": 6,
+     "title": {
+      "af": "Eerlikheid wanneer versoeking groot is",
+      "en": "Integrity when corners are tempting"
+     },
+     "passage": {
+      "field": {
+       "af": "Wie opreg wandel, wandel veilig",
+       "en": "Whoever walks in integrity walks securely"
+      },
+      "af": {
+       "ref": "Spreuke 10:9",
+       "text": "Hy wat in opregtheid wandel, wandel veilig, maar hy wat sy weë krom maak, word bekend."
+      },
+      "en": {
+       "ref": "Proverbs 10:9",
+       "text": "He who walks in integrity walks securely, but he who perverts his ways will be found out."
+      }
+     },
+     "reflect": {
+      "af": "Onder finansiële druk kan kortpaaie of omkoopgeld aanloklik lyk. ’n Skoon gewete en die Here se vrede is meer werd as onregverdige wins.",
+      "en": "Under money pressure, shortcuts or bribes can look tempting. A clean conscience and the Lord’s peace outweigh crooked gain."
+     },
+     "prayer": {
+      "af": "Here, bewaar my hande en my naam skoon selfs wanneer dit my iets kos.",
+      "en": "Lord, keep my hands and my name clean even when honesty costs me."
+     },
+     "step": {
+      "af": "Bid vir wysheid oor elke geldbesluit wat jy vandag neem — groot of klein.",
+      "en": "Pray for wisdom over every money decision you make today — large or small."
+     },
+     "topicSlug": "integriteit-in-die-werkplek"
+    },
+    {
+     "day": 7,
+     "title": {
+      "af": "My God sal in elke behoefte voorsien",
+      "en": "My God will supply all your needs"
+     },
+     "passage": {
+      "field": {
+       "af": "Voorsiening uit Sy rykdom",
+       "en": "Provision from His riches"
+      },
+      "af": {
+       "ref": "Filippense 4:19",
+       "text": "En my God sal elke behoefte van julle vervul na sy rykdom in heerlikheid deur Christus Jesus."
+      },
+      "en": {
+       "ref": "Philippians 4:19",
+       "text": "And my God will supply all your needs according to His glorious riches in Christ Jesus."
+      }
+     },
+     "reflect": {
+      "af": "Voorsiening kom dikwels stukkie vir stukkie — vandag se brood, ’n onverwagse geleentheid, iemand wat help dra. Kyk vandag met oop oë vir die manna op die grond.",
+      "en": "Provision often arrives piece by piece — today’s bread, an unexpected opening, someone who shares a load. Keep your eyes open for today’s manna."
+     },
+     "prayer": {
+      "af": "Dankie, Here, dat U reeds vandag voorsien het. Leer my om in dankbaarheid en wyse beplanning vooruit te stap.",
+      "en": "Thank you, Lord, for how you have already carried me today. Teach me to step forward with gratitude and wise planning."
+     },
+     "step": {
+      "af": "Skryf een klein manier neer waarop God hierdie week voorsien het, en deel ’n stukkie bemoediging met iemand anders wat sukkel.",
+      "en": "Write down one small way God provided this week, and share a word of encouragement with someone else under strain."
+     },
+     "topicSlug": "werkloosheid"
+    }
+   ]
+  },
+  {
+   "id": "gesinne-oor-oseane",
+   "slug": "gesinne-oor-oseane",
+   "title": {
+    "af": "7 Dae vir Gesinne Oor Oseane Heen",
+    "en": "7 Days for Families Across Oceans"
+   },
+   "summary": {
+    "af": "Vir ouers wat agterbly, kinders wat oorsee woon, en huise wat verdeel is tussen tydsones en Video-oproepe.",
+    "en": "For parents staying behind, children living abroad, and homes stretched across time zones and video calls."
+   },
+   "daysCount": 7,
+   "hero": "tablemount",
+   "moods": [
+    "eensaam",
+    "rou",
+    "angs"
+   ],
+   "days": [
+    {
+     "day": 1,
+     "title": {
+      "af": "Dieselfde God aan albei kante van die see",
+      "en": "The same God on both sides of the ocean"
+     },
+     "passage": {
+      "field": {
+       "af": "Selfs oor die verste see",
+       "en": "Even across the furthest sea"
+      },
+      "af": {
+       "ref": "Psalms 139:10",
+       "text": "Ook daar sou u hand my lei en u regterhand my vashou."
+      },
+      "en": {
+       "ref": "Psalms 139:10",
+       "text": "even there Your hand will guide me; Your right hand will hold me fast."
+      }
+     },
+     "reflect": {
+      "af": "’n Lughawe-afskeid breek iets stukkend binne ’n ouer en ’n kind. Maar waar jou vliegtuigkaartjie eindig, is God se hand reeds daar voor julle.",
+      "en": "An airport goodbye leaves an ache in both parent and child. Yet where the boarding pass ends, God’s hand is already waiting on the far shore."
+     },
+     "prayer": {
+      "af": "Here, oor die afstand en tydsones heen, hou U hand oor ons almal — hier in Suid-Afrika en daar ver.",
+      "en": "Lord, across every mile and time zone, keep your hand over all of us — here in South Africa and far away."
+     },
+     "step": {
+      "af": "Stuur ’n kort stemnota aan jou geliefde oorsee net om te sê: ‘Ek het vanoggend vir jou gebid.’",
+      "en": "Send a short voice note to your loved one abroad simply saying, ‘I prayed for you this morning.’"
+     },
+     "topicSlug": "emigrasie-en-gesinne-oorsee"
+    },
+    {
+     "day": 2,
+     "title": {
+      "af": "Rou oor die stil stoel aan tafel",
+      "en": "Grieving the empty chair at the table"
+     },
+     "passage": {
+      "field": {
+       "af": "Troos vir wie treur",
+       "en": "Comfort for those who mourn"
+      },
+      "af": {
+       "ref": "Matteus 5:4",
+       "text": "Salig is die wat treur, want hulle sal vertroos word."
+      },
+      "en": {
+       "ref": "Matthew 5:4",
+       "text": "Blessed are those who mourn, for they will be comforted."
+      }
+     },
+     "reflect": {
+      "af": "Niemand is oorlede nie, en tog is daar egte rou — oor verjaarsdae wat gemis word, kleinkinders op ’n skerm, en kersfees wat anders lyk. God gee toestemming vir daardie trane.",
+      "en": "No one has died, yet there is real grief — missed birthdays, grandchildren known through a screen, and quieter holidays. God honours those tears."
+     },
+     "prayer": {
+      "af": "Vader, U sien die trane ná elke video-oproep. Troos my hart en vul hierdie stil huis met U teenwoordigheid.",
+      "en": "Father, you see the tears after every video call ends. Comfort my heart and fill this quiet house with your presence."
+     },
+     "step": {
+      "af": "Nooi vandag een buurman, vriend of gemeentelid vir ’n koppie tee sodat jy nie die hele week alleen sit nie.",
+      "en": "Invite a neighbour, friend, or fellow believer over for tea today so you do not sit alone all week."
+     },
+     "topicSlug": "emigrasie-en-gesinne-oorsee"
+    },
+    {
+     "day": 3,
+     "title": {
+      "af": "Vir wie in die vreemde woon",
+      "en": "For those starting over in a strange land"
+     },
+     "passage": {
+      "field": {
+       "af": "Waarheen sal ek gaan?",
+       "en": "Where can I go from Your Spirit?"
+      },
+      "af": {
+       "ref": "Psalms 139:7",
+       "text": "Waar sou ek heengaan van u Gees en waarheen vlug van u aangesig?"
+      },
+      "en": {
+       "ref": "Psalms 139:7",
+       "text": "Where can I go to escape Your Spirit? Where can I flee from Your presence?"
+      }
+     },
+     "reflect": {
+      "af": "Om in ’n nuwe land te vestig bring sy eie eensaamheid, koue winters en skuldgevoel teenoor ouers wat agterbly. God het jou nie op Heathrow of in Perth agtergelaat nie.",
+      "en": "Settling in a new country carries its own loneliness, unfamiliar winters, and guilt toward parents left behind. God has not stayed behind without you."
+     },
+     "prayer": {
+      "af": "Here, gee my rus tussen twee tuistes en help my om wortels van geloof te skiet waar ek nou geplant is.",
+      "en": "Lord, give me peace between two homes and help me grow roots of faith where I am planted now."
+     },
+     "step": {
+      "af": "As jy oorsee woon, soek hierdie week een plaaslike geloofsgemeenskap waar jy persoonlik kan inskakel, nie net aanlyn nie.",
+      "en": "If you live abroad, look up one local church community you can visit in person this week, not only online."
+     },
+     "topicSlug": "emigrasie-en-gesinne-oorsee"
+    },
+    {
+     "day": 4,
+     "title": {
+      "af": "Niks skei ons nie",
+      "en": "Nothing can separate us"
+     },
+     "passage": {
+      "field": {
+       "af": "Geen afstand kan skei nie",
+       "en": "No distance can separate"
+      },
+      "af": {
+       "ref": "Romeine 8:38",
+       "text": "Want ek is versekerd dat geen dood of lewe of engele of owerhede of magte of teenwoordige of toekomende dinge"
+      },
+      "en": {
+       "ref": "Romans 8:38",
+       "text": "For I am convinced that neither death nor life, neither angels nor principalities, neither the present nor the future, nor any powers,"
+      }
+     },
+     "reflect": {
+      "af": "Paulus noem dood, lewe, magte, hoogte en diepte — geen oseaan kan Christus se liefde breek nie. In Hom bly julle nader aan mekaar as wat kilometers laat lyk.",
+      "en": "Paul lists life, death, height, and depth — no ocean can break Christ’s love. In Him you remain closer than kilometres make it look."
+     },
+     "prayer": {
+      "af": "Dankie, Jesus, dat ons onder dieselfde hemel en in dieselfde liggaam van Christus aan U behoort.",
+      "en": "Thank you, Jesus, that under the same sky and in the same body of Christ, we belong to you together."
+     },
+     "step": {
+      "af": "Spreek ’n vaste tyd af vir julle volgende oproep en deel een Psalm wat julle saam kan lees.",
+      "en": "Set a steady rhythm for your next call and share one Psalm you can read together across the distance."
+     },
+     "topicSlug": "ouers-en-volwasse-kinders"
+    },
+    {
+     "day": 5,
+     "title": {
+      "af": "Skuldgevoel loslaat",
+      "en": "Releasing the guilt of staying or going"
+     },
+     "passage": {
+      "field": {
+       "af": "Gedagtes van vrede",
+       "en": "Plans to give you hope"
+      },
+      "af": {
+       "ref": "Jeremia 29:11",
+       "text": "Want Ék weet watter gedagtes Ek aangaande julle koester, spreek die HERE, gedagtes van vrede en nie van onheil nie, om julle ’n hoopvolle toekoms te gee."
+      },
+      "en": {
+       "ref": "Jeremiah 29:11",
+       "text": "For I know the plans I have for you, declares the LORD, plans to prosper you and not to harm you, to give you a future and a hope."
+      }
+     },
+     "reflect": {
+      "af": "Of jy gebly het of gegaan het, elkeen dra soms verwyt of twyfel. Vertrou dat God groter is as ons moeilike keuses en dat Hy steeds ’n toekoms weef.",
+      "en": "Whether you stayed or left, each side can carry second-guessing or guilt. Trust that God is larger than hard decisions and still weaves a future."
+     },
+     "prayer": {
+      "af": "Here, vergeef en heel enige bitterheid of onuitgesproke verwyt tussen ons. Gee ons vrede oor die pad waarop elkeen loop.",
+      "en": "Lord, heal any unspoken resentment or guilt between us. Give us peace over the road each of us walks."
+     },
+     "step": {
+      "af": "Skryf ’n kort boodskap van seën aan jou ouers of kinders sonder enige druk of skuld.",
+      "en": "Write a brief message of blessing to your parents or children today with zero pressure or guilt."
+     },
+     "topicSlug": "mekaar-nie-verstaan"
+    },
+    {
+     "day": 6,
+     "title": {
+      "af": "Versorging vir ouers wat alleen agterbly",
+      "en": "Caring for ageing parents from afar"
+     },
+     "passage": {
+      "field": {
+       "af": "Tot in die grysheid dra Ek jou",
+       "en": "Even to your grey hairs I will carry you"
+      },
+      "af": {
+       "ref": "Jesaja 46:4",
+       "text": "En tot die ouderdom toe is Ék dieselfde, ja, tot die grysheid toe sal Ek julle dra; Ék het dit gedoen, en Ék sal julle opneem, en Ék sal dra en red."
+      },
+      "en": {
+       "ref": "Isaiah 46:4",
+       "text": "Even to your old age, I will be the same, and I will bear you up when you turn gray. I have made you, and I will carry you; I will sustain you and deliver you."
+      }
+     },
+     "reflect": {
+      "af": "Wanneer ’n ouer in Suid-Afrika siek word en die kind is duisende kilometers weg, voel skuld en magteloosheid oorweldigend. God self dra jou ouers tot in hul ouderdom.",
+      "en": "When a parent in South Africa falls ill and a child is thousands of kilometres away, guilt feels heavy. God Himself carries our ageing parents."
+     },
+     "prayer": {
+      "af": "Here, wees die hande en oë by my ouers wat ek nie nou kan wees nie, en gee my kalmte as kind ver weg.",
+      "en": "Lord, be the hands and eyes around my parents where I cannot physically be, and steady my heart from afar."
+     },
+     "step": {
+      "af": "Bou ’n klein plaaslike kring rondom jou ouers — ’n buurman, diaken of vriend wie se nommer jy op jou foon stoor.",
+      "en": "Build a small local circle around ageing parents — a trusted neighbour, deacon, or family friend whose number you keep handy."
+     },
+     "topicSlug": "emigrasie-en-gesinne-oorsee"
+    },
+    {
+     "day": 7,
+     "title": {
+      "af": "Ons ewige tuiste wag nog",
+      "en": "Our lasting home is still ahead"
+     },
+     "passage": {
+      "field": {
+       "af": "Geen afskeid meer nie",
+       "en": "No more tears or parting"
+      },
+      "af": {
+       "ref": "Openbaring 21:4",
+       "text": "En God sal al die trane van hulle oë afvee, en daar sal geen dood meer wees nie; ook droefheid en geween en moeite sal daar nie meer wees nie, want die eerste dinge het verbygegaan."
+      },
+      "en": {
+       "ref": "Revelation 21:4",
+       "text": "‘He will wipe away every tear from their eyes,’ and there will be no more death or mourning or crying or pain, for the former things have passed away.”"
+      }
+     },
+     "reflect": {
+      "af": "Op aarde bly afskeid deel van liefde. Maar God se belofte eindig nie by ’n lughawe nie — een dag sal Hy elke traan afvee en sal daar geen afstand meer wees nie.",
+      "en": "On earth, parting remains the price of love. Yet God’s story does not end at departures — one day He will wipe every tear and distance will end."
+     },
+     "prayer": {
+      "af": "Dankie, Here, vir die hoop van ’n ewige huis waar ons nooit weer totsiens hoef te sê nie.",
+      "en": "Thank you, Lord, for the promise of an eternal home where we will never have to say goodbye again."
+     },
+     "step": {
+      "af": "Bid hardop vir elke lid van jou gesin by die naam, waar hulle ook al vanaand slaap.",
+      "en": "Pray aloud for each member of your family by name, wherever they sleep tonight."
+     },
+     "topicSlug": "emigrasie-en-gesinne-oorsee"
+    }
+   ]
+  },
+  {
+   "id": "hoop-vir-suid-afrika",
+   "slug": "hoop-vir-suid-afrika",
+   "title": {
+    "af": "7 Dae van Hoop vir Suid-Afrika",
+    "en": "7 Days of Hope for South Africa"
+   },
+   "summary": {
+    "af": "Teen landmoegheid, krag- en wateronderbrekings, onreg en verdeeldheid — hoe om sout en lig in ons land te bly.",
+    "en": "Against national fatigue, power and water outages, injustice, and division — staying salt and light in South Africa."
+   },
+   "daysCount": 7,
+   "hero": "drakensberg",
+   "moods": [
+    "moeg",
+    "druk",
+    "twyfel"
+   ],
+   "days": [
+    {
+     "day": 1,
+     "title": {
+      "af": "Moenie moeg word om goed te doen nie",
+      "en": "Do not grow weary of doing good"
+     },
+     "passage": {
+      "field": {
+       "af": "Volharding bring oes",
+       "en": "In due time we will reap"
+      },
+      "af": {
+       "ref": "Galasiërs 6:9",
+       "text": "En laat ons nie moeg word om goed te doen nie, want op die regte tyd sal ons maai as ons nie verslap nie."
+      },
+      "en": {
+       "ref": "Galatians 6:9",
+       "text": "Let us not grow weary in well-doing, for in due time we will reap a harvest if we do not give up."
+      }
+     },
+     "reflect": {
+      "af": "Wanneer dienste faal, korrupsie nuus oorheers en paaie verbrokkel, raak selfs die beste harte sinies. Paulus spoor ons aan om nie ons sagte hart te verloor nie.",
+      "en": "When services fail, corruption dominates headlines, and roads crumble, even good hearts grow cynical. Paul urges us not to surrender our goodness."
+     },
+     "prayer": {
+      "af": "Here, bewaar my hart teen sinisme en bitterheid oor ons land. Vernuwe my krag om steeds goed te doen waar ek woon.",
+      "en": "Lord, guard my heart against cynicism and bitterness toward our country. Renew my strength to keep doing good right where I live."
+     },
+     "step": {
+      "af": "Neem vandag een bewuste blaaskans van slegte nuus en doen een klein daad van vriendelikheid in jou straat of werkplek.",
+      "en": "Take a deliberate break from doomscrolling local news today and do one small act of kindness in your street or workplace."
+     },
+     "topicSlug": "kragonderbrekings-en-landmoegheid"
+    },
+    {
+     "day": 2,
+     "title": {
+      "af": "Die lig skyn juis in die donker",
+      "en": "The light shines right in the darkness"
+     },
+     "passage": {
+      "field": {
+       "af": "Duisternis oorwin nie die lig nie",
+       "en": "Darkness cannot overcome it"
+      },
+      "af": {
+       "ref": "Johannes 1:5",
+       "text": "En die lig skyn in die duisternis, en die duisternis het dit nie oorweldig nie."
+      },
+      "en": {
+       "ref": "John 1:5",
+       "text": "The Light shines in the darkness, and the darkness has not overcome it."
+      }
+     },
+     "reflect": {
+      "af": "Of die krag nou af is of die geestelike klimaat donker lyk, Jesus se lig is sterker as enige donkerte in Suid-Afrika.",
+      "en": "Whether the power is out or the national mood feels heavy, Christ’s light outshines every darkness in South Africa."
+     },
+     "prayer": {
+      "af": "Jesus, Lig van die wêreld, skyn deur my woorde, my gesin en my buurt hierdie week.",
+      "en": "Jesus, Light of the world, shine through my words, my home, and my neighbourhood this week."
+     },
+     "step": {
+      "af": "Groet vandag iemand op straat of in die tou met egte warmte en respek — klein ligstrale verander ’n dag.",
+      "en": "Greet someone on the street or in a queue today with genuine warmth and respect — small lights change a day."
+     },
+     "topicSlug": "kragonderbrekings-en-landmoegheid"
+    },
+    {
+     "day": 3,
+     "title": {
+      "af": "Reg doen, liefde bewys, nederig wandel",
+      "en": "Act justly, love mercy, walk humbly"
+     },
+     "passage": {
+      "field": {
+       "af": "Wat die Here vra",
+       "en": "What the LORD requires"
+      },
+      "af": {
+       "ref": "Miga 6:8",
+       "text": "Hy het jou bekend gemaak, o mens, wat goed is; en wat vra die HERE van jou anders as om reg te doen en liefde te betrag en ootmoedig te wandel met jou God?"
+      },
+      "en": {
+       "ref": "Micah 6:8",
+       "text": "He has shown you, O man, what is good. And what does the LORD require of you but to act justly, to love mercy, and to walk humbly with your God?"
+      }
+     },
+     "reflect": {
+      "af": "Verandering in ’n land begin selde by ’n politikus; dit groei waar gewone gelowiges regverdig werk, barmhartig deel en nederig bid.",
+      "en": "Renewal in a nation rarely starts with a politician; it grows where ordinary believers work justly, show mercy, and walk humbly."
+     },
+     "prayer": {
+      "af": "Here, maak my deel van die oplossing in my eie dorp of stad, nie net ’n kommentator van die pyn nie.",
+      "en": "Lord, make me part of the healing in my own town or city, not only a commentator on its pain."
+     },
+     "step": {
+      "af": "Ondersteun vandag ’n plaaslike sopkombuis, skoolprojek of buurtaksie met jou tyd, kos of R50.",
+      "en": "Support a local soup kitchen, school initiative, or neighbourhood effort today with time, groceries, or R50."
+     },
+     "topicSlug": "geregtigheid-en-ongelykheid"
+    },
+    {
+     "day": 4,
+     "title": {
+      "af": "Een in Christus oor alle grense heen",
+      "en": "One in Christ across every divide"
+     },
+     "passage": {
+      "field": {
+       "af": "Hy is ons vrede",
+       "en": "He Himself is our peace"
+      },
+      "af": {
+       "ref": "Effesiërs 2:14",
+       "text": "Want Hy is ons vrede, Hy wat albei een gemaak en die middelmuur van skeiding afgebreek het"
+      },
+      "en": {
+       "ref": "Ephesians 2:14",
+       "text": "For He Himself is our peace, who has made the two one and has torn down the dividing wall of hostility"
+      }
+     },
+     "reflect": {
+      "af": "Suid-Afrika se wonde van ras, geskiedenis en wantroue lê diep. Christus het self die skeidsmuur kom afbreek en maak van vyande broers en susters.",
+      "en": "South Africa’s wounds of race, history, and mistrust run deep. Christ Himself came to tear down the dividing wall and make strangers into family."
+     },
+     "prayer": {
+      "af": "Prins van Vrede, heel die wantroue in my eie hart teenoor mense wat anders as ek praat of lyk. Maak ons brugbouers.",
+      "en": "Prince of Peace, heal any suspicion in my own heart toward fellow South Africans different from me. Make us bridge-builders."
+     },
+     "step": {
+      "af": "Luister vandag met geduld na die storie van ’n Suid-Afrikaner uit ’n ander agtergrond sonder om te verdedig of te onderbreek.",
+      "en": "Listen patiently today to the story of a fellow South African from a different background without defending or interrupting."
+     },
+     "topicSlug": "versoening-en-eenheid-in-sa"
+    },
+    {
+     "day": 5,
+     "title": {
+      "af": "Oorwin die kwaad deur die goeie",
+      "en": "Overcome evil with good"
+     },
+     "passage": {
+      "field": {
+       "af": "Goeie oorwin die kwaad",
+       "en": "Good overcomes evil"
+      },
+      "af": {
+       "ref": "Romeine 12:21",
+       "text": "Laat jou nie deur die kwaad oorwin nie, maar oorwin die kwaad deur die goeie."
+      },
+      "en": {
+       "ref": "Romans 12:21",
+       "text": "Do not be overcome by evil, but overcome evil with good."
+      }
+     },
+     "reflect": {
+      "af": "Wanneer ons met woede op korrupsie of laksheid reageer, wen die duisternis ons hart ook. Om die goeie te bly doen is stil geestelike weerstand.",
+      "en": "When we answer brokenness only with rage, bitterness captures our hearts too. Choosing steady goodness is quiet spiritual resistance."
+     },
+     "prayer": {
+      "af": "Here, moenie toelaat dat die kwaad om my heen my hart verhard nie. Vul my met volhardende goedheid.",
+      "en": "Lord, do not let the evil around me harden my heart. Fill me with stubborn goodness."
+     },
+     "step": {
+      "af": "Weier vandag enige klein kortpad, omkoopgeld of onwaarheid in jou werk of verkeer.",
+      "en": "Refuse every small shortcut, bribe, or dishonesty in your work or daily commute today."
+     },
+     "topicSlug": "integriteit-in-die-werkplek"
+    },
+    {
+     "day": 6,
+     "title": {
+      "af": "Gebed vir ons leiers en gemeenskappe",
+      "en": "Praying for leaders and communities"
+     },
+     "passage": {
+      "field": {
+       "af": "Reg soos ’n stroom",
+       "en": "Justice like a mighty stream"
+      },
+      "af": {
+       "ref": "Amos 5:24",
+       "text": "Maar laat die reg aanrol soos watergolwe, en geregtigheid soos ’n standhoudende stroom."
+      },
+      "en": {
+       "ref": "Amos 5:24",
+       "text": "But let justice roll on like a river, and righteousness like an ever-flowing stream."
+      }
+     },
+     "reflect": {
+      "af": "Amos bid vir geregtigheid wat aanhou vloei soos ’n standhoudende rivier ná goeie reën. God het Suid-Afrika nie afgeskryf nie.",
+      "en": "Amos pictures justice flowing like an ever-flowing river after good rain. God has not given up on South Africa."
+     },
+     "prayer": {
+      "af": "Almagtige God, seën ons land met eerlike leiers, veilige strate, werk vir gesinne en herlewing in U kerke.",
+      "en": "Almighty God, bless our nation with honest leaders, safe streets, work for families, and renewal in your churches."
+     },
+     "step": {
+      "af": "Bid vandag spesifiek by die naam vir jou dorp/stad, jou plaaslike skool, polisie-stasie en gemeente.",
+      "en": "Pray today by name for your town or city, local school, police station, and church."
+     },
+     "topicSlug": "geregtigheid-en-ongelykheid"
+    },
+    {
+     "day": 7,
+     "title": {
+      "af": "Die God van hoop vul ons",
+      "en": "The God of hope fills us"
+     },
+     "passage": {
+      "field": {
+       "af": "Oorvloedig in hoop",
+       "en": "Overflowing with hope"
+      },
+      "af": {
+       "ref": "Romeine 15:13",
+       "text": "En mag die God van die hoop julle vervul met alle blydskap en vrede deur die geloof, dat julle oorvloedig kan wees in die hoop deur die krag van die Heilige Gees!"
+      },
+      "en": {
+       "ref": "Romans 15:13",
+       "text": "Now may the God of hope fill you with all joy and peace as you believe in Him, so that you may overflow with hope by the power of the Holy Spirit."
+      }
+     },
+     "reflect": {
+      "af": "Christelike hoop is nie naïewe optimisme nie — dit is die vaste vertroue dat Jesus regeer en dat geen gebed vir hierdie land tevergeefs is nie.",
+      "en": "Christian hope is not naive optimism — it is quiet confidence that Jesus reigns and that no prayer for this country goes unheard."
+     },
+     "prayer": {
+      "af": "God van hoop, vul ons harte met vrede en krag om U lig in Suid-Afrika te dra.",
+      "en": "God of hope, fill our hearts with peace and power to carry your light across South Africa."
+     },
+     "step": {
+      "af": "Deel vandag hierdie 7-dae-reis of ’n bemoedigende vers met ’n vriend wat moeg voel vir die land.",
+      "en": "Share this 7-day journey or an encouraging verse today with a friend who feels worn down by life here."
+     },
+     "topicSlug": "kragonderbrekings-en-landmoegheid"
+    }
+   ]
+  },
+  {
+   "id": "mans-onder-druk",
+   "slug": "mans-onder-druk",
+   "title": {
+    "af": "7 Dae vir Mans Onder Druk",
+    "en": "7 Days for Men Under Pressure"
+   },
+   "summary": {
+    "af": "Teen die stil ‘vasbyt’-kultuur waar mans alles alleen dra — hoe om eerlik voor God te staan, hulp te vra en sterk te word in Sy genade.",
+    "en": "Against the silent ‘vasbyt’ culture where men carry everything alone — standing honest before God and finding real strength."
+   },
+   "daysCount": 7,
+   "hero": "karoo-sunrise",
+   "moods": [
+    "moeg",
+    "druk",
+    "eensaam"
+   ],
+   "days": [
+    {
+     "day": 1,
+     "title": {
+      "af": "Sterk manne mag ook breek en bid",
+      "en": "Strong men are allowed to break and pray"
+     },
+     "passage": {
+      "field": {
+       "af": "Versterk in die Here",
+       "en": "Strength in the LORD"
+      },
+      "af": {
+       "ref": "1 Samuel 30:6",
+       "text": "En Dawid het dit baie benoud gehad, want die manskappe het gepraat om hom te stenig; want die siel van al die manskappe was verbitterd, elkeen oor sy seuns en sy dogters; maar Dawid het homself versterk in die HERE sy God."
+      },
+      "en": {
+       "ref": "1 Samuel 30:6",
+       "text": "And David was greatly distressed because the people spoke of stoning him, because the soul of every man grieved for his sons and daughters. But David found strength in the LORD his God."
+      }
+     },
+     "reflect": {
+      "af": "Dawid was ’n kryger, en tog het hy gehuil totdat hy geen krag meer gehad het nie — en daarná homself in die Here versterk. Stil swye is nie Bybelse manlikheid nie; eerlikheid voor God is.",
+      "en": "David was a warrior, yet he wept until he had no strength left — and then strengthened himself in the LORD. Silent isolation is not biblical strength; honesty before God is."
+     },
+     "prayer": {
+      "af": "Here, ek is moeg om die sterk een te wees vir almal terwyl dit binne my kraak. Ek soek my krag vandag by U.",
+      "en": "Lord, I am tired of being the strong one for everyone while cracking inside. I seek my strength in you today."
+     },
+     "step": {
+      "af": "Erken vandag een las wat jy stil gedra het — skryf dit op of praat met God daaroor sonder om dit weg te lag.",
+      "en": "Name one burden you have carried silently — write it down or speak it to God without laughing it off."
+     },
+     "topicSlug": "mans-en-stil-swaar-dra"
+    },
+    {
+     "day": 2,
+     "title": {
+      "af": "Krag wat in swakheid volbring word",
+      "en": "Strength perfected in weakness"
+     },
+     "passage": {
+      "field": {
+       "af": "Genade is genoeg",
+       "en": "My grace is sufficient"
+      },
+      "af": {
+       "ref": "2 Korintiërs 12:9",
+       "text": "En Hy het vir my gesê: My genade is vir jou genoeg, want my krag word in swakheid volbring. Baie liewer sal ek dus in my swakhede roem, sodat die krag van Christus in my kan woon."
+      },
+      "en": {
+       "ref": "2 Corinthians 12:9",
+       "text": "But He said to me, “My grace is sufficient for you, for My power is perfected in weakness.” Therefore I will boast all the more gladly in my weaknesses, so that the power of Christ may rest on me."
+      }
+     },
+     "reflect": {
+      "af": "Die wêreld leer mans om nooit swakheid te wys nie. Paulus het ontdek dat Christus se krag juis intrek waar ons ophou voorgee dat ons alles onder beheer het.",
+      "en": "Culture teaches men never to show weakness. Paul discovered that Christ’s power moves in precisely where we stop pretending to have everything under control."
+     },
+     "prayer": {
+      "af": "Here Jesus, neem my trots weg sodat U krag in my huis en my werk kan rus.",
+      "en": "Lord Jesus, take away my pride so your power can rest on my home and work."
+     },
+     "step": {
+      "af": "As iemand vandag vra ‘Hoe gaan dit?’, antwoord eerliker as net ‘Goed dankie’ by een betroubare maat.",
+      "en": "When a trusted friend asks how you are today, answer more honestly than just ‘Fine, thanks.’"
+     },
+     "topicSlug": "trots"
+    },
+    {
+     "day": 3,
+     "title": {
+      "af": "Staan nie alleen nie",
+      "en": "Do not carry the yoke alone"
+     },
+     "passage": {
+      "field": {
+       "af": "Dra mekaar se laste",
+       "en": "Carry each other’s burdens"
+      },
+      "af": {
+       "ref": "Galasiërs 6:2",
+       "text": "Dra mekaar se laste en vervul so die wet van Christus."
+      },
+      "en": {
+       "ref": "Galatians 6:2",
+       "text": "Carry one another’s burdens, and in this way you will fulfill the law of Christ."
+      }
+     },
+     "reflect": {
+      "af": "Baie mans sit in dieselfde braai-kring en gesels oor rugby of werk, maar praat nooit oor paniek, versoeking of huwelikspyn nie. Ons is gemaak om mekaar te help dra.",
+      "en": "Many men stand around the same braai talking rugby or work while never speaking about panic, temptation, or marriage strain. We were built to share the weight."
+     },
+     "prayer": {
+      "af": "Vader, stuur een eerlike broer op my pad met wie ek sonder maskers kan praat.",
+      "en": "Father, put one honest brother in my path with whom I can speak without masks."
+     },
+     "step": {
+      "af": "Nooi een vriend hierdie week vir koffie of ’n stap en vra hoe dit werklik in sy hart en huis gaan.",
+      "en": "Invite one friend for coffee or a walk this week and ask how things truly are in his heart and home."
+     },
+     "topicSlug": "mans-en-stil-swaar-dra"
+    },
+    {
+     "day": 4,
+     "title": {
+      "af": "Woede wat beskerm, nie vernietig nie",
+      "en": "Strength that protects, never wounds"
+     },
+     "passage": {
+      "field": {
+       "af": "Stadig om toornig te word",
+       "en": "Slow to anger"
+      },
+      "af": {
+       "ref": "Jakobus 1:19",
+       "text": "So dan, my geliefde broeders, elke mens moet gou wees om te hoor, stadig om te praat, stadig om toornig te word."
+      },
+      "en": {
+       "ref": "James 1:19",
+       "text": "My beloved brothers, understand this: Everyone should be quick to listen, slow to speak, and slow to anger,"
+      }
+     },
+     "reflect": {
+      "af": "Uitgeputte mans raak dikwels kortaf by die mense vir wie hulle die liefste is. Ware krag is sagte selfbeheersing wat jou vrou en kinders veilig laat voel.",
+      "en": "Exhausted men often snap at the very people they love most. True strength is gentle self-control that makes your wife and children feel safe."
+     },
+     "prayer": {
+      "af": "Here, kalmeer my humeur wanneer die druk van die dag saam met my by die voordeur instap.",
+      "en": "Lord, steady my temper when the day’s pressure walks through the front door with me."
+     },
+     "step": {
+      "af": "Vra vandag vinnig om verskoning as jy kortaf was — dit wys moed, nie swakheid nie.",
+      "en": "Apologise quickly today if you spoke sharply — owning it shows courage, not weakness."
+     },
+     "topicSlug": "woede"
+    },
+    {
+     "day": 5,
+     "title": {
+      "af": "Reinheid in die geheime oomblikke",
+      "en": "Integrity in hidden moments"
+     },
+     "passage": {
+      "field": {
+       "af": "Bedink wat rein is",
+       "en": "Think on what is pure"
+      },
+      "af": {
+       "ref": "Filippense 4:8",
+       "text": "Verder, broeders, alles wat waar is, alles wat eerbaar is, alles wat regverdig is, alles wat rein is, alles wat lieflik is, alles wat loflik is—watter deug en watter lof daar ook mag wees, bedink dit."
+      },
+      "en": {
+       "ref": "Philippians 4:8",
+       "text": "Finally, brothers, whatever is true, whatever is honorable, whatever is right, whatever is pure, whatever is lovely, whatever is admirable—if anything is excellent or praiseworthy—think on these things."
+      }
+     },
+     "reflect": {
+      "af": "Alleenheid en stres stuur baie mans na skerms, drank of weddery om te verdoof. Christus bied vryheid sonder dat jy in skaamte hoef weg te kruip.",
+      "en": "Loneliness and stress push many men toward screens, alcohol, or betting to numb out. Christ offers real freedom without hiding in shame."
+     },
+     "prayer": {
+      "af": "Jesus, maak my oë en my hart skoon. Gee my iets beters as tydelike verdowing.",
+      "en": "Jesus, make my eyes and heart clean. Give me something truer than temporary numbing."
+     },
+     "step": {
+      "af": "Laat jou foon vanaand buite die slaapkamer of sit ’n eenvoudige skermtydgrens op.",
+      "en": "Leave your phone outside the bedroom tonight or set a simple evening screen limit."
+     },
+     "topicSlug": "koukie-intern"
+    },
+    {
+     "day": 6,
+     "title": {
+      "af": "Leierskap as sagte diensbaarheid",
+      "en": "Leading with quiet service"
+     },
+     "passage": {
+      "field": {
+       "af": "Met verstand en eer",
+       "en": "With understanding and honour"
+      },
+      "af": {
+       "ref": "1 Petrus 3:7",
+       "text": "Net so moet julle, manne, verstandig met hulle saamlewe en aan die vroulike geslag, as die swakkere, eer bewys, omdat julle ook mede-erfgename van die genade van die lewe is—sodat julle gebede nie verhinder mag word nie."
+      },
+      "en": {
+       "ref": "1 Peter 3:7",
+       "text": "Husbands, in the same way, treat your wives with consideration as a delicate vessel, and with honor as fellow heirs of the gracious gift of life, so that your prayers will not be hindered."
+      }
+     },
+     "reflect": {
+      "af": "Jou waarde as man word nie gemeet aan hoeveel jy verdien nie, maar aan hoe getrou jy liefhet, luister en verantwoordelikheid dra.",
+      "en": "Your worth as a man is not measured by your payslip, but by how faithfully you love, listen, and show up."
+     },
+     "prayer": {
+      "af": "Here, help my om met geduld na my gesin te luister en my trots eenkant te sit.",
+      "en": "Lord, help me listen patiently to my family and lay aside my pride."
+     },
+     "step": {
+      "af": "Gee vandag 20 minute onverdeelde aandag (sonder foon) aan jou vrou, kinders of ouers.",
+      "en": "Give 20 minutes of undivided, phone-free attention today to your spouse, children, or parents."
+     },
+     "topicSlug": "huweliksgeskis"
+    },
+    {
+     "day": 7,
+     "title": {
+      "af": "Sorg vir jou liggaam en siel",
+      "en": "Caring for body and soul"
+     },
+     "passage": {
+      "field": {
+       "af": "Staan op en eet",
+       "en": "Get up and eat"
+      },
+      "af": {
+       "ref": "1 Konings 19:5",
+       "text": "Daarop gaan hy lê en raak onder ’n besembos aan die slaap; en kyk, daar raak ’n engel hom aan en sê vir hom: Staan op, eet!"
+      },
+      "en": {
+       "ref": "1 Kings 19:5",
+       "text": "Then he lay down under the broom tree and fell asleep. Suddenly an angel touched him and said, “Get up and eat.”"
+      }
+     },
+     "reflect": {
+      "af": "Toe die profeet Elia uitgeput was en wou opgee, het God nie vir hom gepreek nie — Hy het hom laat slaap en kos gegee. As jou gemoed swaar bly, is dit wys om ook ’n dokter of berader te spreek.",
+      "en": "When Elijah was exhausted and wanted to quit, God did not lecture him — He let him sleep and fed him. If heaviness lingers, seeing a doctor or counsellor is wisdom."
+     },
+     "prayer": {
+      "af": "Vader, dankie dat U vir my liggaam en my gemoed sorg. Gee my moed om rus te vat en hulp te vra wanneer nodig.",
+      "en": "Father, thank you for caring about both my body and my mind. Give me courage to rest and seek help when needed."
+     },
+     "step": {
+      "af": "As die swaarmoedigheid nie lig nie, bel SADAG (0800 567 567) of maak ’n afspraak by jou huisdokter.",
+      "en": "If heaviness does not lift, call SADAG (0800 567 567) or book a check-up with your GP."
+     },
+     "topicSlug": "mans-en-stil-swaar-dra"
+    }
+   ]
+  },
+  {
+   "id": "huwelik-en-huis",
+   "slug": "huwelik-en-huis",
+   "title": {
+    "af": "7 Dae vir Huwelik & Huis",
+    "en": "7 Days for Marriage & Home"
+   },
+   "summary": {
+    "af": "Om sagtheid, geduld, vergifnis en nuwe hoop terug in ’n moeë huisgesin te nooi.",
+    "en": "Inviting gentleness, patience, forgiveness, and renewed hope back into a tired home."
+   },
+   "daysCount": 7,
+   "hero": "springbok",
+   "moods": [
+    "druk",
+    "eensaam",
+    "rou"
+   ],
+   "days": [
+    {
+     "day": 1,
+     "title": {
+      "af": "Luister voordat jy verdedig",
+      "en": "Listen before defending yourself"
+     },
+     "passage": {
+      "field": {
+       "af": "Gou om te hoor",
+       "en": "Quick to listen"
+      },
+      "af": {
+       "ref": "Jakobus 1:19",
+       "text": "So dan, my geliefde broeders, elke mens moet gou wees om te hoor, stadig om te praat, stadig om toornig te word."
+      },
+      "en": {
+       "ref": "James 1:19",
+       "text": "My beloved brothers, understand this: Everyone should be quick to listen, slow to speak, and slow to anger,"
+      }
+     },
+     "reflect": {
+      "af": "In ’n besige huis luister ons dikwels net om te antwoord. Om waarlik te luister sonder om te onderbreek sê vir jou maat: jou hart maak vir my saak.",
+      "en": "In a busy home we often listen only to reply. Listening without interrupting tells your spouse: your heart matters to me."
+     },
+     "prayer": {
+      "af": "Here, maak my ore oop en my tong stadig vandag in my eie huis.",
+      "en": "Lord, open my ears and slow down my tongue in my own home today."
+     },
+     "step": {
+      "af": "Vra vanaand: ‘Hoe was jou dag regtig?’ en luister vyf minute sonder om raad of kritiek te gee.",
+      "en": "Ask tonight, ‘How was your day really?’ and listen for five minutes without giving advice or criticism."
+     },
+     "topicSlug": "mekaar-nie-verstaan"
+    },
+    {
+     "day": 2,
+     "title": {
+      "af": "Woorde wat genees, nie steek nie",
+      "en": "Words that heal instead of piercing"
+     },
+     "passage": {
+      "field": {
+       "af": "Die tong van die wyse",
+       "en": "Tongue of the wise"
+      },
+      "af": {
+       "ref": "Spreuke 12:18",
+       "text": "Daar is een wat onverskillig woorde uitspreek soos swaardsteke, maar die tong van die wyse is genesing."
+      },
+      "en": {
+       "ref": "Proverbs 12:18",
+       "text": "Speaking rashly is like a piercing sword, but the tongue of the wise brings healing."
+      }
+     },
+     "reflect": {
+      "af": "Moegheid en geldstres laat woorde soms soos swaarde uitglip. God kan ons leer om sagtheid terug in die kombuis en sitkamer te bring.",
+      "en": "Tiredness and money stress can make words slip out like swords. God can teach us to bring gentleness back into the kitchen and living room."
+     },
+     "prayer": {
+      "af": "Vader, sit ’n wag voor my mond vandag sodat my woorde lewe bring in plaas van seer.",
+      "en": "Father, place a guard over my mouth today so my words bring life rather than pain."
+     },
+     "step": {
+      "af": "Sê vandag een opregte dankie of kompliment hardop aan jou maat of kind.",
+      "en": "Speak one sincere thank-you or encouragement aloud to your spouse or child today."
+     },
+     "topicSlug": "mekaar-nie-verstaan"
+    },
+    {
+     "day": 3,
+     "title": {
+      "af": "Moenie met woede gaan slaap nie",
+      "en": "Do not let the sun go down on anger"
+     },
+     "passage": {
+      "field": {
+       "af": "Los nie toorn oor die nag nie",
+       "en": "Do not keep anger overnight"
+      },
+      "af": {
+       "ref": "Effesiërs 4:26",
+       "text": "Word toornig en moenie sondig nie; laat die son nie ondergaan oor julle toorn nie;"
+      },
+      "en": {
+       "ref": "Ephesians 4:26",
+       "text": "“Be angry, yet do not sin.” Do not let the sun set upon your anger,"
+      }
+     },
+     "reflect": {
+      "af": "Onopgeloste bitterheid verander oor maande in ’n ysige muur tussen twee mense wat eens alles gedeel het. Begin klein om die muur af te breek.",
+      "en": "Unresolved bitterness turns over months into an icy wall between two people who once shared everything. Start small to bring the wall down."
+     },
+     "prayer": {
+      "af": "Here, gee ons nederigheid om die eerste tree tot vrede te gee voor die ligte vanaand afgaan.",
+      "en": "Lord, give us the humility to take the first step toward peace before the lights go out tonight."
+     },
+     "step": {
+      "af": "As daar spanning hang, sê vanaand saggies: ‘Ek wil nie hê ons moet kwaad gaan slaap nie; kom ons praat môre kalm verder.’",
+      "en": "If tension lingers tonight, say gently: ‘I do not want us to sleep angry; let’s talk calmly tomorrow.’"
+     },
+     "topicSlug": "huweliksgeskis"
+    },
+    {
+     "day": 4,
+     "title": {
+      "af": "Vergewe soos Christus vergewe het",
+      "en": "Forgiving as Christ forgave"
+     },
+     "passage": {
+      "field": {
+       "af": "Vriendelik en vol ontferming",
+       "en": "Kind and tenderhearted"
+      },
+      "af": {
+       "ref": "Effesiërs 4:32",
+       "text": "Maar wees vriendelik en vol ontferming teenoor mekaar; vergeef mekaar soos God ook in Christus julle vergewe het."
+      },
+      "en": {
+       "ref": "Ephesians 4:32",
+       "text": "Be kind and tenderhearted to one another, forgiving each other just as in Christ God forgave you."
+      }
+     },
+     "reflect": {
+      "af": "Vergifnis is nie om misbruik of ontrou goed te praat nie — veiligheid en waarheid kom altyd eerste. Waar dit oor alledaagse foute gaan, maak genade weer asemruimte.",
+      "en": "Forgiveness never excuses abuse or ongoing betrayal — safety and truth come first. For daily human flaws, grace makes room to breathe again."
+     },
+     "prayer": {
+      "af": "Jesus, U het my so veel vergewe. Gee my ’n sagte hart vir die alledaagse foute in ons huis.",
+      "en": "Jesus, you have forgiven me so much. Give me a tender heart for everyday flaws in our home."
+     },
+     "step": {
+      "af": "Laat vandag een klein irritasie bewustelik gaan sonder om dit weer op te haal.",
+      "en": "Consciously let go of one small irritation today without bringing it back up."
+     },
+     "topicSlug": "huweliksgeskis"
+    },
+    {
+     "day": 5,
+     "title": {
+      "af": "Genade vir enkelouers en saamgestelde gesinne",
+      "en": "Grace for single parents and blended homes"
+     },
+     "passage": {
+      "field": {
+       "af": "Vader van die wese",
+       "en": "Father to the fatherless"
+      },
+      "af": {
+       "ref": "Psalms 68:5",
+       "text": "’n Vader van die wese en ’n regter van die weduwees is God in sy heilige woning."
+      },
+      "en": {
+       "ref": "Psalms 68:5",
+       "text": "A father of the fatherless, and a defender of the widows, is God in His holy habitation."
+      }
+     },
+     "reflect": {
+      "af": "Nie elke huis lyk soos ’n Sondagskool-prentjie nie. As jy alleen grootmaak of twee gesinne aan mekaar moet leer ken, sien God elke onsigbare offer wat jy bring.",
+      "en": "Not every home looks like a Sunday-school picture. If you are parenting solo or knitting a blended family together, God sees every quiet sacrifice you make."
+     },
+     "prayer": {
+      "af": "Vader, staan in die gaping in ons huis. Gee my dubbele geduld, krag en wysheid vir my kinders.",
+      "en": "Father, stand in the gap in our home. Give me double patience, strength, and wisdom for my children."
+     },
+     "step": {
+      "af": "Vra vandag een betroubare familielid of vriend om jou hierdie week vir ’n uur met die kinders of ’n takies te help.",
+      "en": "Ask one trusted friend or family member to help you for an hour this week with the children or an errand."
+     },
+     "topicSlug": "enkelouerskap-en-saamgestelde-gesinne"
+    },
+    {
+     "day": 6,
+     "title": {
+      "af": "Liefde is geduldig en vriendelik",
+      "en": "Love is patient and kind"
+     },
+     "passage": {
+      "field": {
+       "af": "Die aard van liefde",
+       "en": "What love looks like"
+      },
+      "af": {
+       "ref": "1 Korintiërs 13:4",
+       "text": "Die liefde is lankmoedig en vriendelik; die liefde is nie jaloers nie; die liefde praat nie groot nie, is nie opgeblase nie,"
+      },
+      "en": {
+       "ref": "1 Corinthians 13:4",
+       "text": "Love is patient, love is kind. It does not envy, it does not boast, it is not proud."
+      }
+     },
+     "reflect": {
+      "af": "Liefde is minder ’n groot gebaar een keer ’n jaar en meer honderd klein vriendelike keuses elke week: ’n koppie tee, ’n sagte stem, ’n getroue belofte.",
+      "en": "Love is less one grand gesture a year and more a hundred quiet, kind choices a week: a cup of tea, a gentle tone, a kept promise."
+     },
+     "prayer": {
+      "af": "Here, leer my liefhê met dade wanneer gevoelens moeg voel.",
+      "en": "Lord, teach me to love with steady actions when feelings feel tired."
+     },
+     "step": {
+      "af": "Doen een klein ongevraagde guns vir iemand in jou huis vandag.",
+      "en": "Do one small, unasked favour for someone in your household today."
+     },
+     "topicSlug": "dagelikse-geloof"
+    },
+    {
+     "day": 7,
+     "title": {
+      "af": "Saam onder God se beskerming",
+      "en": "Together under God’s care"
+     },
+     "passage": {
+      "field": {
+       "af": "Alles in die Naam van Jesus",
+       "en": "All in the name of Jesus"
+      },
+      "af": {
+       "ref": "Kolossense 3:17",
+       "text": "En wat julle ook al doen in woord of in daad, doen alles in die Naam van die Here Jesus en dank God die Vader deur Hom."
+      },
+      "en": {
+       "ref": "Colossians 3:17",
+       "text": "And whatever you do, in word or deed, do it all in the name of the Lord Jesus, giving thanks to God the Father through Him."
+      }
+     },
+     "reflect": {
+      "af": "Geen huisgesin is perfek nie, maar ’n huis wat gereeld vir mekaar bid en mekaar genade gee, word ’n veilige hawe midde-in ’n harde wêreld.",
+      "en": "No family is spotless, yet a household that prays for one another and keeps choosing grace becomes a harbour in a hard world."
+     },
+     "prayer": {
+      "af": "Dankie, Vader, vir my huisgesin. Maak van ons huis ’n plek van vrede, veiligheid en warmte.",
+      "en": "Thank you, Father, for my household. Make our home a place of peace, safety, and warmth."
+     },
+     "step": {
+      "af": "Bid vanaand hardop saam — al is dit net ’n eenvoudige dankie en seën — voor ete of slaaptyd.",
+      "en": "Pray aloud together tonight — even a simple thank-you and blessing — before a meal or bedtime."
+     },
+     "topicSlug": "enkelouerskap-en-saamgestelde-gesinne"
+    }
+   ]
+  },
+  {
+   "id": "wanneer-geloof-moeg-voel",
+   "slug": "wanneer-geloof-moeg-voel",
+   "title": {
+    "af": "7 Dae Wanneer Geloof Moeg Voel",
+    "en": "7 Days When Faith Feels Tired"
+   },
+   "summary": {
+    "af": "Vir kerkseer, onbeantwoorde gebede, twyfel en stil hemel — wanneer jy wil bly glo maar jou siel uitgeput is.",
+    "en": "For church hurt, unanswered prayer, honest doubt, and quiet skies — when you want to hold on but your soul is tired."
+   },
+   "daysCount": 7,
+   "hero": "sanctuary-light",
+   "moods": [
+    "twyfel",
+    "moeg",
+    "eensaam"
+   ],
+   "days": [
+    {
+     "day": 1,
+     "title": {
+      "af": "Die Bybel maak plek vir jou ‘hoe lank?’",
+      "en": "Scripture makes room for your ‘how long?’"
+     },
+     "passage": {
+      "field": {
+       "af": "Eerlike klag voor God",
+       "en": "Honest lament before God"
+      },
+      "af": {
+       "ref": "Psalms 13:1",
+       "text": "Hoe lank, HERE, sal U my altyddeur vergeet?"
+      },
+      "en": {
+       "ref": "Psalms 13:1",
+       "text": "For the choirmaster. A Psalm of David. How long, O LORD? Will You forget me forever? How long will You hide Your face from me?"
+      }
+     },
+     "reflect": {
+      "af": "Dawid het nie sy twyfel met mooi kerksinne toegemaak nie; hy het reguit gevra: ‘Hoe lank, Here?’ Om eerlik te kla beteken jy praat nog met God, nie weg van Hom af nie.",
+      "en": "David did not cover his exhaustion with neat church phrases; he asked straight out, ‘How long, LORD?’ Honest lament means you are still talking to God."
+     },
+     "prayer": {
+      "af": "Here, ek is moeg van mooipraat. U weet hoe leeg my geloof nou voel — bly asseblief net naby my.",
+      "en": "Lord, I am tired of polite prayers. You know how empty my faith feels right now — please just stay near."
+     },
+     "step": {
+      "af": "Sê vandag een eerlike sin vir God oor waar jy moeg of teleurgesteld voel.",
+      "en": "Tell God one completely honest sentence today about where you feel tired or disappointed."
+     },
+     "topicSlug": "gebedslewe"
+    },
+    {
+     "day": 2,
+     "title": {
+      "af": "Jesus ken menslike swakheid",
+      "en": "Jesus understands human weakness"
+     },
+     "passage": {
+      "field": {
+       "af": "Hy het medelye",
+       "en": "He sympathises with us"
+      },
+      "af": {
+       "ref": "Hebreërs 4:15",
+       "text": "Want ons het nie ’n hoëpriester wat nie met ons swakhede medelye kan hê nie, maar een wat in alle opsigte versoek is net soos ons, maar sonder sonde."
+      },
+      "en": {
+       "ref": "Hebrews 4:15",
+       "text": "For we do not have a high priest who is unable to sympathize with our weaknesses, but we have one who was tempted in every way that we are, yet was without sin."
+      }
+     },
+     "reflect": {
+      "af": "Ons Hoëpriester kyk nie van ver af met ’n frons na moeg gelowiges nie. Hy het self gehuil, alleen gevoel en moeg langs ’n put gaan sit.",
+      "en": "Our High Priest does not frown from a distance at tired believers. He wept Himself, felt forsaken, and sat down weary beside a well."
+     },
+     "prayer": {
+      "af": "Jesus, dankie dat U my nie wegstoot wanneer my geloof klein of stukkend lyk nie.",
+      "en": "Jesus, thank you that you do not push me away when my faith feels small or bruised."
+     },
+     "step": {
+      "af": "Lees stadig net 3 verse in Johannes of die Psalms vandag — geen druk om ’n hele hoofstuk klaar te maak nie.",
+      "en": "Read just 3 verses slowly in John or the Psalms today — no pressure to finish a whole chapter."
+     },
+     "topicSlug": "godsdiens-hamer"
+    },
+    {
+     "day": 3,
+     "title": {
+      "af": "Kerkmense kan seermaak; die Herder bly getrou",
+      "en": "Church can wound; the Shepherd stays faithful"
+     },
+     "passage": {
+      "field": {
+       "af": "Die goeie Herder",
+       "en": "The good Shepherd"
+      },
+      "af": {
+       "ref": "Johannes 10:11",
+       "text": "Ek is die goeie herder. Die goeie herder lê sy lewe af vir die skape."
+      },
+      "en": {
+       "ref": "John 10:11",
+       "text": "I am the good shepherd. The good shepherd lays down His life for the sheep."
+      }
+     },
+     "reflect": {
+      "af": "Skynheiligheid, skinder of magsmisbruik in ’n gemeente maak diep seer. Onthou die verskil tussen gebroke mense wat Jesus se naam gebruik het, en die Goeie Herder self wat Sy lewe vir jou gegee het.",
+      "en": "Hypocrisy, gossip, or spiritual abuse in a congregation wounds deeply. Separate broken people who misused Jesus’ name from the Good Shepherd who laid down His life for you."
+     },
+     "prayer": {
+      "af": "Goeie Herder, genees wat kerkmense stukkend getrap het en help my om U hart weer raak te sien.",
+      "en": "Good Shepherd, heal what people in church trampled, and help me see your real heart again."
+     },
+     "step": {
+      "af": "Gee jouself toestemming om stadig te genees, en praat indien moontlik met een gesonde, wyse gelowige buite die seer situasie.",
+      "en": "Give yourself permission to heal slowly, and if you can, speak with one wise, healthy believer outside the painful situation."
+     },
+     "topicSlug": "kerkseer-en-teleurstelling"
+    },
+    {
+     "day": 4,
+     "title": {
+      "af": "Ek glo — kom my ongeloof te hulp",
+      "en": "I believe — help my unbelief"
+     },
+     "passage": {
+      "field": {
+       "af": "Klein geloof welkom",
+       "en": "Honest doubt welcomed"
+      },
+      "af": {
+       "ref": "Markus 9:24",
+       "text": "En dadelik roep die vader van die kind met trane uit en sê: Ek glo, Here, kom my ongeloof te hulp!"
+      },
+      "en": {
+       "ref": "Mark 9:24",
+       "text": "Immediately the boy’s father cried out, “I do believe; help my unbelief!”"
+      }
+     },
+     "reflect": {
+      "af": "Die pa in Markus 9 het nie gewag tot al sy twyfel opgelos was voor hy na Jesus gegaan het nie. Hy het gegaan met halwe geloof en trane — en Jesus het hom steeds gehelp.",
+      "en": "The father in Mark 9 did not wait until every doubt vanished before coming to Jesus. He came with half-faith and tears — and Jesus helped him anyway."
+     },
+     "prayer": {
+      "af": "Here, ek het nie al die antwoorde nie, maar ek klou nog aan U vas. Kom my ongeloof te hulp.",
+      "en": "Lord, I do not have all the answers, yet I still reach for you. Help my unbelief."
+     },
+     "step": {
+      "af": "Skryf een eerlike vraag wat jy vir God het in jou joernaal sonder om skuldig te voel.",
+      "en": "Write one honest question you carry toward God in your journal without feeling ashamed."
+     },
+     "topicSlug": "tweyfel-oor-jou"
+    },
+    {
+     "day": 5,
+     "title": {
+      "af": "Wag op die tyd wat vasstaan",
+      "en": "Waiting for the appointed time"
+     },
+     "passage": {
+      "field": {
+       "af": "Al vertoef dit, wag daarop",
+       "en": "Though it lingers, wait for it"
+      },
+      "af": {
+       "ref": "Habakuk 2:3",
+       "text": "Want die gesig sal nog duur tot op die vasgestelde tyd; maar dit spoed na die einde en sal nie teleurstel nie. As dit mag vertoef, wag daarop; want alte seker sal dit kom en nie versuim nie:"
+      },
+      "en": {
+       "ref": "Habakkuk 2:3",
+       "text": "For the vision awaits an appointed time; it testifies of the end and does not lie. Though it lingers, wait for it, since it will surely come and will not delay."
+      }
+     },
+     "reflect": {
+      "af": "Stilte is nie altyd ‘nee’ nie. Soms werk God onder die grond waar jy nog niks sien uitspruit nie, net soos Karoo-veld wat ná lang droogte skielik blom ná een bui.",
+      "en": "Silence is not always ‘no.’ Sometimes God works underground before anything breaks the surface, like dry Karoo veld blooming after one sudden rain."
+     },
+     "prayer": {
+      "af": "Here, leer my om te wag sonder om bitter of koud te word.",
+      "en": "Lord, teach me to wait without turning bitter or cold."
+     },
+     "step": {
+      "af": "Kyk terug na een gebed van ’n jaar of langer gelede wat jy amper vergeet het, en let op hoe God jou intussen gedra het.",
+      "en": "Look back at a prayer from a year or more ago and notice how God quietly carried you since then."
+     },
+     "topicSlug": "godsdiens-nood"
+    },
+    {
+     "day": 6,
+     "title": {
+      "af": "Elke môre nuwe barmhartigheid",
+      "en": "New mercies every morning"
+     },
+     "passage": {
+      "field": {
+       "af": "Nuut elke môre",
+       "en": "New every morning"
+      },
+      "af": {
+       "ref": "Klaagliedere 3:23",
+       "text": "Hulle is elke môre nuut; u trou is groot."
+      },
+      "en": {
+       "ref": "Lamentations 3:23",
+       "text": "They are new every morning; great is Your faithfulness!"
+      }
+     },
+     "reflect": {
+      "af": "Jy hoef nie op gister se krag of gevoelens te probeer leef nie. Elke nuwe sonsopkoms bring vars genade vir vandag alleen.",
+      "en": "You do not have to run on yesterday’s emotional fuel. Every sunrise brings fresh mercy meant for today alone."
+     },
+     "prayer": {
+      "af": "Groot is U trou, Here! Dankie vir ’n vars begin sonder swaar vereistes.",
+      "en": "Great is your faithfulness, Lord! Thank you for a fresh start without crushing demands."
+     },
+     "step": {
+      "af": "Sit môreoggend vyf minute buite in die vroeë lig met ’n koppie tee of koffie en sê net: ‘Dankie vir vandag.’",
+      "en": "Sit outside for five minutes tomorrow morning with a cup of tea or coffee and simply say, ‘Thank you for today.’"
+     },
+     "topicSlug": "dagelikse-geloof"
+    },
+    {
+     "day": 7,
+     "title": {
+      "af": "Hy is in staat om jou staande te hou",
+      "en": "He is able to keep you from stumbling"
+     },
+     "passage": {
+      "field": {
+       "af": "Hy hou jou vas",
+       "en": "Able to keep you standing"
+      },
+      "af": {
+       "ref": "Judas 1:24",
+       "text": "Aan Hom nou wat magtig is om julle van struikeling te bewaar en julle sonder gebrek voor sy heerlikheid te stel met gejuig,"
+      },
+      "en": {
+       "ref": "Jude 1:24",
+       "text": "Now to Him who is able to keep you from stumbling and to present you unblemished in His glorious presence, with great joy—"
+      }
+     },
+     "reflect": {
+      "af": "Aan die einde van die dag hou jou geloof jou nie staande nie — Jesus hou jou staande. Rus in Sy getrouheid.",
+      "en": "At the end of the day, your grip on faith does not keep you standing — Jesus keeps you standing. Rest in His faithfulness."
+     },
+     "prayer": {
+      "af": "Dankie, Here, dat U my vashou selfs wanneer my hande moeg word. Aan U behoort die eer.",
+      "en": "Thank you, Lord, that you hold me even when my hands grow tired. To you be the glory."
+     },
+     "step": {
+      "af": "Merk hierdie reis as voltooi op My Pad en gun jouself ’n rustige Sondag sonder geestelike skuldgevoel.",
+      "en": "Mark this journey complete on My Path and allow yourself a peaceful Sunday free of spiritual guilt."
+     },
+     "topicSlug": "kerkseer-en-teleurstelling"
+    }
+   ]
+  }
+ ]
+}

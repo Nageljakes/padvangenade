@@ -1,5 +1,15 @@
 {
-  "_readme": "Background photographs. Cropped/recompressed for web; content unaltered. Attribution is generated from this record.",
+  "_readme": "Background photographs and original artwork. Wikimedia Commons photographs are cropped/recompressed for web delivery with attribution preserved; original artworks were created for Pad van Genade / jaxtech. Attribution is generated from this record.",
+  "heroes": [
+    "drakensberg",
+    "tablemount",
+    "sunflowers",
+    "springbok",
+    "karoo-sunrise",
+    "fynbos-dawn",
+    "highveld-clearing",
+    "sanctuary-light"
+  ],
   "licences": {
     "Public domain": {
       "af": "Publieke domein",
@@ -16,6 +26,10 @@
     "CC BY-SA 2.0": {
       "af": "CC BY-SA 2.0 — naam moet genoem word",
       "en": "CC BY-SA 2.0 — credit required"
+    },
+    "Original artwork": {
+      "af": "Oorspronklike kunswerk — Pad van Genade / jaxtech",
+      "en": "Original artwork — Pad van Genade / jaxtech"
     }
   },
   "images": [
@@ -58,6 +72,61 @@
       "artist": "Wikimedia Commons contributor",
       "licence": "CC BY-SA 2.0",
       "page": "https://commons.wikimedia.org/wiki/File:Springboks_(Antidorcas_marsupialis)_herd_..._(51091760598).jpg"
+    },
+    {
+      "id": "karoo-sunrise",
+      "subject": {
+        "af": "Karoo-vlaktes en koppies met oggendmis by sonop",
+        "en": "Karoo plains and koppies in soft morning mist at golden dawn"
+      },
+      "artist": "Pad van Genade / jaxtech",
+      "licence": "Original artwork",
+      "page": "https://nageljakes.github.io/jaxtechweb",
+      "role": "hero"
+    },
+    {
+      "id": "fynbos-dawn",
+      "subject": {
+        "af": "Kaapse fynbos-bergpaadjie in sagte oggendmis en dagbreek",
+        "en": "Cape fynbos mountain trail in soft morning mist and dawn light"
+      },
+      "artist": "Pad van Genade / jaxtech",
+      "licence": "Original artwork",
+      "page": "https://nageljakes.github.io/jaxtechweb",
+      "role": "hero"
+    },
+    {
+      "id": "highveld-clearing",
+      "subject": {
+        "af": "Hoëveldse grasveld ná ’n somerstorm waar sonlig deur die wolke breek",
+        "en": "South African Highveld horizon after a summer storm as clouds part to golden sunlight"
+      },
+      "artist": "Pad van Genade / jaxtech",
+      "licence": "Original artwork",
+      "page": "https://nageljakes.github.io/jaxtechweb",
+      "role": "hero"
+    },
+    {
+      "id": "sanctuary-light",
+      "subject": {
+        "af": "Stil hout-studiertafel met ’n oop Bybel, oggendson en ’n warm koppie rooibostee",
+        "en": "Quiet wooden study table with an open weathered Bible, morning light and warm rooibos tea"
+      },
+      "artist": "Pad van Genade / jaxtech",
+      "licence": "Original artwork",
+      "page": "https://nageljakes.github.io/jaxtechweb",
+      "role": "hero"
+    },
+    {
+      "id": "og-share",
+      "subject": {
+        "af": "Suid-Afrikaanse Karoo-sonopkoms-landskap vir sosiale voorskou (Open Graph)",
+        "en": "Atmospheric South African Karoo sunrise landscape for Open Graph social preview"
+      },
+      "artist": "Pad van Genade / jaxtech",
+      "licence": "Original artwork",
+      "page": "https://nageljakes.github.io/jaxtechweb",
+      "role": "og"
     }
   ]
 }

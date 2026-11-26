@@ -55,7 +55,7 @@ NAMES_AF = {
     "gen": "Genesis", "exo": "Eksodus", "lev": "Levitikus", "num": "Numeri",
     "deu": "Deuteronomium", "jos": "Josua", "jdg": "Rigters", "rut": "Rut",
     "1sa": "1 Samuel", "2sa": "2 Samuel", "1ki": "1 Konings", "2ki": "2 Konings",
-    "1ch": "1 Kronieke", "2ch": "2 Kronieke", "ezr": "Esra", "neh": "Nehemiah",
+    "1ch": "1 Kronieke", "2ch": "2 Kronieke", "ezr": "Esra", "neh": "Nehemia",
     "est": "Ester", "job": "Job", "psa": "Psalms", "pro": "Spreuke",
     "ecc": "Prediker", "sng": "Hooglied", "isa": "Jesaja", "jer": "Jeremia",
     "lam": "Klaagliedere", "ezk": "Esegiël", "dan": "Daniël", "hos": "Hosea",
@@ -134,6 +134,24 @@ def _fetch(url, tries=3):
 # Afrikaans (Wordproject, 1953)
 # --------------------------------------------------------------------------
 
+# Wordproject 1953 prints Hebrew acrostic letter headings inline at the start of
+# stanzas in Psalms (e.g. 25, 34, 37, 111, 112, 119, 145) and Lamentations 3.
+_ACROSTIC_RE = re.compile(
+    r"^(?:Alef|Bet|Gimel|Dalet|He|Wau|Vav|Sajin|Zajin|Get|Chet|Tet|Jod|Yod|"
+    r"Kaf|Lamed|Mem|Noen|Samek|Ajin|Pe|Sade|Kof|Resj|Sjin|Sin|Tau|Tav)\.\s+"
+)
+
+
+def clean_af_verse(val):
+    """Strip Wordproject acrostic prefixes and normalize Afrikaans 'n apostrophes."""
+    val = _ACROSTIC_RE.sub("", val.strip())
+    if val and val[0].islower():
+        val = val[0].upper() + val[1:]
+    val = re.sub("\u2018n\\b", "\u2019n", val)
+    val = re.sub("[\u2018\u2019]N\\b", "\u2019n", val)
+    return re.sub(r"\s+", " ", val).strip()
+
+
 def af_chapter(book_slug, chapter):
     """Return {verse_number: text} for one chapter of the Afrikaans Bible.
 
@@ -143,7 +161,7 @@ def af_chapter(book_slug, chapter):
     key = f"af-{book_slug}-{chapter}"
     cached = _load_cache("af", key)
     if cached is not None:
-        return {int(k): v for k, v in cached.items()}
+        return {int(k): clean_af_verse(v) for k, v in cached.items()}
 
     number, _ = BOOKS[book_slug]
     raw = _fetch(f"{WORDPROJECT_AF}/{number:02d}/{chapter}.htm")
@@ -188,6 +206,7 @@ def af_chapter(book_slug, chapter):
         # Strip the site footer that trails the last verse of the chapter.
         val = re.split(r"(Wordproject®|<h4)", val)[0].strip()
         val = re.sub(r"\s*(Hoofstuk|Chapter)\s*\d*\s*$", "", val).strip()
+        val = clean_af_verse(val)
         # A bare "(" or ":" is punctuation residue from a stripped superscript
         # or separator, never a verse.
         if len(val) <= 1:

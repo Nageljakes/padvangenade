@@ -1,13 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Pad van Genade">
-  <rect width="512" height="512" rx="112" fill="#1f5f57"/>
-  <!-- an open path: two ways converging on the same horizon -->
-  <path d="M136 420c0-96 44-152 120-152s120 56 120 152" fill="none" stroke="#faf8f4" stroke-width="26" stroke-linecap="round"/>
-  <path d="M136 420c0-96 44-152 120-152s120 56 120 152" fill="none" stroke="#9a6b2f" stroke-width="8" stroke-linecap="round" opacity=".85"/>
-  <circle cx="256" cy="188" r="26" fill="#faf8f4"/>
-  <!-- sunrise rays -->
-  <g stroke="#faf8f4" stroke-width="14" stroke-linecap="round" opacity=".55">
-    <path d="M256 96v-34"/>
-    <path d="M164 128l-24-24"/>
-    <path d="M348 128l24-24"/>
+  <defs>
+    <radialGradient id="bg-glow" cx="50%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#1e6158"/>
+      <stop offset="100%" stop-color="#184e47"/>
+    </radialGradient>
+    <linearGradient id="gold-sun" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d4a056"/>
+      <stop offset="100%" stop-color="#b07d3b"/>
+    </linearGradient>
+    <linearGradient id="grace-path" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#b07d3b"/>
+      <stop offset="45%" stop-color="#e7d6b9"/>
+      <stop offset="100%" stop-color="#faf8f4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep fynbos sage-teal badge -->
+  <rect width="512" height="512" rx="112" fill="url(#bg-glow)"/>
+
+  <!-- Subtle outer dawn halo -->
+  <circle cx="256" cy="214" r="98" fill="none" stroke="#b07d3b" stroke-width="2.5" opacity="0.32"/>
+
+  <!-- Golden sun disk behind horizon -->
+  <circle cx="256" cy="214" r="56" fill="url(#gold-sun)"/>
+
+  <!-- Diagonal sunrise rays -->
+  <g stroke="#b07d3b" stroke-width="10" stroke-linecap="round" opacity="0.82">
+    <path d="M180 138l-24-24"/>
+    <path d="M332 138l24-24"/>
+    <path d="M144 214h-30"/>
+    <path d="M368 214h30"/>
   </g>
+
+  <!-- Minimal radiant cross rising from the sun -->
+  <g stroke="#faf8f4" stroke-width="14" stroke-linecap="round">
+    <path d="M256 98v132"/>
+    <path d="M210 154h92"/>
+  </g>
+
+  <!-- Gentle Karoo horizon line -->
+  <path d="M88 292q168-36 336 0" fill="none" stroke="#b07d3b" stroke-width="6" stroke-linecap="round" opacity="0.75"/>
+
+  <!-- Winding path of grace ascending toward the light -->
+  <path d="M196 426c10-56 46-96 60-144c14 48 50 88 60 144c-40-10-80-10-120 0z" fill="url(#grace-path)"/>
+  <path d="M256 286c-8 44-22 86-22 138" fill="none" stroke="#184e47" stroke-width="4" stroke-linecap="round" opacity="0.22"/>
 </svg>

@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-# The build tooling is not part of the published site.
+# Build scripts and source content templates are not part of the published site.
 Disallow: /tools/
 
 Sitemap: https://nageljakes.github.io/padvangenade/sitemap.xml

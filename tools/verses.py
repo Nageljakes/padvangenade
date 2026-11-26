@@ -1,21 +1,18 @@
 #!/usr/bin/env python3
-"""Verse text extraction for Pad van Genade.
+"""Verse and passage extraction for Pad van Genade.
 
-Two public-domain sources:
-  Afrikaans: Die Bybel in Afrikaans (1953), via Wordproject (bibles/af_2).
+Two public-domain / freely licensed full-Bible JSON sources:
+  Afrikaans: Die Bybel in Afrikaans (1933/1953), via GetBible / Bybelgenootskap van Suid-Afrika.
   English:   Berean Standard Bible, CC0, via scrollmapper/bible_databases.
 
-Both are cached on disk under tools/cache/ so the build is repeatable and
-offline after the first run. Nothing here is hand-written: every string in
-verses.json came out of one of these two texts.
-
-This module is used by tools/build.py only.
+Both full Bibles are cached on disk under tools/cache/ (aov.json and
+bsb-books.json) so builds are deterministic, offline-capable, and free of
+HTML scraping or lossy text alterations.
 """
 
 import json
 import os
 import re
-import html as htmlmod
 import time
 import urllib.request
 
@@ -23,13 +20,29 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, "cache")
 os.makedirs(CACHE, exist_ok=True)
 
-WORDPROJECT_AF = "https://www.wordproject.org/bibles/af_2"
+AOV_CACHE_PATH = os.path.join(CACHE, "aov.json")
+BSB_CACHE_PATH = os.path.join(CACHE, "bsb-books.json")
+
+AOV_JSON_URL = "https://api.getbible.net/v2/aov.json"
 BSB_JSON_URL = (
     "https://raw.githubusercontent.com/scrollmapper/bible_databases/"
     "master/sources/en/BSB/BSB.json"
 )
 
-# slug -> (Wordproject book number, BSB book index)
+SOURCES = {
+    "af": {
+        "label": "Die Bybel in Afrikaans (1933/1953)",
+        "via": "GetBible / Bybelgenootskap van Suid-Afrika",
+        "url": "https://getbible.net",
+    },
+    "en": {
+        "label": "Berean Standard Bible (CC0)",
+        "via": "scrollmapper/bible_databases",
+        "url": "https://github.com/scrollmapper/bible_databases",
+    },
+}
+
+# slug -> (canonical book number 1..66, 0-based book index 0..65)
 BOOKS = {
     "gen": (1, 0), "exo": (2, 1), "lev": (3, 2), "num": (4, 3), "deu": (5, 4),
     "jos": (6, 5), "jdg": (7, 6), "rut": (8, 7), "1sa": (9, 8), "2sa": (10, 9),
@@ -49,8 +62,6 @@ BOOKS = {
     "2jn": (63, 62), "3jn": (64, 63), "jud": (65, 64), "rev": (66, 65),
 }
 
-# Display names. Afrikaans names are the Wordproject book headings, English the
-# BSB book names, so the reference renders in the reader's own language.
 NAMES_AF = {
     "gen": "Genesis", "exo": "Eksodus", "lev": "Levitikus", "num": "Numeri",
     "deu": "Deuteronomium", "jos": "Josua", "jdg": "Rigters", "rut": "Rut",
@@ -93,28 +104,21 @@ NAMES_EN = {
     "rev": "Revelation",
 }
 
-UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64)"}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; PadVanGenade/1.0)"}
 
-# Longest chapter in either source is Psalm 119 (176 verses). Anything above
-# this in the parsed stream is chapter-heading residue, not a verse number.
-MAX_VERSE = 200
+# In Die Bybel in Afrikaans (1933/1953, Masoretic versification), 62 Psalms
+# place the Hebrew superscription in verse 1 (58 Psalms) or verses 1-2 (4 Psalms),
+# shifting subsequent verses until the final verse merges the tail.
+PSA_SHIFT_1 = frozenset({
+    3, 4, 5, 6, 7, 8, 9, 12, 13, 19, 20, 21, 22, 30, 31, 34, 36, 38, 39, 40,
+    41, 42, 44, 45, 46, 47, 48, 49, 53, 55, 56, 57, 58, 59, 61, 62, 63, 64,
+    65, 67, 68, 69, 70, 75, 76, 77, 80, 81, 83, 84, 85, 88, 89, 92, 102, 108,
+    140, 142,
+})
+PSA_SHIFT_2 = frozenset({51, 52, 54, 60})
 
-
-def _cache_path(kind, key):
-    return os.path.join(CACHE, f"{kind}-{key}.json")
-
-
-def _load_cache(kind, key):
-    p = _cache_path(kind, key)
-    if os.path.exists(p):
-        with open(p, encoding="utf-8") as fh:
-            return json.load(fh)
-    return None
-
-
-def _save_cache(kind, key, value):
-    with open(_cache_path(kind, key), "w", encoding="utf-8") as fh:
-        json.dump(value, fh, ensure_ascii=False)
+_AOV_DATA = None
+_BSB_DATA = None
 
 
 def _fetch(url, tries=3):
@@ -122,7 +126,7 @@ def _fetch(url, tries=3):
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers=UA)
-            with urllib.request.urlopen(req, timeout=45) as r:
+            with urllib.request.urlopen(req, timeout=60) as r:
                 return r.read().decode("utf-8", "replace")
         except Exception as exc:  # noqa: BLE001
             last = exc
@@ -130,143 +134,284 @@ def _fetch(url, tries=3):
     raise RuntimeError(f"fetch failed: {url}: {last}")
 
 
-# --------------------------------------------------------------------------
-# Afrikaans (Wordproject, 1953)
-# --------------------------------------------------------------------------
-
-# Wordproject 1953 prints Hebrew acrostic letter headings inline at the start of
-# stanzas in Psalms (e.g. 25, 34, 37, 111, 112, 119, 145) and Lamentations 3.
-_ACROSTIC_RE = re.compile(
-    r"^(?:Alef|Bet|Gimel|Dalet|He|Wau|Vav|Sajin|Zajin|Get|Chet|Tet|Jod|Yod|"
-    r"Kaf|Lamed|Mem|Noen|Samek|Ajin|Pe|Sade|Kof|Resj|Sjin|Sin|Tau|Tav)\.\s+"
-)
+def normalize_text(text):
+    """Normalize outer and internal whitespace without altering any words or digits."""
+    return re.sub(r"\s+", " ", text).strip()
 
 
-def clean_af_verse(val):
-    """Strip Wordproject acrostic prefixes and normalize Afrikaans 'n apostrophes."""
-    val = _ACROSTIC_RE.sub("", val.strip())
-    if val and val[0].islower():
-        val = val[0].upper() + val[1:]
-    val = re.sub("\u2018n\\b", "\u2019n", val)
-    val = re.sub("[\u2018\u2019]N\\b", "\u2019n", val)
-    return re.sub(r"\s+", " ", val).strip()
+def _load_aov():
+    """Load cached aov.json (downloading once if absent) into {slug: {ch: {vs: text}}}."""
+    global _AOV_DATA  # noqa: PLW0603
+    if _AOV_DATA is not None:
+        return _AOV_DATA
+
+    if not os.path.exists(AOV_CACHE_PATH):
+        raw = _fetch(AOV_JSON_URL)
+        with open(AOV_CACHE_PATH, "w", encoding="utf-8") as fh:
+            fh.write(raw)
+        data = json.loads(raw)
+    else:
+        with open(AOV_CACHE_PATH, encoding="utf-8") as fh:
+            data = json.load(fh)
+
+    by_nr = {int(b["nr"]): b for b in data["books"]}
+    out = {}
+    for slug, (nr, _) in BOOKS.items():
+        book = by_nr[nr]
+        chapters = {}
+        for ch_obj in book["chapters"]:
+            ch_num = int(ch_obj["chapter"])
+            verses = {
+                int(v["verse"]): normalize_text(v["text"])
+                for v in ch_obj["verses"]
+            }
+            chapters[ch_num] = verses
+        out[slug] = chapters
+    _AOV_DATA = out
+    return _AOV_DATA
+
+
+def _load_bsb():
+    """Load cached bsb-books.json (downloading once if absent) into {slug: {ch: {vs: text}}}."""
+    global _BSB_DATA  # noqa: PLW0603
+    if _BSB_DATA is not None:
+        return _BSB_DATA
+
+    if not os.path.exists(BSB_CACHE_PATH):
+        raw = _fetch(BSB_JSON_URL)
+        books = json.loads(raw)["books"]
+        compact = []
+        for b in books:
+            chapters = {}
+            for c in b["chapters"]:
+                verses = {str(v["verse"]): normalize_text(v["text"]) for v in c["verses"]}
+                chapters[str(c["chapter"])] = verses
+            compact.append(chapters)
+        with open(BSB_CACHE_PATH, "w", encoding="utf-8") as fh:
+            json.dump(compact, fh, ensure_ascii=False)
+        raw_books = compact
+    else:
+        with open(BSB_CACHE_PATH, encoding="utf-8") as fh:
+            raw_books = json.load(fh)
+
+    out = {}
+    for slug, (_, idx) in BOOKS.items():
+        book = raw_books[idx]
+        chapters = {}
+        for ch_key, vs_map in book.items():
+            chapters[int(ch_key)] = {
+                int(vk): normalize_text(vt)
+                for vk, vt in vs_map.items()
+            }
+        out[slug] = chapters
+    _BSB_DATA = out
+    return _BSB_DATA
 
 
 def af_chapter(book_slug, chapter):
-    """Return {verse_number: text} for one chapter of the Afrikaans Bible.
-
-    Keys are always ints: JSON round-trips turn them into strings, so the
-    cached form is normalised on the way out.
-    """
-    key = f"af-{book_slug}-{chapter}"
-    cached = _load_cache("af", key)
-    if cached is not None:
-        return {int(k): clean_af_verse(v) for k, v in cached.items()}
-
-    number, _ = BOOKS[book_slug]
-    raw = _fetch(f"{WORDPROJECT_AF}/{number:02d}/{chapter}.htm")
-    m = re.search(r'<div class="textBody" id="textBody">(.*)', raw, re.S)
-    body = m.group(1) if m else raw
-
-    # Verse markers are <span class="verse" id="18">18 </span>, except verse 1,
-    # which Wordproject emits as a malformed comment -- the literal is
-    # `<!--span class="verse" id="1">1 </span-->`: the opening `<` is swallowed
-    # by the comment opener, so the tag never closes. Matching only the
-    # well-formed shape silently dropped verse 1 from every chapter. Handle both
-    # shapes, then discard whatever comments remain.
-    body = re.sub(
-        r"<!--\s*<?span class=\"verse\" id=\"(\d+)\">\s*\d+\s*</span\s*-->",
-        r"\1",
-        body,
-    )
-    body = re.sub(r"<!--.*?-->", " ", body, flags=re.S)
-    body = re.sub(r"<span class=\"verse\" id=\"(\d+)\">\s*\d+\s*</span>", r"\1", body)
-
-    # Drop the chapter heading outright ("Hoofstuk 34"). Its trailing number is
-    # otherwise read as a verse marker, which both invents a phantom verse and
-    # leaves the psalm superscription stranded as text.
-    body = re.sub(r"<h3>.*?</h3>", " ", body, flags=re.S | re.I)
-
-    # Poetic books carry an inline superscript such as "(34:19)" at the head of
-    # each verse. Strip it, but only when the chapter number matches, so real
-    # numbers inside the text survive.
-    # The superscript's chapter number does not always match the page: Job 41
-    # is numbered "(40:20)" throughout, and one marker even ships with the
-    # closing bracket missing ("(40:23"). So match the shape generically and
-    # make both brackets optional rather than anchoring on `chapter`.
-    body = re.sub(r"\(?\d{1,3}:\d{1,3}\)?", " ", body)
-    body = re.sub(r"<br\s*/?>", " ", body)
-    body = re.sub(r"<[^>]+>", "", body)
-    text = re.sub(r"\s+", " ", htmlmod.unescape(body)).strip()
-
-    verses = {}
-    parts = re.split(r"(\d+)", text)
-    for i in range(1, len(parts) - 1, 2):
-        val = parts[i + 1].strip()
-        # Strip the site footer that trails the last verse of the chapter.
-        val = re.split(r"(Wordproject®|<h4)", val)[0].strip()
-        val = re.sub(r"\s*(Hoofstuk|Chapter)\s*\d*\s*$", "", val).strip()
-        val = clean_af_verse(val)
-        # A bare "(" or ":" is punctuation residue from a stripped superscript
-        # or separator, never a verse.
-        if len(val) <= 1:
-            continue
-        number = int(parts[i])
-        # The psalm superscription ("'n Psalm van Dawid") sits in the chapter
-        # heading, and once the heading is stripped it lands as a stray high
-        # number (34:27 for Psalm 34). A real verse never has a number far
-        # above its chapter length, so anything past MAX_VERSE is heading
-        # residue rather than a verse.
-        if number > MAX_VERSE:
-            continue
-        verses[number] = val
-
-    _save_cache("af", key, {str(k): v for k, v in verses.items()})
-    return verses
+    """Return {verse_number: text} for one chapter of Die Bybel in Afrikaans (1933/1953)."""
+    if book_slug not in BOOKS:
+        raise KeyError(f"Unknown book slug: {book_slug}")
+    chapters = _load_aov()[book_slug]
+    ch_num = int(chapter)
+    if ch_num not in chapters:
+        raise KeyError(f"Afrikaans chapter not found: {book_slug} {ch_num}")
+    return dict(chapters[ch_num])
 
 
-# --------------------------------------------------------------------------
-# English (Berean Standard Bible, CC0)
-# --------------------------------------------------------------------------
-
-def _bsb_book():
-    cached = _load_cache("bsb", "books")
-    if cached is not None:
-        return cached
-    raw = _fetch(BSB_JSON_URL)
-    books = json.loads(raw)["books"]
-    out = []
-    for b in books:
-        chapters = {}
-        for c in b["chapters"]:
-            verses = {str(v["verse"]): v["text"].strip() for v in c["verses"]}
-            chapters[str(c["chapter"])] = verses
-        out.append(chapters)
-    _save_cache("bsb", "books", out)
-    return out
+def en_chapter(book_slug, chapter):
+    """Return {verse_number: text} for one chapter of the Berean Standard Bible."""
+    if book_slug not in BOOKS:
+        raise KeyError(f"Unknown book slug: {book_slug}")
+    chapters = _load_bsb()[book_slug]
+    ch_num = int(chapter)
+    if ch_num not in chapters:
+        raise KeyError(f"English chapter not found: {book_slug} {ch_num}")
+    return dict(chapters[ch_num])
 
 
 def en_verse(book_slug, chapter, verse):
-    _, idx = BOOKS[book_slug]
-    return _bsb_book()[idx][str(chapter)][str(verse)]
+    """Return the single English BSB verse string."""
+    return en_chapter(book_slug, chapter)[int(verse)]
 
 
-def reference(book_slug, chapter, verse, lang):
-    """Format a human-readable reference, e.g. 'Psalm 34:18' / 'Psalms 34:18'."""
+def _map_en_coord_to_af(book_slug, ch, vs):
+    """Map one English (BSB) coordinate (ch, vs) to Afrikaans 1953 (af_ch, af_vs)."""
+    af_book = _load_aov()[book_slug]
+
+    if book_slug == "psa":
+        shift = 2 if ch in PSA_SHIFT_2 else (1 if ch in PSA_SHIFT_1 else 0)
+        if shift:
+            max_v = max(af_book[ch].keys())
+            return ch, min(vs + shift, max_v)
+        return ch, vs
+
+    if book_slug == "exo" and ch == 6:
+        return (5, 23) if vs == 1 else (6, vs - 1)
+
+    if book_slug == "1sa":
+        if ch == 23 and vs == 29:
+            return 24, 1
+        if ch == 24:
+            return 24, min(vs + 1, max(af_book[24].keys()))
+
+    if book_slug == "job":
+        if ch == 38 and vs >= 39:
+            return 39, vs - 38
+        if ch == 39:
+            return 39, min(vs + 3, max(af_book[39].keys()))
+        if ch == 40:
+            return (40, 1) if vs <= 5 else (40, vs - 5)
+        if ch == 41:
+            if vs <= 2:
+                return 40, 19 + vs
+            if vs == 3:
+                return 40, 22
+            if vs == 4:
+                return 40, 23
+            if vs <= 9:
+                return 40, 24
+            return 41, vs - 9
+
+    if book_slug == "ecc" and ch == 5:
+        return (4, 16) if vs == 1 else (5, vs - 1)
+
+    if book_slug == "isa" and ch == 9:
+        return (8, 22) if vs == 1 else (9, vs - 1)
+
+    if book_slug == "dan":
+        if ch == 5 and vs == 31:
+            return 6, 1
+        if ch == 6:
+            return 6, min(vs + 1, max(af_book[6].keys()))
+
+    if book_slug == "hos":
+        if ch == 2:
+            return (1, 11) if vs == 1 else (2, vs - 1)
+        if ch == 11 and vs == 12:
+            return 12, 1
+        if ch == 12:
+            return 12, min(vs + 1, max(af_book[12].keys()))
+        if ch == 13 and vs == 16:
+            return 14, 1
+        if ch == 14:
+            return 14, min(vs + 1, max(af_book[14].keys()))
+
+    if book_slug == "mic" and ch == 5:
+        return (4, 13) if vs == 1 else (5, vs - 1)
+
+    if book_slug == "act" and ch == 19 and vs == 41:
+        return 19, 40
+
+    if book_slug == "2co" and ch == 13:
+        if vs == 13:
+            return 13, 12
+        if vs == 14:
+            return 13, 13
+
+    return ch, vs
+
+
+def align_af(book_slug, ch, vs, vs_end=None, af_ch=None, af_vs=None, af_vs_end=None):
+    """Resolve Afrikaans 1953 coordinates from English BSB coordinates or explicit overrides."""
+    if af_ch is not None and af_vs is not None:
+        res_ch = int(af_ch)
+        res_vs = int(af_vs)
+        res_end = int(af_vs_end) if af_vs_end is not None else None
+        if res_end is not None and res_end == res_vs:
+            res_end = None
+        if res_end is not None and res_end < res_vs:
+            raise ValueError(f"Invalid AF verse range {res_vs}-{res_end} in {book_slug} {res_ch}")
+        return res_ch, res_vs, res_end
+
+    start_ch, start_vs = _map_en_coord_to_af(book_slug, ch, vs)
+    if vs_end is None:
+        end_ch, end_vs = start_ch, None
+    else:
+        end_ch, mapped_end_vs = _map_en_coord_to_af(book_slug, ch, vs_end)
+        if af_ch is None and end_ch != start_ch:
+            raise ValueError(
+                f"Range {book_slug} {ch}:{vs}-{vs_end} crosses chapters in AF "
+                f"({start_ch}:{start_vs} to {end_ch}:{mapped_end_vs}); pass explicit af_ch/af_vs/af_vs_end."
+            )
+        end_vs = None if mapped_end_vs == start_vs else mapped_end_vs
+
+    final_ch = int(af_ch) if af_ch is not None else start_ch
+    final_vs = int(af_vs) if af_vs is not None else start_vs
+    final_end = int(af_vs_end) if af_vs_end is not None else (end_vs if af_vs is None else None)
+    if final_end is not None and final_end == final_vs:
+        final_end = None
+    if final_end is not None and final_end < final_vs:
+        raise ValueError(f"Invalid AF verse range {final_vs}-{final_end} in {book_slug} {final_ch}")
+    return final_ch, final_vs, final_end
+
+
+def reference(book_slug, chapter, verse, lang, vs_end=None):
+    """Format a human-readable reference with en-dash for ranges (e.g. 'Filippense 4:6\u20137')."""
     names = NAMES_AF if lang == "af" else NAMES_EN
     name = names[book_slug]
-    # English convention: "1 John 4:8" not "1 John"; Afrikaans "1 Johannes".
-    return f"{name} {chapter}:{verse}"
+    if vs_end is not None and int(vs_end) != int(verse):
+        return f"{name} {int(chapter)}:{int(verse)}\u2013{int(vs_end)}"
+    return f"{name} {int(chapter)}:{int(verse)}"
+
+
+def fetch_passage(book_slug, ch, vs, vs_end=None, af_ch=None, af_vs=None, af_vs_end=None):
+    """Fetch synchronized Afrikaans 1953 + English BSB passage and location metadata."""
+    if book_slug not in BOOKS:
+        raise KeyError(f"Unknown book slug: {book_slug}")
+    ch = int(ch)
+    vs = int(vs)
+    vs_end_norm = int(vs_end) if vs_end is not None else None
+    if vs_end_norm is not None:
+        if vs_end_norm < vs:
+            raise ValueError(f"Invalid EN verse range {vs}-{vs_end_norm} in {book_slug} {ch}")
+        if vs_end_norm == vs:
+            vs_end_norm = None
+
+    en_chap = en_chapter(book_slug, ch)
+    en_parts = []
+    for v_num in range(vs, (vs_end_norm or vs) + 1):
+        if v_num not in en_chap:
+            raise KeyError(f"English verse not found: {book_slug} {ch}:{v_num}")
+        txt = en_chap[v_num]
+        if txt:
+            en_parts.append(txt)
+    if not en_parts:
+        raise ValueError(f"English passage is empty in BSB (omitted critical-text verse): {book_slug} {ch}:{vs}")
+    en_text = " ".join(en_parts)
+
+    res_af_ch, res_af_vs, res_af_end = align_af(
+        book_slug, ch, vs, vs_end=vs_end_norm,
+        af_ch=af_ch, af_vs=af_vs, af_vs_end=af_vs_end,
+    )
+    af_chap = af_chapter(book_slug, res_af_ch)
+    af_parts = []
+    for v_num in range(res_af_vs, (res_af_end or res_af_vs) + 1):
+        if v_num not in af_chap:
+            raise KeyError(f"Afrikaans verse not found: {book_slug} {res_af_ch}:{v_num}")
+        txt = af_chap[v_num]
+        if not txt:
+            raise ValueError(f"Afrikaans verse is empty: {book_slug} {res_af_ch}:{v_num}")
+        af_parts.append(txt)
+    af_text = " ".join(af_parts)
+
+    return {
+        "af": af_text,
+        "en": en_text,
+        "ref_af": reference(book_slug, res_af_ch, res_af_vs, "af", vs_end=res_af_end),
+        "ref_en": reference(book_slug, ch, vs, "en", vs_end=vs_end_norm),
+        "loc": {
+            "book": book_slug,
+            "ch": ch,
+            "vs": vs,
+            "vsEnd": vs_end_norm,
+            "afCh": res_af_ch,
+            "afVs": res_af_vs,
+            "afVsEnd": res_af_end,
+        },
+    }
 
 
 def fetch_verse(book_slug, chapter, verse):
-    """Return {'af': text, 'en': text, 'ref_af': str, 'ref_en': str}."""
-    af = af_chapter(book_slug, chapter).get(verse)
-    if not af:
-        raise KeyError(f"Afrikaans verse not found: {book_slug} {chapter}:{verse}")
-    return {
-        "af": af.strip(),
-        "en": en_verse(book_slug, chapter, verse).strip(),
-        "ref_af": reference(book_slug, chapter, verse, "af"),
-        "ref_en": reference(book_slug, chapter, verse, "en"),
-    }
+    """Backward-compatible wrapper returning fetch_passage for a single verse."""
+    return fetch_passage(book_slug, chapter, verse)

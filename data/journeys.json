@@ -1,5 +1,17 @@
 {
  "version": 1,
+ "sources": {
+  "af": {
+   "label": "Die Bybel in Afrikaans (1933/1953)",
+   "via": "GetBible / Bybelgenootskap van Suid-Afrika",
+   "url": "https://getbible.net"
+  },
+  "en": {
+   "label": "Berean Standard Bible (CC0)",
+   "via": "scrollmapper/bible_databases",
+   "url": "https://github.com/scrollmapper/bible_databases"
+  }
+ },
  "journeys": [
   {
    "id": "sewe-dae-deur-angs",
@@ -37,6 +49,15 @@
       "en": {
        "ref": "Matthew 6:34",
        "text": "Therefore do not worry about tomorrow, for tomorrow will worry about itself. Today has enough trouble of its own."
+      },
+      "loc": {
+       "book": "mat",
+       "ch": 6,
+       "vs": 34,
+       "vsEnd": null,
+       "afCh": 6,
+       "afVs": 34,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -71,6 +92,15 @@
       "en": {
        "ref": "1 Peter 5:7",
        "text": "Cast all your anxiety on Him, because He cares for you."
+      },
+      "loc": {
+       "book": "1pe",
+       "ch": 5,
+       "vs": 7,
+       "vsEnd": null,
+       "afCh": 5,
+       "afVs": 7,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -99,12 +129,21 @@
        "en": "A guard at your heart"
       },
       "af": {
-       "ref": "Filippense 4:7",
-       "text": "En die vrede van God, wat alle verstand te bowe gaan, sal julle harte en julle sinne bewaar in Christus Jesus."
+       "ref": "Filippense 4:6–7",
+       "text": "Wees oor niks besorg nie, maar laat julle begeertes in alles deur gebed en smeking met danksegging bekend word by God. En die vrede van God, wat alle verstand te bowe gaan, sal julle harte en julle sinne bewaar in Christus Jesus."
       },
       "en": {
-       "ref": "Philippians 4:7",
-       "text": "And the peace of God, which surpasses all understanding, will guard your hearts and your minds in Christ Jesus."
+       "ref": "Philippians 4:6–7",
+       "text": "Be anxious for nothing, but in everything, by prayer and petition, with thanksgiving, present your requests to God. And the peace of God, which surpasses all understanding, will guard your hearts and your minds in Christ Jesus."
+      },
+      "loc": {
+       "book": "php",
+       "ch": 4,
+       "vs": 6,
+       "vsEnd": 7,
+       "afCh": 4,
+       "afVs": 6,
+       "afVsEnd": 7
       }
      },
      "reflect": {
@@ -134,11 +173,20 @@
       },
       "af": {
        "ref": "2 Timoteus 1:7",
-       "text": "Want God het ons nie ’n gees van vreesagtigheid gegee nie, maar van krag en liefde en selfbeheersing."
+       "text": "Want God het ons nie 'n gees van vreesagtigheid gegee nie, maar van krag en liefde en selfbeheersing."
       },
       "en": {
        "ref": "2 Timothy 1:7",
        "text": "For God has not given us a spirit of fear, but of power, love, and self-control."
+      },
+      "loc": {
+       "book": "2ti",
+       "ch": 1,
+       "vs": 7,
+       "vsEnd": null,
+       "afCh": 1,
+       "afVs": 7,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -167,12 +215,21 @@
        "en": "Rest for the weary"
       },
       "af": {
-       "ref": "Matteus 11:28",
-       "text": "Kom na My toe, almal wat vermoeid en belas is, en Ek sal julle rus gee."
+       "ref": "Matteus 11:28–30",
+       "text": "Kom na My toe, almal wat vermoeid en belas is, en Ek sal julle rus gee. Neem my juk op julle en leer van My, want Ek is sagmoedig en nederig van hart, en julle sal rus vind vir julle siele; want my juk is sag en my las is lig."
       },
       "en": {
-       "ref": "Matthew 11:28",
-       "text": "Come to Me, all you who are weary and burdened, and I will give you rest."
+       "ref": "Matthew 11:28–30",
+       "text": "Come to Me, all you who are weary and burdened, and I will give you rest. Take My yoke upon you and learn from Me; for I am gentle and humble in heart, and you will find rest for your souls. For My yoke is easy and My burden is light.”"
+      },
+      "loc": {
+       "book": "mat",
+       "ch": 11,
+       "vs": 28,
+       "vsEnd": 30,
+       "afCh": 11,
+       "afVs": 28,
+       "afVsEnd": 30
       }
      },
      "reflect": {
@@ -201,12 +258,21 @@
        "en": "You are Mine"
       },
       "af": {
-       "ref": "Jesaja 43:1",
-       "text": "Maar nou, so sê die HERE, jou Skepper, o Jakob, en jou Formeerder, o Israel: Wees nie bevrees nie, want Ek het jou verlos; Ek het jou by jou naam geroep; jy is myne!"
+       "ref": "Jesaja 43:1–2",
+       "text": "Maar nou, so sê die HERE, jou Skepper, o Jakob, en jou Formeerder, o Israel: Wees nie bevrees nie, want Ek het jou verlos; Ek het jou by jou naam geroep; jy is myne! As jy deur die water gaan, is Ek by jou; en deur die riviere — hulle sal jou nie oorstroom nie; as jy deur vuur gaan, sal jy jou nie skroei nie, en die vlam sal jou nie brand nie."
       },
       "en": {
-       "ref": "Isaiah 43:1",
-       "text": "Now this is what the LORD says— He who created you, O Jacob, and He who formed you, O Israel: “Do not fear, for I have redeemed you; I have called you by your name; you are Mine!"
+       "ref": "Isaiah 43:1–2",
+       "text": "Now this is what the LORD says— He who created you, O Jacob, and He who formed you, O Israel: “Do not fear, for I have redeemed you; I have called you by your name; you are Mine! When you pass through the waters, I will be with you; and when you go through the rivers, they will not overwhelm you. When you walk through the fire, you will not be scorched; the flames will not set you ablaze."
+      },
+      "loc": {
+       "book": "isa",
+       "ch": 43,
+       "vs": 1,
+       "vsEnd": 2,
+       "afCh": 43,
+       "afVs": 1,
+       "afVsEnd": 2
       }
      },
      "reflect": {
@@ -235,12 +301,21 @@
        "en": "My hope comes from Him"
       },
       "af": {
-       "ref": "Psalms 62:5",
-       "text": "Wees net maar stil tot God, my siel, want van Hom is my verwagting!"
+       "ref": "Psalms 62:6–7",
+       "text": "Wees net maar stil tot God, my siel, want van Hom is my verwagting! Sekerlik, Hy is my rots en my heil, my rotsvesting; ek sal nie wankel nie."
       },
       "en": {
-       "ref": "Psalms 62:5",
-       "text": "Rest in God alone, O my soul, for my hope comes from Him."
+       "ref": "Psalms 62:5–6",
+       "text": "Rest in God alone, O my soul, for my hope comes from Him. He alone is my rock and my salvation; He is my fortress; I will not be shaken."
+      },
+      "loc": {
+       "book": "psa",
+       "ch": 62,
+       "vs": 5,
+       "vsEnd": 6,
+       "afCh": 62,
+       "afVs": 6,
+       "afVsEnd": 7
       }
      },
      "reflect": {
@@ -290,12 +365,21 @@
        "en": "Near the crushed in spirit"
       },
       "af": {
-       "ref": "Psalms 34:18",
-       "text": "Die HERE is naby die wat gebroke is van hart, en Hy verlos die wat verslae is van gees."
+       "ref": "Psalms 34:18–19",
+       "text": "Sade. Hulle roep, en die HERE hoor, en Hy red hulle uit al hul benoudhede. Kof. Die HERE is naby die wat gebroke is van hart, en Hy verlos die wat verslae is van gees."
       },
       "en": {
-       "ref": "Psalms 34:18",
-       "text": "The LORD is near to the brokenhearted; He saves the contrite in spirit."
+       "ref": "Psalms 34:17–18",
+       "text": "The righteous cry out, and the LORD hears; He delivers them from all their troubles. The LORD is near to the brokenhearted; He saves the contrite in spirit."
+      },
+      "loc": {
+       "book": "psa",
+       "ch": 34,
+       "vs": 17,
+       "vsEnd": 18,
+       "afCh": 34,
+       "afVs": 18,
+       "afVsEnd": 19
       }
      },
      "reflect": {
@@ -324,12 +408,21 @@
        "en": "Trust right inside fear"
       },
       "af": {
-       "ref": "Psalms 56:3",
-       "text": "Die dag as ek vrees, sal ék op U vertrou."
+       "ref": "Psalms 56:4–5",
+       "text": "Die dag as ek vrees, sal ék op U vertrou. Deur God sal ek sy woord prys; ek vertrou op God, ek vrees nie; wat kan vlees my doen?"
       },
       "en": {
-       "ref": "Psalms 56:3",
-       "text": "When I am afraid, I put my trust in You."
+       "ref": "Psalms 56:3–4",
+       "text": "When I am afraid, I put my trust in You. In God, whose word I praise— in God I trust. I will not be afraid. What can man do to me?"
+      },
+      "loc": {
+       "book": "psa",
+       "ch": 56,
+       "vs": 3,
+       "vsEnd": 4,
+       "afCh": 56,
+       "afVs": 4,
+       "afVsEnd": 5
       }
      },
      "reflect": {
@@ -359,11 +452,20 @@
       },
       "af": {
        "ref": "Psalms 91:4",
-       "text": "Hy sal jou dek met sy vlerke, en onder sy vleuels sal jy skuil; sy trou is ’n skild en pantser."
+       "text": "Hy sal jou dek met sy vlerke, en onder sy vleuels sal jy skuil; sy trou is 'n skild en pantser."
       },
       "en": {
        "ref": "Psalms 91:4",
        "text": "He will cover you with His feathers; under His wings you will find refuge; His faithfulness is a shield and rampart."
+      },
+      "loc": {
+       "book": "psa",
+       "ch": 91,
+       "vs": 4,
+       "vsEnd": null,
+       "afCh": 91,
+       "afVs": 4,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -392,12 +494,21 @@
        "en": "Guarded in coming and going"
       },
       "af": {
-       "ref": "Psalms 121:7",
-       "text": "Die HERE sal jou bewaar vir elke onheil; jou siel sal Hy bewaar."
+       "ref": "Psalms 121:7–8",
+       "text": "Die HERE sal jou bewaar vir elke onheil; jou siel sal Hy bewaar. Die HERE sal jou uitgang en jou ingang bewaar, van nou af tot in ewigheid."
       },
       "en": {
-       "ref": "Psalms 121:7",
-       "text": "The LORD will guard you from all evil; He will preserve your soul."
+       "ref": "Psalms 121:7–8",
+       "text": "The LORD will guard you from all evil; He will preserve your soul. The LORD will watch over your coming and going, both now and forevermore."
+      },
+      "loc": {
+       "book": "psa",
+       "ch": 121,
+       "vs": 7,
+       "vsEnd": 8,
+       "afCh": 121,
+       "afVs": 7,
+       "afVsEnd": 8
       }
      },
      "reflect": {
@@ -432,6 +543,15 @@
       "en": {
        "ref": "Psalms 147:3",
        "text": "He heals the brokenhearted and binds up their wounds."
+      },
+      "loc": {
+       "book": "psa",
+       "ch": 147,
+       "vs": 3,
+       "vsEnd": null,
+       "afCh": 147,
+       "afVs": 3,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -466,6 +586,15 @@
       "en": {
        "ref": "Romans 12:19",
        "text": "Do not avenge yourselves, beloved, but leave room for God’s wrath. For it is written: “Vengeance is Mine; I will repay, says the Lord.”"
+      },
+      "loc": {
+       "book": "rom",
+       "ch": 12,
+       "vs": 19,
+       "vsEnd": null,
+       "afCh": 12,
+       "afVs": 19,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -500,6 +629,15 @@
       "en": {
        "ref": "2 Thessalonians 3:3",
        "text": "But the Lord is faithful, and He will strengthen you and guard you from the evil one."
+      },
+      "loc": {
+       "book": "2th",
+       "ch": 3,
+       "vs": 3,
+       "vsEnd": null,
+       "afCh": 3,
+       "afVs": 3,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -549,12 +687,21 @@
        "en": "More than food and clothes"
       },
       "af": {
-       "ref": "Matteus 6:25",
-       "text": "Daarom sê Ek vir julle: Moenie julle kwel oor jul lewe—wat julle sal eet en wat julle sal drink nie; of oor jul liggaam—wat julle sal aantrek nie. Is die lewe nie meer as die voedsel en die liggaam as die klere nie?"
+       "ref": "Matteus 6:25–26",
+       "text": "Daarom sê Ek vir julle: Moenie julle kwel oor jul lewe — wat julle sal eet en wat julle sal drink nie; of oor jul liggaam — wat julle sal aantrek nie. Is die lewe nie meer as die voedsel en die liggaam as die klere nie? Kyk na die voëls van die hemel; hulle saai nie en hulle maai nie en hulle bring nie bymekaar in skure nie, en tog voed julle hemelse Vader hulle. Is julle nie baie meer werd as hulle nie?"
       },
       "en": {
-       "ref": "Matthew 6:25",
-       "text": "Therefore I tell you, do not worry about your life, what you will eat or drink; or about your body, what you will wear. Is not life more than food, and the body more than clothes?"
+       "ref": "Matthew 6:25–26",
+       "text": "Therefore I tell you, do not worry about your life, what you will eat or drink; or about your body, what you will wear. Is not life more than food, and the body more than clothes? Look at the birds of the air: They do not sow or reap or gather into barns—and yet your heavenly Father feeds them. Are you not much more valuable than they?"
+      },
+      "loc": {
+       "book": "mat",
+       "ch": 6,
+       "vs": 25,
+       "vsEnd": 26,
+       "afCh": 6,
+       "afVs": 25,
+       "afVsEnd": 26
       }
      },
      "reflect": {
@@ -584,11 +731,20 @@
       },
       "af": {
        "ref": "Spreuke 22:7",
-       "text": "Die ryke heers oor die armes, en hy wat leen, is ’n slaaf van die man wat uitleen."
+       "text": "Die ryke heers oor die armes, en hy wat leen, is 'n slaaf van die man wat uitleen."
       },
       "en": {
        "ref": "Proverbs 22:7",
        "text": "The rich rule over the poor, and the borrower is slave to the lender."
+      },
+      "loc": {
+       "book": "pro",
+       "ch": 22,
+       "vs": 7,
+       "vsEnd": null,
+       "afCh": 22,
+       "afVs": 7,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -618,11 +774,20 @@
       },
       "af": {
        "ref": "1 Timoteus 5:8",
-       "text": "Maar iemand wat vir sy eie mense, en veral sy huisgenote, nie sorg nie, het die geloof verloën en is slegter as ’n ongelowige."
+       "text": "Maar iemand wat vir sy eie mense, en veral sy huisgenote, nie sorg nie, het die geloof verloën en is slegter as 'n ongelowige."
       },
       "en": {
        "ref": "1 Timothy 5:8",
        "text": "If anyone does not provide for his own, and especially his own household, he has denied the faith and is worse than an unbeliever."
+      },
+      "loc": {
+       "book": "1ti",
+       "ch": 5,
+       "vs": 8,
+       "vsEnd": null,
+       "afCh": 5,
+       "afVs": 8,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -657,6 +822,15 @@
       "en": {
        "ref": "Hebrews 13:5",
        "text": "Keep your lives free from the love of money and be content with what you have, for God has said: “Never will I leave you, never will I forsake you.”"
+      },
+      "loc": {
+       "book": "heb",
+       "ch": 13,
+       "vs": 5,
+       "vsEnd": null,
+       "afCh": 13,
+       "afVs": 5,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -686,11 +860,20 @@
       },
       "af": {
        "ref": "Jesaja 43:2",
-       "text": "As jy deur die water gaan, is Ek by jou; en deur die riviere—hulle sal jou nie oorstroom nie; as jy deur vuur gaan, sal jy jou nie skroei nie, en die vlam sal jou nie brand nie."
+       "text": "As jy deur die water gaan, is Ek by jou; en deur die riviere — hulle sal jou nie oorstroom nie; as jy deur vuur gaan, sal jy jou nie skroei nie, en die vlam sal jou nie brand nie."
       },
       "en": {
        "ref": "Isaiah 43:2",
        "text": "When you pass through the waters, I will be with you; and when you go through the rivers, they will not overwhelm you. When you walk through the fire, you will not be scorched; the flames will not set you ablaze."
+      },
+      "loc": {
+       "book": "isa",
+       "ch": 43,
+       "vs": 2,
+       "vsEnd": null,
+       "afCh": 43,
+       "afVs": 2,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -725,6 +908,15 @@
       "en": {
        "ref": "Proverbs 10:9",
        "text": "He who walks in integrity walks securely, but he who perverts his ways will be found out."
+      },
+      "loc": {
+       "book": "pro",
+       "ch": 10,
+       "vs": 9,
+       "vsEnd": null,
+       "afCh": 10,
+       "afVs": 9,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -759,6 +951,15 @@
       "en": {
        "ref": "Philippians 4:19",
        "text": "And my God will supply all your needs according to His glorious riches in Christ Jesus."
+      },
+      "loc": {
+       "book": "php",
+       "ch": 4,
+       "vs": 19,
+       "vsEnd": null,
+       "afCh": 4,
+       "afVs": 19,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -808,12 +1009,21 @@
        "en": "Even across the furthest sea"
       },
       "af": {
-       "ref": "Psalms 139:10",
-       "text": "Ook daar sou u hand my lei en u regterhand my vashou."
+       "ref": "Psalms 139:9–10",
+       "text": "Neem ek die vleuels van die dageraad, gaan ek by die uiteinde van die see woon, ook daar sou u hand my lei en u regterhand my vashou."
       },
       "en": {
-       "ref": "Psalms 139:10",
-       "text": "even there Your hand will guide me; Your right hand will hold me fast."
+       "ref": "Psalms 139:9–10",
+       "text": "If I rise on the wings of the dawn, if I settle by the farthest sea, even there Your hand will guide me; Your right hand will hold me fast."
+      },
+      "loc": {
+       "book": "psa",
+       "ch": 139,
+       "vs": 9,
+       "vsEnd": 10,
+       "afCh": 139,
+       "afVs": 9,
+       "afVsEnd": 10
       }
      },
      "reflect": {
@@ -848,6 +1058,15 @@
       "en": {
        "ref": "Matthew 5:4",
        "text": "Blessed are those who mourn, for they will be comforted."
+      },
+      "loc": {
+       "book": "mat",
+       "ch": 5,
+       "vs": 4,
+       "vsEnd": null,
+       "afCh": 5,
+       "afVs": 4,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -882,6 +1101,15 @@
       "en": {
        "ref": "Psalms 139:7",
        "text": "Where can I go to escape Your Spirit? Where can I flee from Your presence?"
+      },
+      "loc": {
+       "book": "psa",
+       "ch": 139,
+       "vs": 7,
+       "vsEnd": null,
+       "afCh": 139,
+       "afVs": 7,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -910,12 +1138,21 @@
        "en": "No distance can separate"
       },
       "af": {
-       "ref": "Romeine 8:38",
-       "text": "Want ek is versekerd dat geen dood of lewe of engele of owerhede of magte of teenwoordige of toekomende dinge"
+       "ref": "Romeine 8:38–39",
+       "text": "Want ek is versekerd dat geen dood of lewe of engele of owerhede of magte of teenwoordige of toekomende dinge of hoogte of diepte of enige ander skepsel ons sal kan skei van die liefde van God wat daar in Christus Jesus, onse Here, is nie."
       },
       "en": {
-       "ref": "Romans 8:38",
-       "text": "For I am convinced that neither death nor life, neither angels nor principalities, neither the present nor the future, nor any powers,"
+       "ref": "Romans 8:38–39",
+       "text": "For I am convinced that neither death nor life, neither angels nor principalities, neither the present nor the future, nor any powers, neither height nor depth, nor anything else in all creation, will be able to separate us from the love of God that is in Christ Jesus our Lord."
+      },
+      "loc": {
+       "book": "rom",
+       "ch": 8,
+       "vs": 38,
+       "vsEnd": 39,
+       "afCh": 8,
+       "afVs": 38,
+       "afVsEnd": 39
       }
      },
      "reflect": {
@@ -945,11 +1182,20 @@
       },
       "af": {
        "ref": "Jeremia 29:11",
-       "text": "Want Ék weet watter gedagtes Ek aangaande julle koester, spreek die HERE, gedagtes van vrede en nie van onheil nie, om julle ’n hoopvolle toekoms te gee."
+       "text": "Want Ék weet watter gedagtes Ek aangaande julle koester, spreek die HERE, gedagtes van vrede en nie van onheil nie, om julle 'n hoopvolle toekoms te gee."
       },
       "en": {
        "ref": "Jeremiah 29:11",
        "text": "For I know the plans I have for you, declares the LORD, plans to prosper you and not to harm you, to give you a future and a hope."
+      },
+      "loc": {
+       "book": "jer",
+       "ch": 29,
+       "vs": 11,
+       "vsEnd": null,
+       "afCh": 29,
+       "afVs": 11,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -979,11 +1225,20 @@
       },
       "af": {
        "ref": "Jesaja 46:4",
-       "text": "En tot die ouderdom toe is Ék dieselfde, ja, tot die grysheid toe sal Ek julle dra; Ék het dit gedoen, en Ék sal julle opneem, en Ék sal dra en red."
+       "text": "en tot die ouderdom toe is Ék dieselfde, ja, tot die grysheid toe sal Ek julle dra; Ék het dit gedoen, en Ék sal julle opneem, en Ék sal dra en red."
       },
       "en": {
        "ref": "Isaiah 46:4",
        "text": "Even to your old age, I will be the same, and I will bear you up when you turn gray. I have made you, and I will carry you; I will sustain you and deliver you."
+      },
+      "loc": {
+       "book": "isa",
+       "ch": 46,
+       "vs": 4,
+       "vsEnd": null,
+       "afCh": 46,
+       "afVs": 4,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -1018,6 +1273,15 @@
       "en": {
        "ref": "Revelation 21:4",
        "text": "‘He will wipe away every tear from their eyes,’ and there will be no more death or mourning or crying or pain, for the former things have passed away.”"
+      },
+      "loc": {
+       "book": "rev",
+       "ch": 21,
+       "vs": 4,
+       "vsEnd": null,
+       "afCh": 21,
+       "afVs": 4,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -1073,6 +1337,15 @@
       "en": {
        "ref": "Galatians 6:9",
        "text": "Let us not grow weary in well-doing, for in due time we will reap a harvest if we do not give up."
+      },
+      "loc": {
+       "book": "gal",
+       "ch": 6,
+       "vs": 9,
+       "vsEnd": null,
+       "afCh": 6,
+       "afVs": 9,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -1101,12 +1374,21 @@
        "en": "Darkness cannot overcome it"
       },
       "af": {
-       "ref": "Johannes 1:5",
-       "text": "En die lig skyn in die duisternis, en die duisternis het dit nie oorweldig nie."
+       "ref": "Johannes 1:4–5",
+       "text": "In Hom was lewe, en die lewe was die lig van die mense. En die lig skyn in die duisternis, en die duisternis het dit nie oorweldig nie."
       },
       "en": {
-       "ref": "John 1:5",
-       "text": "The Light shines in the darkness, and the darkness has not overcome it."
+       "ref": "John 1:4–5",
+       "text": "In Him was life, and that life was the light of men. The Light shines in the darkness, and the darkness has not overcome it."
+      },
+      "loc": {
+       "book": "jhn",
+       "ch": 1,
+       "vs": 4,
+       "vsEnd": 5,
+       "afCh": 1,
+       "afVs": 4,
+       "afVsEnd": 5
       }
      },
      "reflect": {
@@ -1141,6 +1423,15 @@
       "en": {
        "ref": "Micah 6:8",
        "text": "He has shown you, O man, what is good. And what does the LORD require of you but to act justly, to love mercy, and to walk humbly with your God?"
+      },
+      "loc": {
+       "book": "mic",
+       "ch": 6,
+       "vs": 8,
+       "vsEnd": null,
+       "afCh": 6,
+       "afVs": 8,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -1169,12 +1460,21 @@
        "en": "He Himself is our peace"
       },
       "af": {
-       "ref": "Effesiërs 2:14",
-       "text": "Want Hy is ons vrede, Hy wat albei een gemaak en die middelmuur van skeiding afgebreek het"
+       "ref": "Effesiërs 2:14–16",
+       "text": "Want Hy is ons vrede, Hy wat albei een gemaak en die middelmuur van skeiding afgebreek het deurdat Hy in sy vlees die vyandskap tot niet gemaak het, naamlik die wet van gebooie wat in insettinge bestaan; sodat Hy, deur vrede te maak, die twee in Homself tot een nuwe mens kon skep en albei in een liggaam met God kon versoen deur die kruis, nadat Hy daaraan die vyandskap doodgemaak het."
       },
       "en": {
-       "ref": "Ephesians 2:14",
-       "text": "For He Himself is our peace, who has made the two one and has torn down the dividing wall of hostility"
+       "ref": "Ephesians 2:14–16",
+       "text": "For He Himself is our peace, who has made the two one and has torn down the dividing wall of hostility by abolishing in His flesh the law of commandments and decrees. He did this to create in Himself one new man out of the two, thus making peace and reconciling both of them to God in one body through the cross, by which He extinguished their hostility."
+      },
+      "loc": {
+       "book": "eph",
+       "ch": 2,
+       "vs": 14,
+       "vsEnd": 16,
+       "afCh": 2,
+       "afVs": 14,
+       "afVsEnd": 16
       }
      },
      "reflect": {
@@ -1209,6 +1509,15 @@
       "en": {
        "ref": "Romans 12:21",
        "text": "Do not be overcome by evil, but overcome evil with good."
+      },
+      "loc": {
+       "book": "rom",
+       "ch": 12,
+       "vs": 21,
+       "vsEnd": null,
+       "afCh": 12,
+       "afVs": 21,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -1238,11 +1547,20 @@
       },
       "af": {
        "ref": "Amos 5:24",
-       "text": "Maar laat die reg aanrol soos watergolwe, en geregtigheid soos ’n standhoudende stroom."
+       "text": "Maar laat die reg aanrol soos watergolwe, en geregtigheid soos 'n standhoudende stroom."
       },
       "en": {
        "ref": "Amos 5:24",
        "text": "But let justice roll on like a river, and righteousness like an ever-flowing stream."
+      },
+      "loc": {
+       "book": "amo",
+       "ch": 5,
+       "vs": 24,
+       "vsEnd": null,
+       "afCh": 5,
+       "afVs": 24,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -1277,6 +1595,15 @@
       "en": {
        "ref": "Romans 15:13",
        "text": "Now may the God of hope fill you with all joy and peace as you believe in Him, so that you may overflow with hope by the power of the Holy Spirit."
+      },
+      "loc": {
+       "book": "rom",
+       "ch": 15,
+       "vs": 13,
+       "vsEnd": null,
+       "afCh": 15,
+       "afVs": 13,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -1332,6 +1659,15 @@
       "en": {
        "ref": "1 Samuel 30:6",
        "text": "And David was greatly distressed because the people spoke of stoning him, because the soul of every man grieved for his sons and daughters. But David found strength in the LORD his God."
+      },
+      "loc": {
+       "book": "1sa",
+       "ch": 30,
+       "vs": 6,
+       "vsEnd": null,
+       "afCh": 30,
+       "afVs": 6,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -1366,6 +1702,15 @@
       "en": {
        "ref": "2 Corinthians 12:9",
        "text": "But He said to me, “My grace is sufficient for you, for My power is perfected in weakness.” Therefore I will boast all the more gladly in my weaknesses, so that the power of Christ may rest on me."
+      },
+      "loc": {
+       "book": "2co",
+       "ch": 12,
+       "vs": 9,
+       "vsEnd": null,
+       "afCh": 12,
+       "afVs": 9,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -1400,6 +1745,15 @@
       "en": {
        "ref": "Galatians 6:2",
        "text": "Carry one another’s burdens, and in this way you will fulfill the law of Christ."
+      },
+      "loc": {
+       "book": "gal",
+       "ch": 6,
+       "vs": 2,
+       "vsEnd": null,
+       "afCh": 6,
+       "afVs": 2,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -1428,12 +1782,21 @@
        "en": "Slow to anger"
       },
       "af": {
-       "ref": "Jakobus 1:19",
-       "text": "So dan, my geliefde broeders, elke mens moet gou wees om te hoor, stadig om te praat, stadig om toornig te word."
+       "ref": "Jakobus 1:19–20",
+       "text": "So dan, my geliefde broeders, elke mens moet gou wees om te hoor, stadig om te praat, stadig om toornig te word. Want die toorn van 'n man bewerk nie die geregtigheid voor God nie."
       },
       "en": {
-       "ref": "James 1:19",
-       "text": "My beloved brothers, understand this: Everyone should be quick to listen, slow to speak, and slow to anger,"
+       "ref": "James 1:19–20",
+       "text": "My beloved brothers, understand this: Everyone should be quick to listen, slow to speak, and slow to anger, for man’s anger does not bring about the righteousness that God desires."
+      },
+      "loc": {
+       "book": "jas",
+       "ch": 1,
+       "vs": 19,
+       "vsEnd": 20,
+       "afCh": 1,
+       "afVs": 19,
+       "afVsEnd": 20
       }
      },
      "reflect": {
@@ -1462,12 +1825,21 @@
        "en": "Think on what is pure"
       },
       "af": {
-       "ref": "Filippense 4:8",
-       "text": "Verder, broeders, alles wat waar is, alles wat eerbaar is, alles wat regverdig is, alles wat rein is, alles wat lieflik is, alles wat loflik is—watter deug en watter lof daar ook mag wees, bedink dit."
+       "ref": "Filippense 4:8–9",
+       "text": "Verder, broeders, alles wat waar is, alles wat eerbaar is, alles wat regverdig is, alles wat rein is, alles wat lieflik is, alles wat loflik is — watter deug en watter lof daar ook mag wees, bedink dit. En wat julle geleer en ontvang en gehoor en in my gesien het, doen dit, en die God van vrede sal met julle wees."
       },
       "en": {
-       "ref": "Philippians 4:8",
-       "text": "Finally, brothers, whatever is true, whatever is honorable, whatever is right, whatever is pure, whatever is lovely, whatever is admirable—if anything is excellent or praiseworthy—think on these things."
+       "ref": "Philippians 4:8–9",
+       "text": "Finally, brothers, whatever is true, whatever is honorable, whatever is right, whatever is pure, whatever is lovely, whatever is admirable—if anything is excellent or praiseworthy—think on these things. Whatever you have learned or received or heard from me, or seen in me, put it into practice. And the God of peace will be with you."
+      },
+      "loc": {
+       "book": "php",
+       "ch": 4,
+       "vs": 8,
+       "vsEnd": 9,
+       "afCh": 4,
+       "afVs": 8,
+       "afVsEnd": 9
       }
      },
      "reflect": {
@@ -1497,11 +1869,20 @@
       },
       "af": {
        "ref": "1 Petrus 3:7",
-       "text": "Net so moet julle, manne, verstandig met hulle saamlewe en aan die vroulike geslag, as die swakkere, eer bewys, omdat julle ook mede-erfgename van die genade van die lewe is—sodat julle gebede nie verhinder mag word nie."
+       "text": "Net so moet julle, manne, verstandig met hulle saamlewe en aan die vroulike geslag, as die swakkere, eer bewys, omdat julle ook mede-erfgename van die genade van die lewe is — sodat julle gebede nie verhinder mag word nie."
       },
       "en": {
        "ref": "1 Peter 3:7",
        "text": "Husbands, in the same way, treat your wives with consideration as a delicate vessel, and with honor as fellow heirs of the gracious gift of life, so that your prayers will not be hindered."
+      },
+      "loc": {
+       "book": "1pe",
+       "ch": 3,
+       "vs": 7,
+       "vsEnd": null,
+       "afCh": 3,
+       "afVs": 7,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -1530,12 +1911,21 @@
        "en": "Get up and eat"
       },
       "af": {
-       "ref": "1 Konings 19:5",
-       "text": "Daarop gaan hy lê en raak onder ’n besembos aan die slaap; en kyk, daar raak ’n engel hom aan en sê vir hom: Staan op, eet!"
+       "ref": "1 Konings 19:5–6",
+       "text": "Daarop gaan hy lê en raak onder 'n besembos aan die slaap; en kyk, daar raak 'n engel hom aan en sê vir hom: Staan op, eet! Toe hy opkyk, was daar aan sy koppenent 'n broodkoek, op warm klippe gebak, en 'n kruik water. En hy het geëet en gedrink en weer gaan lê."
       },
       "en": {
-       "ref": "1 Kings 19:5",
-       "text": "Then he lay down under the broom tree and fell asleep. Suddenly an angel touched him and said, “Get up and eat.”"
+       "ref": "1 Kings 19:5–6",
+       "text": "Then he lay down under the broom tree and fell asleep. Suddenly an angel touched him and said, “Get up and eat.” And he looked around, and there by his head was a cake of bread baked over hot coals, and a jar of water. So he ate and drank and lay down again."
+      },
+      "loc": {
+       "book": "1ki",
+       "ch": 19,
+       "vs": 5,
+       "vsEnd": 6,
+       "afCh": 19,
+       "afVs": 5,
+       "afVsEnd": 6
       }
      },
      "reflect": {
@@ -1585,12 +1975,21 @@
        "en": "Quick to listen"
       },
       "af": {
-       "ref": "Jakobus 1:19",
-       "text": "So dan, my geliefde broeders, elke mens moet gou wees om te hoor, stadig om te praat, stadig om toornig te word."
+       "ref": "Jakobus 1:19–20",
+       "text": "So dan, my geliefde broeders, elke mens moet gou wees om te hoor, stadig om te praat, stadig om toornig te word. Want die toorn van 'n man bewerk nie die geregtigheid voor God nie."
       },
       "en": {
-       "ref": "James 1:19",
-       "text": "My beloved brothers, understand this: Everyone should be quick to listen, slow to speak, and slow to anger,"
+       "ref": "James 1:19–20",
+       "text": "My beloved brothers, understand this: Everyone should be quick to listen, slow to speak, and slow to anger, for man’s anger does not bring about the righteousness that God desires."
+      },
+      "loc": {
+       "book": "jas",
+       "ch": 1,
+       "vs": 19,
+       "vsEnd": 20,
+       "afCh": 1,
+       "afVs": 19,
+       "afVsEnd": 20
       }
      },
      "reflect": {
@@ -1625,6 +2024,15 @@
       "en": {
        "ref": "Proverbs 12:18",
        "text": "Speaking rashly is like a piercing sword, but the tongue of the wise brings healing."
+      },
+      "loc": {
+       "book": "pro",
+       "ch": 12,
+       "vs": 18,
+       "vsEnd": null,
+       "afCh": 12,
+       "afVs": 18,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -1653,12 +2061,21 @@
        "en": "Do not keep anger overnight"
       },
       "af": {
-       "ref": "Effesiërs 4:26",
-       "text": "Word toornig en moenie sondig nie; laat die son nie ondergaan oor julle toorn nie;"
+       "ref": "Effesiërs 4:26–27",
+       "text": "Word toornig en moenie sondig nie; laat die son nie ondergaan oor julle toorn nie; en gee aan die duiwel geen plek nie."
       },
       "en": {
-       "ref": "Ephesians 4:26",
-       "text": "“Be angry, yet do not sin.” Do not let the sun set upon your anger,"
+       "ref": "Ephesians 4:26–27",
+       "text": "“Be angry, yet do not sin.” Do not let the sun set upon your anger, and do not give the devil a foothold."
+      },
+      "loc": {
+       "book": "eph",
+       "ch": 4,
+       "vs": 26,
+       "vsEnd": 27,
+       "afCh": 4,
+       "afVs": 26,
+       "afVsEnd": 27
       }
      },
      "reflect": {
@@ -1693,6 +2110,15 @@
       "en": {
        "ref": "Ephesians 4:32",
        "text": "Be kind and tenderhearted to one another, forgiving each other just as in Christ God forgave you."
+      },
+      "loc": {
+       "book": "eph",
+       "ch": 4,
+       "vs": 32,
+       "vsEnd": null,
+       "afCh": 4,
+       "afVs": 32,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -1721,12 +2147,21 @@
        "en": "Father to the fatherless"
       },
       "af": {
-       "ref": "Psalms 68:5",
-       "text": "’n Vader van die wese en ’n regter van die weduwees is God in sy heilige woning."
+       "ref": "Psalms 68:6–7",
+       "text": "'n Vader van die wese en 'n regter van die weduwees is God in sy heilige woning. God laat die eensames woon in 'n huisgesin, Hy lei die gevangenes uit in voorspoed; maar die wederstrewiges woon in 'n dor land."
       },
       "en": {
-       "ref": "Psalms 68:5",
-       "text": "A father of the fatherless, and a defender of the widows, is God in His holy habitation."
+       "ref": "Psalms 68:5–6",
+       "text": "A father of the fatherless, and a defender of the widows, is God in His holy habitation. God settles the lonely in families; He leads the prisoners out to prosperity, but the rebellious dwell in a sun-scorched land."
+      },
+      "loc": {
+       "book": "psa",
+       "ch": 68,
+       "vs": 5,
+       "vsEnd": 6,
+       "afCh": 68,
+       "afVs": 6,
+       "afVsEnd": 7
       }
      },
      "reflect": {
@@ -1755,12 +2190,21 @@
        "en": "What love looks like"
       },
       "af": {
-       "ref": "1 Korintiërs 13:4",
-       "text": "Die liefde is lankmoedig en vriendelik; die liefde is nie jaloers nie; die liefde praat nie groot nie, is nie opgeblase nie,"
+       "ref": "1 Korintiërs 13:4–7",
+       "text": "Die liefde is lankmoedig en vriendelik; die liefde is nie jaloers nie; die liefde praat nie groot nie, is nie opgeblase nie, handel nie onwelvoeglik nie, soek nie sy eie belang nie, word nie verbitterd nie, reken die kwaad nie toe nie, is nie bly oor die ongeregtigheid nie, maar is bly saam met die waarheid. Dit bedek alles, glo alles, hoop alles, verdra alles."
       },
       "en": {
-       "ref": "1 Corinthians 13:4",
-       "text": "Love is patient, love is kind. It does not envy, it does not boast, it is not proud."
+       "ref": "1 Corinthians 13:4–7",
+       "text": "Love is patient, love is kind. It does not envy, it does not boast, it is not proud. It is not rude, it is not self-seeking, it is not easily angered, it keeps no account of wrongs. Love takes no pleasure in evil, but rejoices in the truth. It bears all things, believes all things, hopes all things, endures all things."
+      },
+      "loc": {
+       "book": "1co",
+       "ch": 13,
+       "vs": 4,
+       "vsEnd": 7,
+       "afCh": 13,
+       "afVs": 4,
+       "afVsEnd": 7
       }
      },
      "reflect": {
@@ -1795,6 +2239,15 @@
       "en": {
        "ref": "Colossians 3:17",
        "text": "And whatever you do, in word or deed, do it all in the name of the Lord Jesus, giving thanks to God the Father through Him."
+      },
+      "loc": {
+       "book": "col",
+       "ch": 3,
+       "vs": 17,
+       "vsEnd": null,
+       "afCh": 3,
+       "afVs": 17,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -1844,12 +2297,21 @@
        "en": "Honest lament before God"
       },
       "af": {
-       "ref": "Psalms 13:1",
-       "text": "Hoe lank, HERE, sal U my altyddeur vergeet?"
+       "ref": "Psalms 13:2–3",
+       "text": "Hoe lank, HERE, sal U my altyddeur vergeet? Hoe lank sal U vir my u aangesig verberg? Hoe lank sal ek planne beraam in my siel, met kommer in my hart oordag? Hoe lank sal my vyand hom oor my verhef?"
       },
       "en": {
-       "ref": "Psalms 13:1",
-       "text": "For the choirmaster. A Psalm of David. How long, O LORD? Will You forget me forever? How long will You hide Your face from me?"
+       "ref": "Psalms 13:1–2",
+       "text": "For the choirmaster. A Psalm of David. How long, O LORD? Will You forget me forever? How long will You hide Your face from me? How long must I wrestle in my soul, with sorrow in my heart each day? How long will my enemy dominate me?"
+      },
+      "loc": {
+       "book": "psa",
+       "ch": 13,
+       "vs": 1,
+       "vsEnd": 2,
+       "afCh": 13,
+       "afVs": 2,
+       "afVsEnd": 3
       }
      },
      "reflect": {
@@ -1879,11 +2341,20 @@
       },
       "af": {
        "ref": "Hebreërs 4:15",
-       "text": "Want ons het nie ’n hoëpriester wat nie met ons swakhede medelye kan hê nie, maar een wat in alle opsigte versoek is net soos ons, maar sonder sonde."
+       "text": "Want ons het nie 'n hoëpriester wat nie met ons swakhede medelye kan hê nie, maar een wat in alle opsigte versoek is net soos ons, maar sonder sonde."
       },
       "en": {
        "ref": "Hebrews 4:15",
        "text": "For we do not have a high priest who is unable to sympathize with our weaknesses, but we have one who was tempted in every way that we are, yet was without sin."
+      },
+      "loc": {
+       "book": "heb",
+       "ch": 4,
+       "vs": 15,
+       "vsEnd": null,
+       "afCh": 4,
+       "afVs": 15,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -1918,6 +2389,15 @@
       "en": {
        "ref": "John 10:11",
        "text": "I am the good shepherd. The good shepherd lays down His life for the sheep."
+      },
+      "loc": {
+       "book": "jhn",
+       "ch": 10,
+       "vs": 11,
+       "vsEnd": null,
+       "afCh": 10,
+       "afVs": 11,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -1952,6 +2432,15 @@
       "en": {
        "ref": "Mark 9:24",
        "text": "Immediately the boy’s father cried out, “I do believe; help my unbelief!”"
+      },
+      "loc": {
+       "book": "mrk",
+       "ch": 9,
+       "vs": 24,
+       "vsEnd": null,
+       "afCh": 9,
+       "afVs": 24,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -1986,6 +2475,15 @@
       "en": {
        "ref": "Habakkuk 2:3",
        "text": "For the vision awaits an appointed time; it testifies of the end and does not lie. Though it lingers, wait for it, since it will surely come and will not delay."
+      },
+      "loc": {
+       "book": "hab",
+       "ch": 2,
+       "vs": 3,
+       "vsEnd": null,
+       "afCh": 2,
+       "afVs": 3,
+       "afVsEnd": null
       }
      },
      "reflect": {
@@ -2014,12 +2512,21 @@
        "en": "New every morning"
       },
       "af": {
-       "ref": "Klaagliedere 3:23",
-       "text": "Hulle is elke môre nuut; u trou is groot."
+       "ref": "Klaagliedere 3:22–23",
+       "text": "Get. dit is die goedertierenhede van die HERE dat ons nie omgekom het nie, want sy barmhartighede het geen einde nie; hulle is elke môre nuut; u trou is groot."
       },
       "en": {
-       "ref": "Lamentations 3:23",
-       "text": "They are new every morning; great is Your faithfulness!"
+       "ref": "Lamentations 3:22–23",
+       "text": "Because of the loving devotion of the LORD we are not consumed, for His mercies never fail. They are new every morning; great is Your faithfulness!"
+      },
+      "loc": {
+       "book": "lam",
+       "ch": 3,
+       "vs": 22,
+       "vsEnd": 23,
+       "afCh": 3,
+       "afVs": 22,
+       "afVsEnd": 23
       }
      },
      "reflect": {
@@ -2048,12 +2555,21 @@
        "en": "Able to keep you standing"
       },
       "af": {
-       "ref": "Judas 1:24",
-       "text": "Aan Hom nou wat magtig is om julle van struikeling te bewaar en julle sonder gebrek voor sy heerlikheid te stel met gejuig,"
+       "ref": "Judas 1:24–25",
+       "text": "Aan Hom nou wat magtig is om julle van struikeling te bewaar en julle sonder gebrek voor sy heerlikheid te stel met gejuig, aan die alleenwyse God, ons Verlosser, kom toe heerlikheid en majesteit, krag en mag, nou en tot in alle ewigheid! Amen."
       },
       "en": {
-       "ref": "Jude 1:24",
-       "text": "Now to Him who is able to keep you from stumbling and to present you unblemished in His glorious presence, with great joy—"
+       "ref": "Jude 1:24–25",
+       "text": "Now to Him who is able to keep you from stumbling and to present you unblemished in His glorious presence, with great joy— to the only God our Savior be glory, majesty, dominion, and authority through Jesus Christ our Lord before all time, and now, and for all eternity. Amen."
+      },
+      "loc": {
+       "book": "jud",
+       "ch": 1,
+       "vs": 24,
+       "vsEnd": 25,
+       "afCh": 1,
+       "afVs": 24,
+       "afVsEnd": 25
       }
      },
      "reflect": {

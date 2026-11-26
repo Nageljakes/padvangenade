@@ -3,13 +3,15 @@
    South African artwork are precached on install. Everything else is served
    cache-first with a background refresh so the site works reliably offline. */
 
-const VERSION = "pvg-v5";
+const VERSION = "pvg-v6";
+const BIBLE_CACHE = "pvg-bible-v1";
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./app/css/app.css",
   "./app/js/app.js",
+  "./app/js/bible.js",
   "./app/js/i18n.js",
   "./app/js/store.js",
   "./app/js/breathe.js",
@@ -18,7 +20,9 @@ const SHELL = [
   "./data/daily.json",
   "./data/journeys.json",
   "./data/prayers.json",
+  "./data/treasury.json",
   "./data/help.json",
+  "./data/bible/index.json",
   "./assets/icon.svg",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
@@ -66,7 +70,7 @@ self.addEventListener("activate", (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((k) => k.startsWith("pvg-") && k !== VERSION)
+            .filter((k) => k.startsWith("pvg-") && k !== VERSION && k !== BIBLE_CACHE)
             .map((k) => caches.delete(k))
         )
       )
@@ -74,11 +78,21 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+function targetCacheFor(url) {
+  if (url.pathname.includes("/data/bible/") && !url.pathname.endsWith("/data/bible/index.json")) {
+    return BIBLE_CACHE;
+  }
+  return VERSION;
+}
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) {
+  const reqUrl = new URL(req.url);
+  if (req.method !== "GET" || reqUrl.origin !== self.location.origin) {
     return;
   }
+
+  const cacheName = targetCacheFor(reqUrl);
 
   event.respondWith(
     caches.match(req).then((hit) => {
@@ -87,7 +101,7 @@ self.addEventListener("fetch", (event) => {
           fetch(req)
             .then(
               (res) =>
-                res.ok && caches.open(VERSION).then((c) => c.put(req, res.clone()))
+                res.ok && caches.open(cacheName).then((c) => c.put(req, res.clone()))
             )
             .catch(() => {})
         );
@@ -97,7 +111,7 @@ self.addEventListener("fetch", (event) => {
         .then((res) => {
           if (res.ok) {
             const copy = res.clone();
-            caches.open(VERSION).then((c) => c.put(req, copy));
+            caches.open(cacheName).then((c) => c.put(req, copy));
           }
           return res;
         })

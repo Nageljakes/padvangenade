@@ -6,7 +6,7 @@ public-domain sources via tools/verses.py, and writes the flat JSON the site
 ships. Fails loudly on a bad reference rather than emitting a placeholder, so a
 missing verse can never reach a reader.
 
-Run:  python3 tools/build.py
+Run:  python tools/build.py
 """
 
 import datetime
@@ -31,24 +31,26 @@ SITEMAP = os.path.join(ROOT, "sitemap.xml")
 
 # Attribution is written into the bundle itself so the running site can always
 # name its sources, and so a future editor cannot quietly change them.
-SOURCES = {
-    "af": {
-        "label": "Die Bybel in Afrikaans (1953)",
-        "via": "Wordproject",
-        "url": "https://www.wordproject.org/bibles/af_2/",
-    },
-    "en": {
-        "label": "Berean Standard Bible",
-        "via": "CC0 / scrollmapper",
-        "url": "https://github.com/scrollmapper/bible_databases",
-    },
-}
+SOURCES = verses.SOURCES
 
 
 VALID_HELP_TAGS = {
     "crisis", "trauma", "gbv", "addiction", "gambling",
     "debt", "family", "youth", "mental",
 }
+
+
+def resolve_passage_spec(p):
+    """Resolve a passage dict supporting optional vsEnd and AF coordinate overrides."""
+    return verses.fetch_passage(
+        p["book"],
+        int(p["ch"]),
+        int(p["vs"]),
+        vs_end=p.get("vsEnd"),
+        af_ch=p.get("afCh"),
+        af_vs=p.get("afVs"),
+        af_vs_end=p.get("afVsEnd"),
+    )
 
 
 def main():
@@ -108,7 +110,7 @@ def main():
         for p in t["passages"]:
             book, ch, vs = p["book"], int(p["ch"]), int(p["vs"])
             try:
-                text = verses.fetch_verse(book, ch, vs)
+                text = resolve_passage_spec(p)
             except Exception as exc:  # noqa: BLE001
                 errors.append(f"{slug}: {book} {ch}:{vs} -> {exc}")
                 continue
@@ -117,6 +119,7 @@ def main():
                     "field": p["field"],
                     "af": {"ref": text["ref_af"], "text": text["af"]},
                     "en": {"ref": text["ref_en"], "text": text["en"]},
+                    "loc": text["loc"],
                 }
             )
 

@@ -1,7 +1,7 @@
 {
   "name": "Pad van Genade",
   "short_name": "Pad van Genade",
-  "description": "Skrifte, gebed en ’n volgende stap vir elke stryd — en altyd ’n werklike weg na hulp.",
+  "description": "Volle 66-boek tweetalige Bybel, Bybelbeloftes, gebed en ’n volgende stap vir elke stryd — en altyd ’n werklike weg na hulp.",
   "lang": "af",
   "dir": "ltr",
   "start_url": "./index.html",
@@ -43,6 +43,12 @@
       "short_name": "Vandag",
       "url": "./index.html#today",
       "description": "Lees vandag se Skrif, gebed en praktiese stap."
+    },
+    {
+      "name": "Lees die Bybel",
+      "short_name": "Bybel",
+      "url": "./index.html#bible",
+      "description": "Lees al 66 boeke van die Bybel in Afrikaans (1953) en Engels (BSB)."
     },
     {
       "name": "Stryd en Skrif",

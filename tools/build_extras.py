@@ -2,7 +2,7 @@
 """Build data/journeys.json and data/prayers.json for Pad van Genade.
 
 Reads tools/journeys.src.json and tools/prayers.src.json, resolves every
-Scripture passage and reference via tools/verses.py (1953 Afrikaans + BSB),
+Scripture passage and reference via tools/verses.py (1933/1953 Afrikaans + BSB),
 and fails loudly on any missing or invalid verse.
 
 Run:  python tools/build_extras.py
@@ -25,6 +25,19 @@ PRAYERS_OUT = os.path.join(ROOT, "data", "prayers.json")
 VALID_MOODS = {
     "angs", "rou", "skuld", "eensaam", "druk", "onveilig", "twyfel", "moeg",
 }
+
+
+def resolve_passage_spec(p):
+    """Resolve a passage/ref spec supporting optional vsEnd and AF coordinate overrides."""
+    return verses.fetch_passage(
+        p["book"],
+        int(p["ch"]),
+        int(p["vs"]),
+        vs_end=p.get("vsEnd"),
+        af_ch=p.get("afCh"),
+        af_vs=p.get("afVs"),
+        af_vs_end=p.get("afVsEnd"),
+    )
 
 
 def build_journeys(errors):
@@ -52,7 +65,7 @@ def build_journeys(errors):
             p = d["passage"]
             book, ch, vs = p["book"], int(p["ch"]), int(p["vs"])
             try:
-                text = verses.fetch_verse(book, ch, vs)
+                text = resolve_passage_spec(p)
             except Exception as exc:  # noqa: BLE001
                 errors.append(f"journey '{slug}' day {d['day']}: {book} {ch}:{vs} -> {exc}")
                 continue
@@ -63,6 +76,7 @@ def build_journeys(errors):
                     "field": p["field"],
                     "af": {"ref": text["ref_af"], "text": text["af"]},
                     "en": {"ref": text["ref_en"], "text": text["en"]},
+                    "loc": text["loc"],
                 },
                 "reflect": d["reflect"],
                 "prayer": d["prayer"],
@@ -86,7 +100,7 @@ def build_journeys(errors):
             }
         )
 
-    return {"version": 1, "journeys": out_journeys}, total_days
+    return {"version": 1, "sources": verses.SOURCES, "journeys": out_journeys}, total_days
 
 
 def build_prayers(errors):
@@ -117,11 +131,13 @@ def build_prayers(errors):
 
         ref_spec = p.get("ref")
         ref_out = None
+        loc_out = None
         if ref_spec:
             book, ch, vs = ref_spec["book"], int(ref_spec["ch"]), int(ref_spec["vs"])
             try:
-                text = verses.fetch_verse(book, ch, vs)
+                text = resolve_passage_spec(ref_spec)
                 ref_out = {"af": text["ref_af"], "en": text["ref_en"]}
+                loc_out = text["loc"]
             except Exception as exc:  # noqa: BLE001
                 errors.append(f"prayer '{pid}' ref: {book} {ch}:{vs} -> {exc}")
                 continue
@@ -136,6 +152,7 @@ def build_prayers(errors):
         }
         if ref_out:
             prayer_obj["ref"] = ref_out
+            prayer_obj["loc"] = loc_out
         if p.get("topicSlug"):
             prayer_obj["topicSlug"] = p["topicSlug"]
         out_prayers.append(prayer_obj)
@@ -152,7 +169,7 @@ def build_prayers(errors):
         p = bp["passage"]
         book, ch, vs = p["book"], int(p["ch"]), int(p["vs"])
         try:
-            text = verses.fetch_verse(book, ch, vs)
+            text = resolve_passage_spec(p)
         except Exception as exc:  # noqa: BLE001
             errors.append(f"breathPrayer '{bid}': {book} {ch}:{vs} -> {exc}")
             continue
@@ -167,12 +184,14 @@ def build_prayers(errors):
                     "field": p["field"],
                     "af": {"ref": text["ref_af"], "text": text["af"]},
                     "en": {"ref": text["ref_en"], "text": text["en"]},
+                    "loc": text["loc"],
                 },
             }
         )
 
     return {
         "version": 1,
+        "sources": verses.SOURCES,
         "categories": categories,
         "prayers": out_prayers,
         "breathPrayers": out_breath,

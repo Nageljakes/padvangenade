@@ -1,5 +1,17 @@
 {
  "version": 1,
+ "sources": {
+  "af": {
+   "label": "Die Bybel in Afrikaans (1933/1953)",
+   "via": "GetBible / Bybelgenootskap van Suid-Afrika",
+   "url": "https://getbible.net"
+  },
+  "en": {
+   "label": "Berean Standard Bible (CC0)",
+   "via": "scrollmapper/bible_databases",
+   "url": "https://github.com/scrollmapper/bible_databases"
+  }
+ },
  "categories": [
   {
    "id": "oggend",
@@ -58,8 +70,17 @@
     "en": "Lord, before today’s noise begins, I place this day into your hands. Your mercies are new this morning. Give me a calm heart for every conversation, wisdom for every choice, and eyes that truly notice the people around me."
    },
    "ref": {
-    "af": "Klaagliedere 3:23",
-    "en": "Lamentations 3:23"
+    "af": "Klaagliedere 3:22–23",
+    "en": "Lamentations 3:22–23"
+   },
+   "loc": {
+    "book": "lam",
+    "ch": 3,
+    "vs": 22,
+    "vsEnd": 23,
+    "afCh": 3,
+    "afVs": 22,
+    "afVsEnd": 23
    },
    "topicSlug": "dagelikse-geloof"
   },
@@ -83,8 +104,17 @@
     "en": "Father, you know I woke up on an empty tank. I am not trying to be a hero today; just give me enough strength for the next task, and let me walk through the hours in your peace."
    },
    "ref": {
-    "af": "Jesaja 40:31",
-    "en": "Isaiah 40:31"
+    "af": "Jesaja 40:29–31",
+    "en": "Isaiah 40:29–31"
+   },
+   "loc": {
+    "book": "isa",
+    "ch": 40,
+    "vs": 29,
+    "vsEnd": 31,
+    "afCh": 40,
+    "afVs": 29,
+    "afVsEnd": 31
    },
    "topicSlug": "vry-tyd-en-uitgeputheid"
   },
@@ -111,6 +141,15 @@
     "af": "Psalms 143:8",
     "en": "Psalms 143:8"
    },
+   "loc": {
+    "book": "psa",
+    "ch": 143,
+    "vs": 8,
+    "vsEnd": null,
+    "afCh": 143,
+    "afVs": 8,
+    "afVsEnd": null
+   },
    "topicSlug": "angs"
   },
   {
@@ -133,8 +172,17 @@
     "en": "Almighty God, guard everyone in my household on today’s roads, at school gates, and at work. Watch over our going out and coming in, and bring us safely home tonight."
    },
    "ref": {
-    "af": "Psalms 121:8",
-    "en": "Psalms 121:8"
+    "af": "Psalms 121:7–8",
+    "en": "Psalms 121:7–8"
+   },
+   "loc": {
+    "book": "psa",
+    "ch": 121,
+    "vs": 7,
+    "vsEnd": 8,
+    "afCh": 121,
+    "afVs": 7,
+    "afVsEnd": 8
    },
    "topicSlug": "misdaad-en-kaping"
   },
@@ -159,7 +207,16 @@
    },
    "ref": {
     "af": "Psalms 4:8",
-    "en": "Psalms 4:8"
+    "en": "Psalms 4:7–8"
+   },
+   "loc": {
+    "book": "psa",
+    "ch": 4,
+    "vs": 7,
+    "vsEnd": 8,
+    "afCh": 4,
+    "afVs": 8,
+    "afVsEnd": null
    },
    "topicSlug": "oordink"
   },
@@ -186,6 +243,15 @@
     "af": "1 Johannes 1:9",
     "en": "1 John 1:9"
    },
+   "loc": {
+    "book": "1jn",
+    "ch": 1,
+    "vs": 9,
+    "vsEnd": null,
+    "afCh": 1,
+    "afVs": 9,
+    "afVsEnd": null
+   },
    "topicSlug": "skuldgevoel"
   },
   {
@@ -208,8 +274,17 @@
     "en": "Lord, it is dark and quiet around me, yet the night is not dark to you. Sit beside my bed, slow my heartbeat, and lift these thoughts that look bigger in the dark."
    },
    "ref": {
-    "af": "Psalms 139:12",
-    "en": "Psalms 139:12"
+    "af": "Psalms 139:11–12",
+    "en": "Psalms 139:11–12"
+   },
+   "loc": {
+    "book": "psa",
+    "ch": 139,
+    "vs": 11,
+    "vsEnd": 12,
+    "afCh": 139,
+    "afVs": 11,
+    "afVsEnd": 12
    },
    "topicSlug": "angs"
   },
@@ -233,8 +308,17 @@
     "en": "Lord, as I lie down here and my loved ones across the world begin or end their day, hold us together in one love. Comfort our longing and bless their work and rest."
    },
    "ref": {
-    "af": "Psalms 139:10",
-    "en": "Psalms 139:10"
+    "af": "Psalms 139:9–10",
+    "en": "Psalms 139:9–10"
+   },
+   "loc": {
+    "book": "psa",
+    "ch": 139,
+    "vs": 9,
+    "vsEnd": 10,
+    "afCh": 139,
+    "afVs": 9,
+    "afVsEnd": 10
    },
    "topicSlug": "emigrasie-en-gesinne-oorsee"
   },
@@ -258,8 +342,17 @@
     "en": "Lord, you are a shield around us and our refuge in unsafe times. Guard our yard, our neighbours, our workers, and our family against violence, and lift paralysing fear from our home."
    },
    "ref": {
-    "af": "Psalms 3:3",
+    "af": "Psalms 3:4",
     "en": "Psalms 3:3"
+   },
+   "loc": {
+    "book": "psa",
+    "ch": 3,
+    "vs": 3,
+    "vsEnd": null,
+    "afCh": 3,
+    "afVs": 4,
+    "afVsEnd": null
    },
    "topicSlug": "plaasaanvalle-en-landelike-vrees"
   },
@@ -283,8 +376,17 @@
     "en": "Father, someone violated our space and safety, and I still flinch at every noise. Make my home feel safe inside my heart again and guide me gently toward healing."
    },
    "ref": {
-    "af": "Psalms 56:3",
-    "en": "Psalms 56:3"
+    "af": "Psalms 56:4–5",
+    "en": "Psalms 56:3–4"
+   },
+   "loc": {
+    "book": "psa",
+    "ch": 56,
+    "vs": 3,
+    "vsEnd": 4,
+    "afCh": 56,
+    "afVs": 4,
+    "afVsEnd": 5
    },
    "topicSlug": "misdaad-en-kaping"
   },
@@ -311,6 +413,15 @@
     "af": "1 Johannes 4:4",
     "en": "1 John 4:4"
    },
+   "loc": {
+    "book": "1jn",
+    "ch": 4,
+    "vs": 4,
+    "vsEnd": null,
+    "afCh": 4,
+    "afVs": 4,
+    "afVsEnd": null
+   },
    "topicSlug": "geestelike-stryd-en-vrees-vir-duisternis"
   },
   {
@@ -335,6 +446,15 @@
    "ref": {
     "af": "Effesiërs 4:32",
     "en": "Ephesians 4:32"
+   },
+   "loc": {
+    "book": "eph",
+    "ch": 4,
+    "vs": 32,
+    "vsEnd": null,
+    "afCh": 4,
+    "afVs": 32,
+    "afVsEnd": null
    },
    "topicSlug": "huweliksgeskis"
   },
@@ -361,6 +481,15 @@
     "af": "Filippense 4:19",
     "en": "Philippians 4:19"
    },
+   "loc": {
+    "book": "php",
+    "ch": 4,
+    "vs": 19,
+    "vsEnd": null,
+    "afCh": 4,
+    "afVs": 19,
+    "afVsEnd": null
+   },
    "topicSlug": "aflegging-en-nuwe-begin"
   },
   {
@@ -383,8 +512,17 @@
     "en": "Lord, give me wisdom with every rand, courage to face creditors, and love paired with honest boundaries for relatives leaning on me. Do not let me sink in shame."
    },
    "ref": {
-    "af": "Jakobus 1:5",
-    "en": "James 1:5"
+    "af": "Jakobus 1:5–6",
+    "en": "James 1:5–6"
+   },
+   "loc": {
+    "book": "jas",
+    "ch": 1,
+    "vs": 5,
+    "vsEnd": 6,
+    "afCh": 1,
+    "afVs": 5,
+    "afVsEnd": 6
    },
    "topicSlug": "uitgebreide-gesin-en-finansiele-las"
   },
@@ -411,6 +549,15 @@
     "af": "Spreuke 10:9",
     "en": "Proverbs 10:9"
    },
+   "loc": {
+    "book": "pro",
+    "ch": 10,
+    "vs": 9,
+    "vsEnd": null,
+    "afCh": 10,
+    "afVs": 9,
+    "afVsEnd": null
+   },
    "topicSlug": "integriteit-in-die-werkplek"
   },
   {
@@ -436,6 +583,15 @@
     "af": "1 Korintiërs 10:13",
     "en": "1 Corinthians 10:13"
    },
+   "loc": {
+    "book": "1co",
+    "ch": 10,
+    "vs": 13,
+    "vsEnd": null,
+    "afCh": 10,
+    "afVs": 13,
+    "afVsEnd": null
+   },
    "topicSlug": "aanlyn-weddery-en-sportdobbel"
   },
   {
@@ -458,8 +614,17 @@
     "en": "Father of all comfort, everyone else has returned to normal life, yet the chair beside me stays empty. Thank you that Jesus Himself wept at Lazarus’ grave. Carry me through today’s wave of grief."
    },
    "ref": {
-    "af": "2 Korintiërs 1:3",
-    "en": "2 Corinthians 1:3"
+    "af": "2 Korintiërs 1:3–4",
+    "en": "2 Corinthians 1:3–4"
+   },
+   "loc": {
+    "book": "2co",
+    "ch": 1,
+    "vs": 3,
+    "vsEnd": 4,
+    "afCh": 1,
+    "afVs": 3,
+    "afVsEnd": 4
    },
    "topicSlug": "verlies"
   },
@@ -483,8 +648,17 @@
     "en": "Lord, my body is tired of fighting and tired of explaining how it feels. If it is your will, heal me — and on every day it lingers, renew my inner strength with your nearness."
    },
    "ref": {
-    "af": "2 Korintiërs 4:16",
-    "en": "2 Corinthians 4:16"
+    "af": "2 Korintiërs 4:16–17",
+    "en": "2 Corinthians 4:16–17"
+   },
+   "loc": {
+    "book": "2co",
+    "ch": 4,
+    "vs": 16,
+    "vsEnd": 17,
+    "afCh": 4,
+    "afVs": 16,
+    "afVsEnd": 17
    },
    "topicSlug": "siekte-en-chroniese-siekte"
   },
@@ -512,6 +686,15 @@
     "af": "Johannes 8:36",
     "en": "John 8:36"
    },
+   "loc": {
+    "book": "jhn",
+    "ch": 8,
+    "vs": 36,
+    "vsEnd": null,
+    "afCh": 8,
+    "afVs": 36,
+    "afVsEnd": null
+   },
    "topicSlug": "dwelms-en-verslawing-in-die-gesin"
   },
   {
@@ -536,6 +719,15 @@
    "ref": {
     "af": "Psalms 147:3",
     "en": "Psalms 147:3"
+   },
+   "loc": {
+    "book": "psa",
+    "ch": 147,
+    "vs": 3,
+    "vsEnd": null,
+    "afCh": 147,
+    "afVs": 3,
+    "afVsEnd": null
    },
    "topicSlug": "kerkseer-en-teleurstelling"
   },
@@ -562,6 +754,15 @@
     "af": "Galasiërs 6:9",
     "en": "Galatians 6:9"
    },
+   "loc": {
+    "book": "gal",
+    "ch": 6,
+    "vs": 9,
+    "vsEnd": null,
+    "afCh": 6,
+    "afVs": 9,
+    "afVsEnd": null
+   },
    "topicSlug": "kragonderbrekings-en-landmoegheid"
   },
   {
@@ -584,8 +785,17 @@
     "en": "Creator of heaven and earth, you know every dry dam, anxious farmer, and worker’s family across our rural towns. Send rain in season, wisdom for lean years, and protection for our countryside."
    },
    "ref": {
-    "af": "2 Korintiërs 4:18",
-    "en": "2 Corinthians 4:18"
+    "af": "2 Korintiërs 4:16–18",
+    "en": "2 Corinthians 4:16–18"
+   },
+   "loc": {
+    "book": "2co",
+    "ch": 4,
+    "vs": 16,
+    "vsEnd": 18,
+    "afCh": 4,
+    "afVs": 16,
+    "afVsEnd": 18
    },
    "topicSlug": "droogte-en-boerderyverlies"
   },
@@ -609,8 +819,17 @@
     "en": "Lord Jesus, you made peace by your blood and tore down dividing walls. Teach us in South Africa to hear one another’s pain without hatred, and let your church model unity and dignity for every neighbour."
    },
    "ref": {
-    "af": "Effesiërs 2:14",
-    "en": "Ephesians 2:14"
+    "af": "Effesiërs 2:14–16",
+    "en": "Ephesians 2:14–16"
+   },
+   "loc": {
+    "book": "eph",
+    "ch": 2,
+    "vs": 14,
+    "vsEnd": 16,
+    "afCh": 2,
+    "afVs": 14,
+    "afVsEnd": 16
    },
    "topicSlug": "versoening-en-eenheid-in-sa"
   },
@@ -637,6 +856,15 @@
     "af": "Jeremia 29:11",
     "en": "Jeremiah 29:11"
    },
+   "loc": {
+    "book": "jer",
+    "ch": 29,
+    "vs": 11,
+    "vsEnd": null,
+    "afCh": 29,
+    "afVs": 11,
+    "afVsEnd": null
+   },
    "topicSlug": "matric-druk"
   },
   {
@@ -660,8 +888,17 @@
     "en": "Lord, I have no polished words left tonight. I am just sitting here before you. Hear the sigh of my heart and translate it by your Spirit."
    },
    "ref": {
-    "af": "Psalms 62:5",
-    "en": "Psalms 62:5"
+    "af": "Psalms 62:6–7",
+    "en": "Psalms 62:5–6"
+   },
+   "loc": {
+    "book": "psa",
+    "ch": 62,
+    "vs": 5,
+    "vsEnd": 6,
+    "afCh": 62,
+    "afVs": 6,
+    "afVsEnd": 7
    },
    "topicSlug": "gebedslewe"
   },
@@ -685,8 +922,17 @@
     "en": "Lord, help me. I do not know how tomorrow will work, and I do not need to pretend right now. Just hold me."
    },
    "ref": {
-    "af": "Psalms 34:18",
-    "en": "Psalms 34:18"
+    "af": "Psalms 34:18–19",
+    "en": "Psalms 34:17–18"
+   },
+   "loc": {
+    "book": "psa",
+    "ch": 34,
+    "vs": 17,
+    "vsEnd": 18,
+    "afCh": 34,
+    "afVs": 18,
+    "afVsEnd": 19
    },
    "topicSlug": "verlies"
   },
@@ -713,6 +959,15 @@
     "af": "Markus 9:24",
     "en": "Mark 9:24"
    },
+   "loc": {
+    "book": "mrk",
+    "ch": 9,
+    "vs": 24,
+    "vsEnd": null,
+    "afCh": 9,
+    "afVs": 24,
+    "afVsEnd": null
+   },
    "topicSlug": "tweyfel-oor-jou"
   },
   {
@@ -738,6 +993,15 @@
     "af": "Johannes 14:27",
     "en": "John 14:27"
    },
+   "loc": {
+    "book": "jhn",
+    "ch": 14,
+    "vs": 27,
+    "vsEnd": null,
+    "afCh": 14,
+    "afVs": 27,
+    "afVsEnd": null
+   },
    "topicSlug": "angs"
   }
  ],
@@ -762,12 +1026,21 @@
      "en": "Care of the Shepherd"
     },
     "af": {
-     "ref": "Psalms 23:1",
-     "text": "Die HERE is my herder; niks sal my ontbreek nie."
+     "ref": "Psalms 23:1–3",
+     "text": "'n Psalm van Dawid. Die HERE is my herder; niks sal my ontbreek nie. Hy laat my neerlê in groen weivelde; na waters waar rus is, lei Hy my heen. Hy verkwik my siel; Hy lei my in die spore van geregtigheid, om sy Naam ontwil."
     },
     "en": {
-     "ref": "Psalms 23:1",
-     "text": "A Psalm of David. The LORD is my shepherd; I shall not want."
+     "ref": "Psalms 23:1–3",
+     "text": "A Psalm of David. The LORD is my shepherd; I shall not want. He makes me lie down in green pastures; He leads me beside quiet waters. He restores my soul; He guides me in the paths of righteousness for the sake of His name."
+    },
+    "loc": {
+     "book": "psa",
+     "ch": 23,
+     "vs": 1,
+     "vsEnd": 3,
+     "afCh": 23,
+     "afVs": 1,
+     "afVsEnd": 3
     }
    }
   },
@@ -791,12 +1064,21 @@
      "en": "Quiet expectation"
     },
     "af": {
-     "ref": "Psalms 62:5",
-     "text": "Wees net maar stil tot God, my siel, want van Hom is my verwagting!"
+     "ref": "Psalms 62:6–7",
+     "text": "Wees net maar stil tot God, my siel, want van Hom is my verwagting! Sekerlik, Hy is my rots en my heil, my rotsvesting; ek sal nie wankel nie."
     },
     "en": {
-     "ref": "Psalms 62:5",
-     "text": "Rest in God alone, O my soul, for my hope comes from Him."
+     "ref": "Psalms 62:5–6",
+     "text": "Rest in God alone, O my soul, for my hope comes from Him. He alone is my rock and my salvation; He is my fortress; I will not be shaken."
+    },
+    "loc": {
+     "book": "psa",
+     "ch": 62,
+     "vs": 5,
+     "vsEnd": 6,
+     "afCh": 62,
+     "afVs": 6,
+     "afVsEnd": 7
     }
    }
   },
@@ -826,6 +1108,15 @@
     "en": {
      "ref": "John 14:27",
      "text": "Peace I leave with you; My peace I give to you. I do not give to you as the world gives. Do not let your hearts be troubled; do not be afraid."
+    },
+    "loc": {
+     "book": "jhn",
+     "ch": 14,
+     "vs": 27,
+     "vsEnd": null,
+     "afCh": 14,
+     "afVs": 27,
+     "afVsEnd": null
     }
    }
   },
@@ -849,12 +1140,21 @@
      "en": "He cares for you"
     },
     "af": {
-     "ref": "1 Petrus 5:7",
-     "text": "Werp al julle bekommernis op Hom, want Hy sorg vir julle."
+     "ref": "1 Petrus 5:6–7",
+     "text": "Verneder julle dan onder die kragtige hand van God, sodat Hy julle kan verhoog op die regte tyd. Werp al julle bekommernis op Hom, want Hy sorg vir julle."
     },
     "en": {
-     "ref": "1 Peter 5:7",
-     "text": "Cast all your anxiety on Him, because He cares for you."
+     "ref": "1 Peter 5:6–7",
+     "text": "Humble yourselves, therefore, under God’s mighty hand, so that in due time He may exalt you. Cast all your anxiety on Him, because He cares for you."
+    },
+    "loc": {
+     "book": "1pe",
+     "ch": 5,
+     "vs": 6,
+     "vsEnd": 7,
+     "afCh": 5,
+     "afVs": 6,
+     "afVsEnd": 7
     }
    }
   },
@@ -878,12 +1178,21 @@
      "en": "God’s nearness"
     },
     "af": {
-     "ref": "Psalms 34:18",
-     "text": "Die HERE is naby die wat gebroke is van hart, en Hy verlos die wat verslae is van gees."
+     "ref": "Psalms 34:18–19",
+     "text": "Sade. Hulle roep, en die HERE hoor, en Hy red hulle uit al hul benoudhede. Kof. Die HERE is naby die wat gebroke is van hart, en Hy verlos die wat verslae is van gees."
     },
     "en": {
-     "ref": "Psalms 34:18",
-     "text": "The LORD is near to the brokenhearted; He saves the contrite in spirit."
+     "ref": "Psalms 34:17–18",
+     "text": "The righteous cry out, and the LORD hears; He delivers them from all their troubles. The LORD is near to the brokenhearted; He saves the contrite in spirit."
+    },
+    "loc": {
+     "book": "psa",
+     "ch": 34,
+     "vs": 17,
+     "vsEnd": 18,
+     "afCh": 34,
+     "afVs": 18,
+     "afVsEnd": 19
     }
    }
   },
@@ -913,6 +1222,15 @@
     "en": {
      "ref": "2 Corinthians 12:9",
      "text": "But He said to me, “My grace is sufficient for you, for My power is perfected in weakness.” Therefore I will boast all the more gladly in my weaknesses, so that the power of Christ may rest on me."
+    },
+    "loc": {
+     "book": "2co",
+     "ch": 12,
+     "vs": 9,
+     "vsEnd": null,
+     "afCh": 12,
+     "afVs": 9,
+     "afVsEnd": null
     }
    }
   },
@@ -942,6 +1260,15 @@
     "en": {
      "ref": "Deuteronomy 31:8",
      "text": "The LORD Himself goes before you; He will be with you. He will never leave you nor forsake you. Do not be afraid or discouraged.”"
+    },
+    "loc": {
+     "book": "deu",
+     "ch": 31,
+     "vs": 8,
+     "vsEnd": null,
+     "afCh": 31,
+     "afVs": 8,
+     "afVsEnd": null
     }
    }
   },
@@ -965,12 +1292,21 @@
      "en": "Safe dwelling"
     },
     "af": {
-     "ref": "Psalms 91:1",
-     "text": "Hy wat in die skuilplek van die Allerhoogste sit, sal vernag in die skaduwee van die Almagtige."
+     "ref": "Psalms 91:1–2",
+     "text": "Hy wat in die skuilplek van die Allerhoogste sit, sal vernag in die skaduwee van die Almagtige. Ek sal tot die HERE sê: My toevlug en my bergvesting, my God op wie ek vertrou."
     },
     "en": {
-     "ref": "Psalms 91:1",
-     "text": "He who dwells in the shelter of the Most High will abide in the shadow of the Almighty."
+     "ref": "Psalms 91:1–2",
+     "text": "He who dwells in the shelter of the Most High will abide in the shadow of the Almighty. I will say to the LORD, “You are my refuge and my fortress, my God, in whom I trust.”"
+    },
+    "loc": {
+     "book": "psa",
+     "ch": 91,
+     "vs": 1,
+     "vsEnd": 2,
+     "afCh": 91,
+     "afVs": 1,
+     "afVsEnd": 2
     }
    }
   }

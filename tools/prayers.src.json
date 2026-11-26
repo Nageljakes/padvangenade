@@ -60,7 +60,8 @@
       "ref": {
         "book": "lam",
         "ch": 3,
-        "vs": 23
+        "vs": 22,
+        "vsEnd": 23
       },
       "topicSlug": "dagelikse-geloof"
     },
@@ -86,7 +87,8 @@
       "ref": {
         "book": "isa",
         "ch": 40,
-        "vs": 31
+        "vs": 29,
+        "vsEnd": 31
       },
       "topicSlug": "vry-tyd-en-uitgeputheid"
     },
@@ -138,7 +140,8 @@
       "ref": {
         "book": "psa",
         "ch": 121,
-        "vs": 8
+        "vs": 7,
+        "vsEnd": 8
       },
       "topicSlug": "misdaad-en-kaping"
     },
@@ -164,7 +167,8 @@
       "ref": {
         "book": "psa",
         "ch": 4,
-        "vs": 8
+        "vs": 7,
+        "vsEnd": 8
       },
       "topicSlug": "oordink"
     },
@@ -216,7 +220,8 @@
       "ref": {
         "book": "psa",
         "ch": 139,
-        "vs": 12
+        "vs": 11,
+        "vsEnd": 12
       },
       "topicSlug": "angs"
     },
@@ -242,7 +247,8 @@
       "ref": {
         "book": "psa",
         "ch": 139,
-        "vs": 10
+        "vs": 9,
+        "vsEnd": 10
       },
       "topicSlug": "emigrasie-en-gesinne-oorsee"
     },
@@ -294,7 +300,8 @@
       "ref": {
         "book": "psa",
         "ch": 56,
-        "vs": 3
+        "vs": 3,
+        "vsEnd": 4
       },
       "topicSlug": "misdaad-en-kaping"
     },
@@ -398,7 +405,8 @@
       "ref": {
         "book": "jas",
         "ch": 1,
-        "vs": 5
+        "vs": 5,
+        "vsEnd": 6
       },
       "topicSlug": "uitgebreide-gesin-en-finansiele-las"
     },
@@ -476,7 +484,8 @@
       "ref": {
         "book": "2co",
         "ch": 1,
-        "vs": 3
+        "vs": 3,
+        "vsEnd": 4
       },
       "topicSlug": "verlies"
     },
@@ -502,7 +511,8 @@
       "ref": {
         "book": "2co",
         "ch": 4,
-        "vs": 16
+        "vs": 16,
+        "vsEnd": 17
       },
       "topicSlug": "siekte-en-chroniese-siekte"
     },
@@ -607,7 +617,8 @@
       "ref": {
         "book": "2co",
         "ch": 4,
-        "vs": 18
+        "vs": 16,
+        "vsEnd": 18
       },
       "topicSlug": "droogte-en-boerderyverlies"
     },
@@ -633,7 +644,8 @@
       "ref": {
         "book": "eph",
         "ch": 2,
-        "vs": 14
+        "vs": 14,
+        "vsEnd": 16
       },
       "topicSlug": "versoening-en-eenheid-in-sa"
     },
@@ -686,7 +698,8 @@
       "ref": {
         "book": "psa",
         "ch": 62,
-        "vs": 5
+        "vs": 5,
+        "vsEnd": 6
       },
       "topicSlug": "gebedslewe"
     },
@@ -712,7 +725,8 @@
       "ref": {
         "book": "psa",
         "ch": 34,
-        "vs": 18
+        "vs": 17,
+        "vsEnd": 18
       },
       "topicSlug": "verlies"
     },
@@ -791,7 +805,8 @@
         "field": {
           "af": "Sorg van die Herder",
           "en": "Care of the Shepherd"
-        }
+        },
+        "vsEnd": 3
       }
     },
     {
@@ -815,7 +830,8 @@
         "field": {
           "af": "Stil vertroue",
           "en": "Quiet expectation"
-        }
+        },
+        "vsEnd": 6
       }
     },
     {
@@ -859,11 +875,12 @@
       "passage": {
         "book": "1pe",
         "ch": 5,
-        "vs": 7,
+        "vs": 6,
         "field": {
           "af": "Hy sorg vir jou",
           "en": "He cares for you"
-        }
+        },
+        "vsEnd": 7
       }
     },
     {
@@ -883,11 +900,12 @@
       "passage": {
         "book": "psa",
         "ch": 34,
-        "vs": 18,
+        "vs": 17,
         "field": {
           "af": "God se nabyheid",
           "en": "God’s nearness"
-        }
+        },
+        "vsEnd": 18
       }
     },
     {
@@ -959,7 +977,8 @@
         "field": {
           "af": "Veilige skuilplek",
           "en": "Safe dwelling"
-        }
+        },
+        "vsEnd": 2
       }
     }
   ]

@@ -1,0 +1,2952 @@
+{
+  "_readme": "Editorial source for 16 Topical Scripture Promises Treasury collections. Every passage resolves strictly via tools/verses.py.",
+  "collections": [
+    {
+      "id": "beskerming",
+      "slug": "beskerming",
+      "title": {
+        "af": "Beskerming & Veiligheid",
+        "en": "Protection & Safety"
+      },
+      "subtitle": {
+        "af": "God se skild oor jou huis, pad en lewe",
+        "en": "God’s shield over your home, road, and life"
+      },
+      "intro": {
+        "af": "Beloftes van God se bewaring vir onrustige nagte, gevaarlike paaie, plase en gesinne wat skuiling by die Allerhoogste soek.",
+        "en": "Promises of God’s guardianship for restless nights, uncertain roads, farms, and households seeking shelter in the Most High."
+      },
+      "moods": [
+        "onveilig",
+        "angs"
+      ],
+      "passages": [
+        {
+          "book": "psa",
+          "ch": 91,
+          "vs": 1,
+          "field": {
+            "af": "Skuil by die Allerhoogste",
+            "en": "Shelter of the Most High"
+          },
+          "vsEnd": 2
+        },
+        {
+          "book": "psa",
+          "ch": 91,
+          "vs": 4,
+          "field": {
+            "af": "Onder Sy vleuels, vry van skrik in die nag",
+            "en": "Under His wings, free from night terror"
+          },
+          "vsEnd": 6
+        },
+        {
+          "book": "psa",
+          "ch": 91,
+          "vs": 11,
+          "field": {
+            "af": "Engele bewaar jou op al jou weë",
+            "en": "Angels guard you in all your ways"
+          },
+          "vsEnd": 12
+        },
+        {
+          "book": "psa",
+          "ch": 121,
+          "vs": 1,
+          "field": {
+            "af": "Die Bewaarder sluimer of slaap nie",
+            "en": "The Keeper neither slumbers nor sleeps"
+          },
+          "vsEnd": 4
+        },
+        {
+          "book": "psa",
+          "ch": 121,
+          "vs": 7,
+          "field": {
+            "af": "Bewaar by uitgang en ingang vir ewig",
+            "en": "Guarded going out and coming in forever"
+          },
+          "vsEnd": 8
+        },
+        {
+          "book": "psa",
+          "ch": 46,
+          "vs": 1,
+          "field": {
+            "af": "God is ons toevlug en sterkte",
+            "en": "God is our refuge and strength"
+          },
+          "vsEnd": 3
+        },
+        {
+          "book": "psa",
+          "ch": 3,
+          "vs": 3,
+          "field": {
+            "af": "’n Skild rondom jou",
+            "en": "A shield around you"
+          }
+        },
+        {
+          "book": "psa",
+          "ch": 18,
+          "vs": 2,
+          "field": {
+            "af": "Rots, bergvesting en veilige vesting",
+            "en": "Rock, fortress, and strong deliverer"
+          },
+          "vsEnd": 3
+        },
+        {
+          "book": "psa",
+          "ch": 23,
+          "vs": 4,
+          "field": {
+            "af": "Geen onheil vrees in die donker dal nie",
+            "en": "Fear no evil in the dark valley"
+          }
+        },
+        {
+          "book": "psa",
+          "ch": 34,
+          "vs": 7,
+          "field": {
+            "af": "Die Engel van die Here trek ’n laer om jou",
+            "en": "The angel of the LORD encamps around you"
+          }
+        },
+        {
+          "book": "psa",
+          "ch": 125,
+          "vs": 1,
+          "field": {
+            "af": "Soos berge rondom Jerusalem, so omring God Sy volk",
+            "en": "As mountains surround Jerusalem, the LORD surrounds His people"
+          },
+          "vsEnd": 2
+        },
+        {
+          "book": "pro",
+          "ch": 18,
+          "vs": 10,
+          "field": {
+            "af": "Die Naam van die Here is ’n sterk toring",
+            "en": "The name of the LORD is a strong tower"
+          }
+        },
+        {
+          "book": "isa",
+          "ch": 41,
+          "vs": 10,
+          "field": {
+            "af": "Ek ondersteun jou met My reddende regterhand",
+            "en": "I uphold you with My righteous right hand"
+          }
+        },
+        {
+          "book": "isa",
+          "ch": 43,
+          "vs": 1,
+          "field": {
+            "af": "Deur waters en vuur bly God by jou",
+            "en": "Through waters and fire God is with you"
+          },
+          "vsEnd": 2
+        },
+        {
+          "book": "isa",
+          "ch": 54,
+          "vs": 17,
+          "field": {
+            "af": "Geen wapen teen jou sal geluk nie",
+            "en": "No weapon formed against you shall prosper"
+          }
+        },
+        {
+          "book": "deu",
+          "ch": 31,
+          "vs": 6,
+          "field": {
+            "af": "Hy trek saam en begewe jou nie",
+            "en": "He goes with you and never forsakes you"
+          }
+        },
+        {
+          "book": "2th",
+          "ch": 3,
+          "vs": 3,
+          "field": {
+            "af": "Die Here is getrou, versterk en bewaar van die Bose",
+            "en": "The Lord is faithful to strengthen and guard"
+          }
+        },
+        {
+          "book": "jhn",
+          "ch": 10,
+          "vs": 28,
+          "field": {
+            "af": "Niemand kan jou uit Sy hand ruk nie",
+            "en": "No one can snatch you out of His hand"
+          },
+          "vsEnd": 29
+        }
+      ]
+    },
+    {
+      "id": "vrede",
+      "slug": "vrede",
+      "title": {
+        "af": "Vrede in Angs & Oorweldiging",
+        "en": "Peace in Anxiety & Overwhelm"
+      },
+      "subtitle": {
+        "af": "Stilte vir ’n gejaagde hart en gedagtes",
+        "en": "Stillness for a racing heart and mind"
+      },
+      "intro": {
+        "af": "Wanneer gedagtes aanhou draai en sorge swaar druk, gee hierdie beloftes ’n anker vir jou asem, slaap en gemoed.",
+        "en": "When thoughts spin and worries weigh heavy, these promises anchor your breathing, heart, and mind in Christ’s peace."
+      },
+      "moods": [
+        "angs",
+        "moeg",
+        "druk"
+      ],
+      "passages": [
+        {
+          "book": "php",
+          "ch": 4,
+          "vs": 6,
+          "field": {
+            "af": "Gebed met danksegging en God se wagpos-vrede",
+            "en": "Prayer with thanksgiving and guarding peace"
+          },
+          "vsEnd": 7
+        },
+        {
+          "book": "jhn",
+          "ch": 14,
+          "vs": 27,
+          "field": {
+            "af": "Vrede van Christus wat die wêreld nie kan gee nie",
+            "en": "Peace of Christ the world cannot give"
+          }
+        },
+        {
+          "book": "jhn",
+          "ch": 16,
+          "vs": 33,
+          "field": {
+            "af": "Vrede in Hom midde-in die wêreld se verdrukking",
+            "en": "Peace in Him amid trouble in the world"
+          }
+        },
+        {
+          "book": "isa",
+          "ch": 26,
+          "vs": 3,
+          "field": {
+            "af": "Volkome vrede vir wie sy gedagtes op God vestig",
+            "en": "Perfect peace for the mind stayed on God"
+          },
+          "vsEnd": 4
+        },
+        {
+          "book": "1pe",
+          "ch": 5,
+          "vs": 6,
+          "field": {
+            "af": "Werp al julle bekommernis op Hom wat sorg",
+            "en": "Cast all your anxiety on Him who cares"
+          },
+          "vsEnd": 7
+        },
+        {
+          "book": "mat",
+          "ch": 6,
+          "vs": 33,
+          "field": {
+            "af": "Net vandag se sorg; soek eers Sy koninkryk",
+            "en": "Today’s trouble is enough; seek His kingdom"
+          },
+          "vsEnd": 34
+        },
+        {
+          "book": "mat",
+          "ch": 11,
+          "vs": 28,
+          "field": {
+            "af": "Kom na My toe en vind rus vir julle siele",
+            "en": "Come to Me and find rest for your souls"
+          },
+          "vsEnd": 30
+        },
+        {
+          "book": "psa",
+          "ch": 23,
+          "vs": 1,
+          "field": {
+            "af": "Waters waar rus is en verkwikking van die siel",
+            "en": "Quiet waters and restoration of soul"
+          },
+          "vsEnd": 3
+        },
+        {
+          "book": "psa",
+          "ch": 46,
+          "vs": 10,
+          "field": {
+            "af": "Bedaar en erken dat Ek God is",
+            "en": "Be still and know that I am God"
+          }
+        },
+        {
+          "book": "psa",
+          "ch": 55,
+          "vs": 22,
+          "field": {
+            "af": "Werp jou sorg op die Here en Hy sal jou onderhou",
+            "en": "Cast your burden on the LORD and He sustains you"
+          },
+          "vsEnd": 23
+        },
+        {
+          "book": "psa",
+          "ch": 62,
+          "vs": 5,
+          "field": {
+            "af": "Wees stil tot God, my rotsvesting",
+            "en": "Rest in God alone, my fortress"
+          },
+          "vsEnd": 6
+        },
+        {
+          "book": "psa",
+          "ch": 94,
+          "vs": 18,
+          "field": {
+            "af": "U troos verkwik my siel in onrus",
+            "en": "Your consolation cheers my anxious soul"
+          },
+          "vsEnd": 19
+        },
+        {
+          "book": "psa",
+          "ch": 131,
+          "vs": 1,
+          "field": {
+            "af": "Stil en tevrede soos ’n gespeende kind",
+            "en": "Calmed and quieted soul"
+          },
+          "vsEnd": 2
+        },
+        {
+          "book": "col",
+          "ch": 3,
+          "vs": 15,
+          "field": {
+            "af": "Laat die vrede van Christus in julle harte heers",
+            "en": "Let the peace of Christ rule in your hearts"
+          }
+        },
+        {
+          "book": "rom",
+          "ch": 15,
+          "vs": 13,
+          "field": {
+            "af": "Die God van hoop vul met blydskap en vrede",
+            "en": "The God of hope fills with joy and peace"
+          }
+        },
+        {
+          "book": "2th",
+          "ch": 3,
+          "vs": 16,
+          "field": {
+            "af": "Die Here van vrede gee julle altyd vrede op elke manier",
+            "en": "The Lord of peace give you peace at all times"
+          }
+        },
+        {
+          "book": "num",
+          "ch": 6,
+          "vs": 24,
+          "field": {
+            "af": "Die Here verhef Sy aangesig oor jou en gee vrede",
+            "en": "The LORD lift His countenance and give you peace"
+          },
+          "vsEnd": 26
+        }
+      ]
+    },
+    {
+      "id": "voorsiening",
+      "slug": "voorsiening",
+      "title": {
+        "af": "Voorsiening & Vertroue",
+        "en": "Provision & Trust"
+      },
+      "subtitle": {
+        "af": "God se sorg vir brood, werk en daaglikse nood",
+        "en": "God’s care for daily bread, work, and need"
+      },
+      "intro": {
+        "af": "Beloftes vir tye van finansiële druk, werkloosheid, stygende pryse en skuldlas — ’n Vader wat presies weet wat jy nodig het.",
+        "en": "Promises for financial pressure, unemployment, rising costs, and debt — a Father who knows exactly what you need."
+      },
+      "moods": [
+        "druk",
+        "angs"
+      ],
+      "passages": [
+        {
+          "book": "php",
+          "ch": 4,
+          "vs": 19,
+          "field": {
+            "af": "My God sal elke behoefte na Sy rykdom vervul",
+            "en": "My God will supply all your needs"
+          }
+        },
+        {
+          "book": "mat",
+          "ch": 6,
+          "vs": 25,
+          "field": {
+            "af": "Voëls van die hemel word gevoed — jy is meer werd",
+            "en": "Birds are fed — you are worth far more"
+          },
+          "vsEnd": 26
+        },
+        {
+          "book": "mat",
+          "ch": 6,
+          "vs": 31,
+          "field": {
+            "af": "Jou hemelse Vader weet wat jy nodig het",
+            "en": "Your heavenly Father knows what you need"
+          },
+          "vsEnd": 33
+        },
+        {
+          "book": "mat",
+          "ch": 7,
+          "vs": 7,
+          "field": {
+            "af": "Bid, soek en klop; jou Vader gee goeie gawes",
+            "en": "Ask, seek, knock; your Father gives good gifts"
+          },
+          "vsEnd": 11
+        },
+        {
+          "book": "psa",
+          "ch": 23,
+          "vs": 1,
+          "field": {
+            "af": "Die Here is my herder; niks sal my ontbreek nie",
+            "en": "The LORD is my shepherd; I shall not want"
+          }
+        },
+        {
+          "book": "psa",
+          "ch": 34,
+          "vs": 9,
+          "field": {
+            "af": "Wie die Here soek, het geen gebrek aan enige goed nie",
+            "en": "Those who seek the LORD lack no good thing"
+          },
+          "vsEnd": 10
+        },
+        {
+          "book": "psa",
+          "ch": 37,
+          "vs": 25,
+          "field": {
+            "af": "Die regverdige word nie verlaat nie",
+            "en": "The righteous is not forsaken"
+          }
+        },
+        {
+          "book": "psa",
+          "ch": 84,
+          "vs": 11,
+          "field": {
+            "af": "Die Here weerhou die goeie nie van wie opreg wandel nie",
+            "en": "The LORD withholds no good thing from the upright"
+          },
+          "vsEnd": 12
+        },
+        {
+          "book": "psa",
+          "ch": 145,
+          "vs": 15,
+          "field": {
+            "af": "Hy maak Sy hand oop en versadig alles wat leef",
+            "en": "He opens His hand and satisfies every living thing"
+          },
+          "vsEnd": 16
+        },
+        {
+          "book": "pro",
+          "ch": 3,
+          "vs": 5,
+          "field": {
+            "af": "Vertrou met jou hele hart en Hy maak jou paaie gelyk",
+            "en": "Trust with all your heart and He directs your paths"
+          },
+          "vsEnd": 6
+        },
+        {
+          "book": "pro",
+          "ch": 10,
+          "vs": 22,
+          "field": {
+            "af": "Die seën van die Here maak ryk sonder hartseer",
+            "en": "The LORD’s blessing enriches without sorrow"
+          }
+        },
+        {
+          "book": "2co",
+          "ch": 9,
+          "vs": 8,
+          "field": {
+            "af": "God kan alle genade oorvloedig laat word",
+            "en": "God is able to make all grace abound"
+          }
+        },
+        {
+          "book": "heb",
+          "ch": 13,
+          "vs": 5,
+          "field": {
+            "af": "Wees tevrede; Ek sal jou nooit begewe of verlaat nie",
+            "en": "Be content; I will never leave or forsake you"
+          },
+          "vsEnd": 6
+        },
+        {
+          "book": "luk",
+          "ch": 12,
+          "vs": 24,
+          "field": {
+            "af": "As God so die lelies klee, hoeveel te meer vir julle",
+            "en": "If God clothes the lilies, how much more you"
+          },
+          "vsEnd": 28
+        },
+        {
+          "book": "jer",
+          "ch": 17,
+          "vs": 7,
+          "field": {
+            "af": "’n Boom by water wat selfs in droogte vrug dra",
+            "en": "A tree by water bearing fruit even in drought"
+          },
+          "vsEnd": 8
+        },
+        {
+          "book": "mal",
+          "ch": 3,
+          "vs": 10,
+          "field": {
+            "af": "Vensters van die hemel oop vir oorvloedige seën",
+            "en": "Floodgates of heaven opened in blessing"
+          }
+        },
+        {
+          "book": "deu",
+          "ch": 28,
+          "vs": 12,
+          "field": {
+            "af": "Die Here seën al die werk van jou hand",
+            "en": "The LORD blesses all the work of your hands"
+          }
+        }
+      ]
+    },
+    {
+      "id": "genesing",
+      "slug": "genesing",
+      "title": {
+        "af": "Genesing & Krag",
+        "en": "Healing & Strength"
+      },
+      "subtitle": {
+        "af": "Beloftes vir siekte, pyn en moeë liggame",
+        "en": "Promises for illness, pain, and weary bodies"
+      },
+      "intro": {
+        "af": "Skrifwoorde van hoop vir kroniese siekte, operasie, herstel, siek kinders en dae wanneer jou liggaam nie wil saamwerk nie.",
+        "en": "Scripture of hope for chronic illness, recovery, sick children, and days when your body cannot keep pace."
+      },
+      "moods": [
+        "moeg",
+        "rou",
+        "angs"
+      ],
+      "passages": [
+        {
+          "book": "psa",
+          "ch": 103,
+          "vs": 1,
+          "field": {
+            "af": "Hy vergewe alle ongeregtigheid en genees alle krankhede",
+            "en": "He forgives all iniquity and heals all diseases"
+          },
+          "vsEnd": 5
+        },
+        {
+          "book": "psa",
+          "ch": 147,
+          "vs": 3,
+          "field": {
+            "af": "Hy genees gebroke harte en verbind hulle wonde",
+            "en": "He heals the brokenhearted and binds up wounds"
+          }
+        },
+        {
+          "book": "psa",
+          "ch": 41,
+          "vs": 3,
+          "field": {
+            "af": "Die Here ondersteun op die siekbed",
+            "en": "The LORD sustains on the sickbed"
+          }
+        },
+        {
+          "book": "psa",
+          "ch": 30,
+          "vs": 2,
+          "field": {
+            "af": "Ek het geroep en U het my gesond gemaak",
+            "en": "I cried out and You healed me"
+          },
+          "vsEnd": 3
+        },
+        {
+          "book": "psa",
+          "ch": 73,
+          "vs": 25,
+          "field": {
+            "af": "Al beswyk my vlees, God is die rots van my hart",
+            "en": "Though my flesh fails, God is my heart’s strength"
+          },
+          "vsEnd": 26
+        },
+        {
+          "book": "isa",
+          "ch": 53,
+          "vs": 4,
+          "field": {
+            "af": "Hy het ons krankhede gedra; deur Sy wonde genesing",
+            "en": "He bore our infirmities; by His wounds healing"
+          },
+          "vsEnd": 5
+        },
+        {
+          "book": "isa",
+          "ch": 40,
+          "vs": 29,
+          "field": {
+            "af": "Hy gee die vermoeide krag en vermeerder sterkte",
+            "en": "He gives strength to the weary"
+          },
+          "vsEnd": 31
+        },
+        {
+          "book": "jer",
+          "ch": 17,
+          "vs": 14,
+          "field": {
+            "af": "Maak my gesond, Here, dan sal ek gesond word",
+            "en": "Heal me, LORD, and I will be healed"
+          }
+        },
+        {
+          "book": "jer",
+          "ch": 30,
+          "vs": 17,
+          "field": {
+            "af": "Ek sal genesing tot stand laat kom en wonde heelmaak",
+            "en": "I will restore health and heal your wounds"
+          }
+        },
+        {
+          "book": "exo",
+          "ch": 15,
+          "vs": 26,
+          "field": {
+            "af": "Ek is die Here wat jou gesond maak",
+            "en": "I am the LORD who heals you"
+          }
+        },
+        {
+          "book": "mal",
+          "ch": 4,
+          "vs": 2,
+          "field": {
+            "af": "Die son van geregtigheid sal opgaan met genesing in Sy vleuels",
+            "en": "Sun of righteousness rising with healing in its wings"
+          }
+        },
+        {
+          "book": "mat",
+          "ch": 8,
+          "vs": 16,
+          "field": {
+            "af": "Hy het ons swakhede op Hom geneem",
+            "en": "He took up our infirmities"
+          },
+          "vsEnd": 17
+        },
+        {
+          "book": "jas",
+          "ch": 5,
+          "vs": 14,
+          "field": {
+            "af": "Die gebed van die geloof sal die kranke red",
+            "en": "The prayer of faith will raise the sick"
+          },
+          "vsEnd": 16
+        },
+        {
+          "book": "2co",
+          "ch": 4,
+          "vs": 16,
+          "field": {
+            "af": "Die innerlike mens word dag ná dag vernuwe",
+            "en": "Our inner self is renewed day by day"
+          },
+          "vsEnd": 17
+        },
+        {
+          "book": "2co",
+          "ch": 12,
+          "vs": 9,
+          "field": {
+            "af": "My genade is vir jou genoeg in swakheid",
+            "en": "My grace is sufficient in weakness"
+          },
+          "vsEnd": 10
+        },
+        {
+          "book": "rom",
+          "ch": 8,
+          "vs": 11,
+          "field": {
+            "af": "Die Gees wat Jesus opgewek het, leef ook in jou liggaam",
+            "en": "The Spirit who raised Jesus gives life to your mortal body"
+          }
+        },
+        {
+          "book": "rev",
+          "ch": 21,
+          "vs": 4,
+          "field": {
+            "af": "Geen pyn, dood of droefheid meer in die nuwe skepping",
+            "en": "No more pain, death, or crying"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vertroosting",
+      "slug": "vertroosting",
+      "title": {
+        "af": "Vertroosting in Rou & Seer",
+        "en": "Comfort in Grief & Sorrow"
+      },
+      "subtitle": {
+        "af": "God se nabyheid wanneer trane loop",
+        "en": "God’s closeness when tears fall"
+      },
+      "intro": {
+        "af": "Wanneer ’n geliefde wegval, ’n droom breek of jy net stil by ’n graf staan — hierdie beloftes hou jou vas.",
+        "en": "When someone you love is gone, a dream breaks, or you stand quietly beside a grave — these promises hold you."
+      },
+      "moods": [
+        "rou",
+        "eensaam"
+      ],
+      "passages": [
+        {
+          "book": "2co",
+          "ch": 1,
+          "vs": 3,
+          "field": {
+            "af": "Die Vader van ontferminge en God van alle vertroosting",
+            "en": "Father of compassion and God of all comfort"
+          },
+          "vsEnd": 4
+        },
+        {
+          "book": "psa",
+          "ch": 34,
+          "vs": 17,
+          "field": {
+            "af": "Die Here is naby die gebroke hart en verslae gees",
+            "en": "The LORD is near the brokenhearted"
+          },
+          "vsEnd": 18
+        },
+        {
+          "book": "mat",
+          "ch": 5,
+          "vs": 4,
+          "field": {
+            "af": "Salig is die wat treur, want hulle sal vertroos word",
+            "en": "Blessed are those who mourn; they will be comforted"
+          }
+        },
+        {
+          "book": "jhn",
+          "ch": 11,
+          "vs": 25,
+          "field": {
+            "af": "Ek is die opstanding en die lewe",
+            "en": "I am the resurrection and the life"
+          },
+          "vsEnd": 26
+        },
+        {
+          "book": "jhn",
+          "ch": 11,
+          "vs": 35,
+          "field": {
+            "af": "Jesus het self geween uit diepe meelewing",
+            "en": "Jesus wept in deep compassion"
+          },
+          "vsEnd": 36
+        },
+        {
+          "book": "1th",
+          "ch": 4,
+          "vs": 13,
+          "field": {
+            "af": "Treur nie sonder hoop nie; Jesus bring ons weer saam",
+            "en": "Do not grieve without hope; God will bring them with Jesus"
+          },
+          "vsEnd": 14
+        },
+        {
+          "book": "lam",
+          "ch": 3,
+          "vs": 22,
+          "field": {
+            "af": "Sy barmhartighede is elke môre nuut",
+            "en": "His mercies are new every morning"
+          },
+          "vsEnd": 23
+        },
+        {
+          "book": "lam",
+          "ch": 3,
+          "vs": 31,
+          "field": {
+            "af": "Hy verstoot nie vir ewig nie, maar ontferm Hom",
+            "en": "He does not cast off forever, but shows compassion"
+          },
+          "vsEnd": 33
+        },
+        {
+          "book": "psa",
+          "ch": 23,
+          "vs": 4,
+          "field": {
+            "af": "In die dal van doodskaduwee vertroos U stok en staf my",
+            "en": "Your rod and staff comfort me in the valley"
+          }
+        },
+        {
+          "book": "psa",
+          "ch": 30,
+          "vs": 5,
+          "field": {
+            "af": "Saans vernag die geween, maar smôrens is daar gejuig",
+            "en": "Weeping stays for the night, joy comes in the morning"
+          }
+        },
+        {
+          "book": "psa",
+          "ch": 56,
+          "vs": 8,
+          "field": {
+            "af": "Al my trane is in U kruik en boek opgeteken",
+            "en": "My tears are kept in Your bottle and book"
+          }
+        },
+        {
+          "book": "psa",
+          "ch": 116,
+          "vs": 15,
+          "field": {
+            "af": "Kosbaar is die dood van Sy gunsgenote",
+            "en": "Precious is the death of His faithful"
+          }
+        },
+        {
+          "book": "psa",
+          "ch": 126,
+          "vs": 5,
+          "field": {
+            "af": "Wie met trane saai, sal met gejuig maai",
+            "en": "Those who sow in tears will reap with joy"
+          },
+          "vsEnd": 6
+        },
+        {
+          "book": "isa",
+          "ch": 49,
+          "vs": 15,
+          "field": {
+            "af": "Ek sal jou nooit vergeet nie; op My handpalms gegraveer",
+            "en": "I will never forget you; engraved on My palms"
+          },
+          "vsEnd": 16
+        },
+        {
+          "book": "isa",
+          "ch": 61,
+          "vs": 1,
+          "field": {
+            "af": "Sieraad vir as, vreugde-olie vir treurigheid",
+            "en": "Beauty for ashes, oil of joy for mourning"
+          },
+          "vsEnd": 3
+        },
+        {
+          "book": "jhn",
+          "ch": 14,
+          "vs": 1,
+          "field": {
+            "af": "In My Vader se huis is daar baie wonings",
+            "en": "In My Father’s house are many rooms"
+          },
+          "vsEnd": 3
+        },
+        {
+          "book": "rev",
+          "ch": 7,
+          "vs": 17,
+          "field": {
+            "af": "God self sal al die trane van hulle oë afvee",
+            "en": "God Himself will wipe every tear from their eyes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vergifnis",
+      "slug": "vergifnis",
+      "title": {
+        "af": "Vergifnis & Nuwe Begin",
+        "en": "Forgiveness & Fresh Start"
+      },
+      "subtitle": {
+        "af": "Genade wat jou skuld volkome uitwis",
+        "en": "Grace that washes guilt completely clean"
+      },
+      "intro": {
+        "af": "Jy hoef nie in skaamte weg te kruip nie. Hierdie beloftes verklaar hoe volledig God deur Christus vergewe en herstel.",
+        "en": "You do not have to hide in shame. These promises declare how completely God forgives, cleanses, and restores through Christ."
+      },
+      "moods": [
+        "skuld",
+        "twyfel"
+      ],
+      "passages": [
+        {
+          "book": "1jn",
+          "ch": 1,
+          "vs": 7,
+          "field": {
+            "af": "As ons bely, is Hy getrou om te vergewe en te reinig",
+            "en": "If we confess, He is faithful to forgive and cleanse"
+          },
+          "vsEnd": 9
+        },
+        {
+          "book": "rom",
+          "ch": 8,
+          "vs": 1,
+          "field": {
+            "af": "Geen veroordeling meer vir wie in Christus Jesus is nie",
+            "en": "No condemnation for those in Christ Jesus"
+          },
+          "vsEnd": 2
+        },
+        {
+          "book": "psa",
+          "ch": 103,
+          "vs": 10,
+          "field": {
+            "af": "So ver as oos van wes verwyder Hy ons oortredinge",
+            "en": "As far as east from west He removes our sins"
+          },
+          "vsEnd": 13
+        },
+        {
+          "book": "psa",
+          "ch": 32,
+          "vs": 1,
+          "field": {
+            "af": "Gelukkig is hy wie se oortreding vergewe is",
+            "en": "Blessed is the one whose transgression is forgiven"
+          },
+          "vsEnd": 2
+        },
+        {
+          "book": "psa",
+          "ch": 51,
+          "vs": 10,
+          "field": {
+            "af": "Skep vir my ’n rein hart en gee weer blydskap",
+            "en": "Create a clean heart and restore joy"
+          },
+          "vsEnd": 12
+        },
+        {
+          "book": "isa",
+          "ch": 1,
+          "vs": 18,
+          "field": {
+            "af": "Al was sondes soos skarlaken, dit word wit soos sneeu",
+            "en": "Though scarlet, your sins shall be white as snow"
+          }
+        },
+        {
+          "book": "isa",
+          "ch": 43,
+          "vs": 25,
+          "field": {
+            "af": "Ek delg jou oortredinge uit en dink nie meer aan jou sonde nie",
+            "en": "I blot out your transgressions and remember them no more"
+          }
+        },
+        {
+          "book": "isa",
+          "ch": 44,
+          "vs": 22,
+          "field": {
+            "af": "Ek vee jou sondes weg soos ’n miswolk; keer terug na My",
+            "en": "I sweep away your sins like a cloud; return to Me"
+          }
+        },
+        {
+          "book": "jer",
+          "ch": 31,
+          "vs": 34,
+          "field": {
+            "af": "Ek sal aan hulle sonde nooit meer dink nie",
+            "en": "I will remember their sins no more"
+          }
+        },
+        {
+          "book": "mic",
+          "ch": 7,
+          "vs": 18,
+          "field": {
+            "af": "Hy werp al ons sondes in die dieptes van die see",
+            "en": "He casts all our sins into the depths of the sea"
+          },
+          "vsEnd": 19
+        },
+        {
+          "book": "zec",
+          "ch": 3,
+          "vs": 3,
+          "field": {
+            "af": "Neem die vuil klere weg en beklee met feesklere",
+            "en": "Remove filthy garments and clothe in clean robes"
+          },
+          "vsEnd": 4
+        },
+        {
+          "book": "luk",
+          "ch": 15,
+          "vs": 20,
+          "field": {
+            "af": "Die Vader omhels die verlore kind wat huistoe kom",
+            "en": "The Father embraces the prodigal coming home"
+          },
+          "vsEnd": 24
+        },
+        {
+          "book": "jhn",
+          "ch": 8,
+          "vs": 11,
+          "field": {
+            "af": "Ook Ek veroordeel jou nie; gaan en sondig nie meer nie",
+            "en": "Neither do I condemn you; go and sin no more"
+          }
+        },
+        {
+          "book": "2co",
+          "ch": 5,
+          "vs": 17,
+          "field": {
+            "af": "’n Nuwe skepping in Christus, versoen met God",
+            "en": "A new creation in Christ, reconciled to God"
+          },
+          "vsEnd": 19
+        },
+        {
+          "book": "eph",
+          "ch": 1,
+          "vs": 7,
+          "field": {
+            "af": "Verlossing en vergifnis na die rykdom van Sy genade",
+            "en": "Redemption and forgiveness by His riches of grace"
+          }
+        },
+        {
+          "book": "col",
+          "ch": 2,
+          "vs": 13,
+          "field": {
+            "af": "Alle skuldbrief op die kruis vasgenael",
+            "en": "Certificate of debt nailed to the cross"
+          },
+          "vsEnd": 14
+        },
+        {
+          "book": "1jn",
+          "ch": 2,
+          "vs": 1,
+          "field": {
+            "af": "Ons het ’n Voorspraak by die Vader, Jesus Christus",
+            "en": "We have an Advocate with the Father"
+          },
+          "vsEnd": 2
+        }
+      ]
+    },
+    {
+      "id": "wysheid",
+      "slug": "wysheid",
+      "title": {
+        "af": "Wysheid & Leiding",
+        "en": "Wisdom & Guidance"
+      },
+      "subtitle": {
+        "af": "Lig op jou pad vir elke moeilike besluit",
+        "en": "Light on your path for hard decisions"
+      },
+      "intro": {
+        "af": "Wanneer jy nie weet watter werk, verhuising, finansiële stap of verhoudingskeuse om te maak nie, beloof God om jou te lei.",
+        "en": "When you cannot see which job, move, financial choice, or step to take next, God promises generous wisdom and clear direction."
+      },
+      "moods": [
+        "twyfel",
+        "angs",
+        "druk"
+      ],
+      "passages": [
+        {
+          "book": "jas",
+          "ch": 1,
+          "vs": 5,
+          "field": {
+            "af": "Vra wysheid van God; Hy gee mildelik sonder om te verwyt",
+            "en": "Ask God for wisdom; He gives generously"
+          },
+          "vsEnd": 6
+        },
+        {
+          "book": "pro",
+          "ch": 3,
+          "vs": 5,
+          "field": {
+            "af": "Vertrou met jou hele hart en Hy sal jou paaie gelyk maak",
+            "en": "Trust with all your heart and He directs your paths"
+          },
+          "vsEnd": 6
+        },
+        {
+          "book": "psa",
+          "ch": 32,
+          "vs": 8,
+          "field": {
+            "af": "Ek sal jou onderrig en raad gee met My oog op jou",
+            "en": "I will instruct and counsel you with My eye on you"
+          }
+        },
+        {
+          "book": "psa",
+          "ch": 25,
+          "vs": 4,
+          "field": {
+            "af": "Maak my U weë bekend en lei my in U waarheid",
+            "en": "Show me Your ways and lead me in Your truth"
+          },
+          "vsEnd": 5
+        },
+        {
+          "book": "psa",
+          "ch": 119,
+          "vs": 105,
+          "field": {
+            "af": "U woord is ’n lamp vir my voet en ’n lig vir my pad",
+            "en": "Your word is a lamp to my feet and light to my path"
+          }
+        },
+        {
+          "book": "psa",
+          "ch": 143,
+          "vs": 8,
+          "field": {
+            "af": "Maak my bekend die pad wat ek moet gaan",
+            "en": "Make known to me the way I should go"
+          }
+        },
+        {
+          "book": "isa",
+          "ch": 30,
+          "vs": 21,
+          "field": {
+            "af": "’n Stem agter jou: Dit is die weg, wandel daarop",
+            "en": "A voice behind you: This is the way, walk in it"
+          }
+        },
+        {
+          "book": "isa",
+          "ch": 48,
+          "vs": 17,
+          "field": {
+            "af": "Die Here leer jou wat heilsaam is en lei jou op die weg",
+            "en": "The LORD teaches what is best and leads you"
+          }
+        },
+        {
+          "book": "isa",
+          "ch": 58,
+          "vs": 11,
+          "field": {
+            "af": "Die Here sal jou gedurigdeur lei en jou siel versadig",
+            "en": "The LORD will guide you continually"
+          }
+        },
+        {
+          "book": "pro",
+          "ch": 2,
+          "vs": 6,
+          "field": {
+            "af": "Uit Sy mond kom kennis en verstand vir opregtes",
+            "en": "From His mouth come knowledge and understanding"
+          },
+          "vsEnd": 8
+        },
+        {
+          "book": "pro",
+          "ch": 16,
+          "vs": 3,
+          "field": {
+            "af": "Laat jou werke aan die Here oor, dan sal jou planne slaag",
+            "en": "Commit your works to the LORD and plans succeed"
+          }
+        },
+        {
+          "book": "pro",
+          "ch": 16,
+          "vs": 9,
+          "field": {
+            "af": "Die mens se hart dink sy weg uit, maar die Here rig die tree",
+            "en": "A man plans his way, but the LORD directs his steps"
+          }
+        },
+        {
+          "book": "pro",
+          "ch": 24,
+          "vs": 3,
+          "field": {
+            "af": "Deur wysheid word ’n huis gebou en gevestig",
+            "en": "By wisdom a house is built and established"
+          },
+          "vsEnd": 4
+        },
+        {
+          "book": "jer",
+          "ch": 33,
+          "vs": 3,
+          "field": {
+            "af": "Roep My aan en Ek sal jou groot, onbegryplike dinge wys",
+            "en": "Call to Me and I will show you great things"
+          }
+        },
+        {
+          "book": "jhn",
+          "ch": 16,
+          "vs": 13,
+          "field": {
+            "af": "Die Gees van waarheid lei jou in die volle waarheid",
+            "en": "The Spirit of truth guides into all truth"
+          }
+        },
+        {
+          "book": "col",
+          "ch": 1,
+          "vs": 9,
+          "field": {
+            "af": "Vervul met kennis van Sy wil in alle geestelike wysheid",
+            "en": "Filled with knowledge of His will in wisdom"
+          },
+          "vsEnd": 10
+        },
+        {
+          "book": "psa",
+          "ch": 37,
+          "vs": 23,
+          "field": {
+            "af": "Deur die Here word die gange van ’n man bevestig",
+            "en": "The steps of a man are established by the LORD"
+          },
+          "vsEnd": 24
+        }
+      ]
+    },
+    {
+      "id": "huwelik",
+      "slug": "huwelik",
+      "title": {
+        "af": "Huwelik & Verbond",
+        "en": "Marriage & Covenant"
+      },
+      "subtitle": {
+        "af": "Beloftes vir eenheid, sagmoedigheid en trou",
+        "en": "Promises for unity, tenderness, and faithfulness"
+      },
+      "intro": {
+        "af": "Skrifgedeeltes om liefde te voed, wonde te genees en vrede binne jou huis en huwelik te bewaar.",
+        "en": "Passages to nourish covenant love, heal misunderstandings, and guard gentleness inside your home and marriage."
+      },
+      "moods": [
+        "druk",
+        "rou",
+        "moeg"
+      ],
+      "passages": [
+        {
+          "book": "1co",
+          "ch": 13,
+          "vs": 4,
+          "field": {
+            "af": "Liefde is lankmoedig, vriendelik en bedek alles",
+            "en": "Love is patient, kind, and endures all things"
+          },
+          "vsEnd": 7
+        },
+        {
+          "book": "eph",
+          "ch": 4,
+          "vs": 2,
+          "field": {
+            "af": "Verdra mekaar in nederigheid, sagmoedigheid en vrede",
+            "en": "Bear with one another in humility and peace"
+          },
+          "vsEnd": 3
+        },
+        {
+          "book": "eph",
+          "ch": 4,
+          "vs": 26,
+          "field": {
+            "af": "Moenie kwaad oor die nag laat staan nie",
+            "en": "Do not let the sun go down on anger"
+          },
+          "vsEnd": 27
+        },
+        {
+          "book": "eph",
+          "ch": 4,
+          "vs": 31,
+          "field": {
+            "af": "Wees vriendelik, vol ontferming en vergewensgesind",
+            "en": "Be kind, tenderhearted, and forgiving"
+          },
+          "vsEnd": 32
+        },
+        {
+          "book": "eph",
+          "ch": 5,
+          "vs": 25,
+          "field": {
+            "af": "Liefde wat selfopofferend dien soos Christus",
+            "en": "Self-giving love as Christ loved"
+          }
+        },
+        {
+          "book": "col",
+          "ch": 3,
+          "vs": 12,
+          "field": {
+            "af": "Beklee met ontferming en bind alles saam met liefde",
+            "en": "Clothe yourselves with compassion and love"
+          },
+          "vsEnd": 14
+        },
+        {
+          "book": "1pe",
+          "ch": 3,
+          "vs": 7,
+          "field": {
+            "af": "Leef met begrip en eer sodat gebede nie verhinder word nie",
+            "en": "Live with understanding and honor"
+          }
+        },
+        {
+          "book": "1pe",
+          "ch": 4,
+          "vs": 8,
+          "field": {
+            "af": "Vurige liefde bedek ’n menigte van sondes",
+            "en": "Deep love covers a multitude of sins"
+          }
+        },
+        {
+          "book": "ecc",
+          "ch": 4,
+          "vs": 9,
+          "field": {
+            "af": "Twee is beter as een; ’n driedubbele tou breek nie gou nie",
+            "en": "Two are better than one; a threefold cord holds"
+          },
+          "vsEnd": 12
+        },
+        {
+          "book": "sng",
+          "ch": 8,
+          "vs": 6,
+          "field": {
+            "af": "Sterk soos die dood is die liefde; baie waters blus dit nie",
+            "en": "Love is strong as death; many waters cannot quench it"
+          },
+          "vsEnd": 7
+        },
+        {
+          "book": "pro",
+          "ch": 12,
+          "vs": 18,
+          "field": {
+            "af": "Die tong van die wyse bring genesing in die huis",
+            "en": "The tongue of the wise brings healing"
+          }
+        },
+        {
+          "book": "pro",
+          "ch": 15,
+          "vs": 1,
+          "field": {
+            "af": "’n Sagte antwoord keer grimmigheid af",
+            "en": "A gentle answer turns away wrath"
+          }
+        },
+        {
+          "book": "pro",
+          "ch": 19,
+          "vs": 11,
+          "field": {
+            "af": "Dis ’n eer om ’n oortreding te vergewe",
+            "en": "It is a virtue to overlook an offense"
+          }
+        },
+        {
+          "book": "jas",
+          "ch": 1,
+          "vs": 19,
+          "field": {
+            "af": "Gou om te hoor, stadig om te praat",
+            "en": "Quick to listen, slow to speak"
+          },
+          "vsEnd": 20
+        },
+        {
+          "book": "mrk",
+          "ch": 10,
+          "vs": 8,
+          "field": {
+            "af": "Nie meer twee nie, maar een vlees deur God saamgevoeg",
+            "en": "No longer two, but one flesh joined by God"
+          },
+          "vsEnd": 9
+        },
+        {
+          "book": "rut",
+          "ch": 1,
+          "vs": 16,
+          "field": {
+            "af": "Die mooi belofte van troue lewenslange verbintenis",
+            "en": "Faithful lifelong covenant devotion"
+          }
+        },
+        {
+          "book": "1jn",
+          "ch": 4,
+          "vs": 18,
+          "field": {
+            "af": "Ons het lief omdat Hy ons eerste liefgehad het",
+            "en": "We love because He first loved us"
+          },
+          "vsEnd": 19
+        }
+      ]
+    },
+    {
+      "id": "ouerskap",
+      "slug": "ouerskap",
+      "title": {
+        "af": "Ouerskap & Kinders",
+        "en": "Parenting & Children"
+      },
+      "subtitle": {
+        "af": "Genade vir ouers, grootouers en jong lewens",
+        "en": "Grace for parents, grandparents, and growing children"
+      },
+      "intro": {
+        "af": "Beloftes vir uitgeputte ouers, enkelouers, bekommerde gebede vir volwasse kinders en saamgestelde huishoudings.",
+        "en": "Promises for tired parents, single parents, praying grandparents, and households trusting God with their children’s future."
+      },
+      "moods": [
+        "moeg",
+        "angs",
+        "druk"
+      ],
+      "passages": [
+        {
+          "book": "pro",
+          "ch": 22,
+          "vs": 6,
+          "field": {
+            "af": "Plant God se weg vroeg in; dit wyk nie as hy oud word nie",
+            "en": "Train up a child in the way he should go"
+          }
+        },
+        {
+          "book": "isa",
+          "ch": 54,
+          "vs": 13,
+          "field": {
+            "af": "Al jou kinders sal deur die Here geleer wees met groot vrede",
+            "en": "All your children taught by the LORD, great peace"
+          }
+        },
+        {
+          "book": "isa",
+          "ch": 40,
+          "vs": 11,
+          "field": {
+            "af": "Hy dra die lammers in Sy arms en lei moeders sagkens",
+            "en": "He gathers lambs in His arms and gently leads"
+          }
+        },
+        {
+          "book": "psa",
+          "ch": 127,
+          "vs": 3,
+          "field": {
+            "af": "Kinders is ’n erfdeel en loon van die Here",
+            "en": "Children are a heritage and reward from the LORD"
+          },
+          "vsEnd": 5
+        },
+        {
+          "book": "psa",
+          "ch": 128,
+          "vs": 1,
+          "field": {
+            "af": "Seën oor jou tafel en gesin",
+            "en": "Blessing over your table and household"
+          },
+          "vsEnd": 4
+        },
+        {
+          "book": "psa",
+          "ch": 103,
+          "vs": 13,
+          "field": {
+            "af": "Soos ’n vader hom ontferm oor die kinders",
+            "en": "As a father has compassion on his children"
+          }
+        },
+        {
+          "book": "psa",
+          "ch": 103,
+          "vs": 17,
+          "field": {
+            "af": "Die Here se goedertierenheid strek tot kindskinders",
+            "en": "The LORD’s loving devotion reaches to children’s children"
+          },
+          "vsEnd": 18
+        },
+        {
+          "book": "psa",
+          "ch": 68,
+          "vs": 5,
+          "field": {
+            "af": "Vader van die wese en beskermer van weduwees",
+            "en": "Father of the fatherless, defender of widows"
+          },
+          "vsEnd": 6
+        },
+        {
+          "book": "deu",
+          "ch": 6,
+          "vs": 6,
+          "field": {
+            "af": "Prent God se woorde sagkens in jou huis in",
+            "en": "Teach God’s words diligently at home"
+          },
+          "vsEnd": 7
+        },
+        {
+          "book": "eph",
+          "ch": 6,
+          "vs": 4,
+          "field": {
+            "af": "Voed kinders op sonder om hulle te verbitterd te maak",
+            "en": "Raise children in the Lord without provoking anger"
+          }
+        },
+        {
+          "book": "col",
+          "ch": 3,
+          "vs": 21,
+          "field": {
+            "af": "Moenie kinders ontmoedig laat word nie",
+            "en": "Do not discourage your children"
+          }
+        },
+        {
+          "book": "luk",
+          "ch": 18,
+          "vs": 16,
+          "field": {
+            "af": "Laat die kindertjies na My toe kom",
+            "en": "Let the little children come to Me"
+          }
+        },
+        {
+          "book": "2ti",
+          "ch": 3,
+          "vs": 15,
+          "field": {
+            "af": "Van kleins af die heilige Skrifte geken",
+            "en": "Known the Holy Scriptures from infancy"
+          }
+        },
+        {
+          "book": "jer",
+          "ch": 29,
+          "vs": 11,
+          "field": {
+            "af": "God het gedagtes van vrede en ’n toekoms ook vir jou kind",
+            "en": "Plans of peace and a future for your child"
+          },
+          "vsEnd": 12
+        },
+        {
+          "book": "jos",
+          "ch": 24,
+          "vs": 15,
+          "field": {
+            "af": "Ek en my huis, ons sal die Here dien",
+            "en": "As for me and my house, we will serve the LORD"
+          }
+        },
+        {
+          "book": "num",
+          "ch": 6,
+          "vs": 24,
+          "field": {
+            "af": "Die seën van die Here oor elke kind se naam",
+            "en": "The LORD’s blessing over each child"
+          },
+          "vsEnd": 26
+        },
+        {
+          "book": "luk",
+          "ch": 15,
+          "vs": 20,
+          "field": {
+            "af": "Die Vader kyk nog steeds uit na elke kind wat dwaal",
+            "en": "The Father watches with open arms for returning children"
+          }
+        }
+      ]
+    },
+    {
+      "id": "moed",
+      "slug": "moed",
+      "title": {
+        "af": "Moed & Volharding",
+        "en": "Courage & Perseverance"
+      },
+      "subtitle": {
+        "af": "Vaste krag as jy wil tou opgooi",
+        "en": "Steady strength when you want to quit"
+      },
+      "intro": {
+        "af": "Wanneer die stryd lank aanhou en jy moeg word om vas te byt, herinner hierdie verse jou wie voor jou uit loop.",
+        "en": "When the struggle drags on and you feel ready to give up, these verses remind you who walks ahead of you."
+      },
+      "moods": [
+        "moeg",
+        "onveilig",
+        "twyfel"
+      ],
+      "passages": [
+        {
+          "book": "jos",
+          "ch": 1,
+          "vs": 9,
+          "field": {
+            "af": "Wees sterk en vol moed; die Here is oral met jou",
+            "en": "Be strong and courageous; the LORD is with you"
+          }
+        },
+        {
+          "book": "deu",
+          "ch": 31,
+          "vs": 8,
+          "field": {
+            "af": "Die Here self trek voor jou uit en laat jou nie in die steek nie",
+            "en": "The LORD Himself goes before you"
+          }
+        },
+        {
+          "book": "isa",
+          "ch": 41,
+          "vs": 10,
+          "field": {
+            "af": "Moenie angstig rondkyk nie; Ek versterk en help jou",
+            "en": "Do not be dismayed; I strengthen and help you"
+          }
+        },
+        {
+          "book": "isa",
+          "ch": 40,
+          "vs": 29,
+          "field": {
+            "af": "Nuwe krag soos arendsvlerke vir wie wag",
+            "en": "Mount up with wings like eagles"
+          },
+          "vsEnd": 31
+        },
+        {
+          "book": "psa",
+          "ch": 27,
+          "vs": 13,
+          "field": {
+            "af": "Wag op die Here; wees sterk en laat jou hart sterk wees",
+            "en": "Wait for the LORD; be strong and take heart"
+          },
+          "vsEnd": 14
+        },
+        {
+          "book": "psa",
+          "ch": 31,
+          "vs": 23,
+          "field": {
+            "af": "Liefde aan die getroues; wees sterk en vol moed",
+            "en": "Love the LORD, His faithful; be strong and take heart"
+          },
+          "vsEnd": 24
+        },
+        {
+          "book": "psa",
+          "ch": 118,
+          "vs": 6,
+          "field": {
+            "af": "Die Here is vir my, ek vrees nie",
+            "en": "The LORD is for me; I will not be afraid"
+          }
+        },
+        {
+          "book": "1sa",
+          "ch": 30,
+          "vs": 6,
+          "field": {
+            "af": "Versterk jouself in die Here jou God",
+            "en": "Find strength in the LORD your God"
+          }
+        },
+        {
+          "book": "2ch",
+          "ch": 20,
+          "vs": 15,
+          "field": {
+            "af": "Moenie vrees nie — die stryd is nie julle s’n nie, maar God s’n",
+            "en": "Do not fear — the battle is God’s"
+          }
+        },
+        {
+          "book": "heb",
+          "ch": 12,
+          "vs": 1,
+          "field": {
+            "af": "Loop die wedloop met volharding en kyk na Jesus",
+            "en": "Run the race with endurance, looking to Jesus"
+          },
+          "vsEnd": 3
+        },
+        {
+          "book": "gal",
+          "ch": 6,
+          "vs": 9,
+          "field": {
+            "af": "Moenie moeg word om goed te doen nie; op sy tyd sal ons maai",
+            "en": "Do not grow weary of doing good"
+          }
+        },
+        {
+          "book": "1co",
+          "ch": 15,
+          "vs": 58,
+          "field": {
+            "af": "Wees standvastig, onbeweeglik, altyd oorvloedig in die Here",
+            "en": "Be steadfast, immovable, knowing labor is not in vain"
+          }
+        },
+        {
+          "book": "1co",
+          "ch": 16,
+          "vs": 13,
+          "field": {
+            "af": "Waak, staan in die geloof, wees sterk en vol liefde",
+            "en": "Watch, stand firm in faith, be strong in love"
+          },
+          "vsEnd": 14
+        },
+        {
+          "book": "2ti",
+          "ch": 1,
+          "vs": 7,
+          "field": {
+            "af": "Gees van krag, liefde en selfbeheersing, nie vrees nie",
+            "en": "Spirit of power, love, and self-control"
+          }
+        },
+        {
+          "book": "rom",
+          "ch": 8,
+          "vs": 31,
+          "field": {
+            "af": "As God vir ons is, wie kan teen ons wees?",
+            "en": "If God is for us, who can be against us?"
+          },
+          "vsEnd": 32
+        },
+        {
+          "book": "rom",
+          "ch": 8,
+          "vs": 37,
+          "field": {
+            "af": "Meer as oorwinnaars deur Hom wat ons liefhet",
+            "en": "More than conquerors through Him who loved us"
+          },
+          "vsEnd": 39
+        },
+        {
+          "book": "jas",
+          "ch": 1,
+          "vs": 12,
+          "field": {
+            "af": "Salig is die man wat versoeking verdra en standhou",
+            "en": "Blessed is the one who endures under trial"
+          }
+        }
+      ]
+    },
+    {
+      "id": "werk",
+      "slug": "werk",
+      "title": {
+        "af": "Werk, Integriteit & Roeping",
+        "en": "Work, Integrity & Purpose"
+      },
+      "subtitle": {
+        "af": "Betekenis, eerlikheid en genade in jou dagtaak",
+        "en": "Dignity, honesty, and grace in daily labour"
+      },
+      "intro": {
+        "af": "Beloftes vir jou kantoor, werkswinkel, plaas, klaskamer of werksoektog — waar elke eerlike daad vir die Here tel.",
+        "en": "Promises for your office, workshop, farm, classroom, or job search — where every honest task matters before the Lord."
+      },
+      "moods": [
+        "druk",
+        "moeg"
+      ],
+      "passages": [
+        {
+          "book": "col",
+          "ch": 3,
+          "vs": 23,
+          "field": {
+            "af": "Doen alles van harte asof vir die Here en nie vir mense nie",
+            "en": "Work heartily as for the Lord, not for men"
+          },
+          "vsEnd": 24
+        },
+        {
+          "book": "col",
+          "ch": 3,
+          "vs": 17,
+          "field": {
+            "af": "Alles in woord of daad in die Naam van die Here Jesus",
+            "en": "Everything in word or deed in Jesus’ name"
+          }
+        },
+        {
+          "book": "psa",
+          "ch": 90,
+          "vs": 17,
+          "field": {
+            "af": "Bevestig die werk van ons hande oor ons",
+            "en": "Establish the work of our hands"
+          }
+        },
+        {
+          "book": "psa",
+          "ch": 128,
+          "vs": 2,
+          "field": {
+            "af": "Die arbeid van jou hande sal jy sekerlik eet",
+            "en": "You will eat the fruit of your labor"
+          }
+        },
+        {
+          "book": "pro",
+          "ch": 10,
+          "vs": 9,
+          "field": {
+            "af": "Wie in opregtheid wandel, wandel veilig",
+            "en": "Whoever walks in integrity walks securely"
+          }
+        },
+        {
+          "book": "pro",
+          "ch": 11,
+          "vs": 1,
+          "field": {
+            "af": "Eerlike weegskaal en maat is ’n behae vir die Here",
+            "en": "Honest scales are the LORD’s delight"
+          }
+        },
+        {
+          "book": "pro",
+          "ch": 16,
+          "vs": 3,
+          "field": {
+            "af": "Laat jou werke aan die Here oor en jou planne sal vasstaan",
+            "en": "Commit your work to the LORD"
+          }
+        },
+        {
+          "book": "pro",
+          "ch": 22,
+          "vs": 29,
+          "field": {
+            "af": "Vaardigheid en getrouheid in jou werk word raakgesien",
+            "en": "Diligence and skill in your craft"
+          }
+        },
+        {
+          "book": "ecc",
+          "ch": 3,
+          "vs": 12,
+          "field": {
+            "af": "Om vreugde te vind in jou arbeid is ’n gawe van God",
+            "en": "Finding joy in your work is a gift of God"
+          },
+          "vsEnd": 13
+        },
+        {
+          "book": "ecc",
+          "ch": 9,
+          "vs": 10,
+          "field": {
+            "af": "Wat jou hand vind om te doen, doen dit met volle krag",
+            "en": "Whatever your hand finds to do, do it with all your might"
+          }
+        },
+        {
+          "book": "mic",
+          "ch": 6,
+          "vs": 8,
+          "field": {
+            "af": "Doen reg, bewys liefde en wandel nederig met jou God",
+            "en": "Act justly, love mercy, walk humbly"
+          }
+        },
+        {
+          "book": "eph",
+          "ch": 2,
+          "vs": 10,
+          "field": {
+            "af": "Sy maaksel, geskape vir goeie werke voorberei deur God",
+            "en": "His workmanship, created for good works"
+          }
+        },
+        {
+          "book": "1co",
+          "ch": 10,
+          "vs": 31,
+          "field": {
+            "af": "Doen alles tot eer van God",
+            "en": "Do everything to the glory of God"
+          }
+        },
+        {
+          "book": "1co",
+          "ch": 15,
+          "vs": 58,
+          "field": {
+            "af": "Julle arbeid in die Here is nie tevergeefs nie",
+            "en": "Your labor in the Lord is not in vain"
+          }
+        },
+        {
+          "book": "gal",
+          "ch": 6,
+          "vs": 9,
+          "field": {
+            "af": "Doen goed aan almal, veral in geduldige volharding",
+            "en": "Do good to all without growing weary"
+          },
+          "vsEnd": 10
+        },
+        {
+          "book": "luk",
+          "ch": 16,
+          "vs": 10,
+          "field": {
+            "af": "Getrouheid in klein dinge bou karakter vir groot sake",
+            "en": "Faithfulness in little matters much"
+          }
+        },
+        {
+          "book": "dan",
+          "ch": 6,
+          "vs": 4,
+          "field": {
+            "af": "Sonder nalatigheid of korrupsie voor mense en God",
+            "en": "Faithful and free of corruption under pressure"
+          },
+          "vsEnd": 5
+        }
+      ]
+    },
+    {
+      "id": "suid-afrika",
+      "slug": "suid-afrika",
+      "title": {
+        "af": "Hoop & Geregtigheid vir Suid-Afrika",
+        "en": "Hope & Justice for South Africa"
+      },
+      "subtitle": {
+        "af": "Lig, gebed en volharding vir ons land en mense",
+        "en": "Light, prayer, and perseverance for our nation"
+      },
+      "intro": {
+        "af": "Wanneer beurtkrag, onreg, misdaad en landmoegheid swaar druk, gee hierdie Skrifwoorde hoop om vir Suid-Afrika te bly bid en bou.",
+        "en": "When outages, injustice, crime, and national fatigue weigh heavy, these passages anchor prayer and active hope for South Africa."
+      },
+      "moods": [
+        "onveilig",
+        "druk",
+        "moeg"
+      ],
+      "passages": [
+        {
+          "book": "2ch",
+          "ch": 7,
+          "vs": 14,
+          "field": {
+            "af": "Verootmoediging, gebed en genesing van die land",
+            "en": "Humility, prayer, and healing of the land"
+          }
+        },
+        {
+          "book": "jer",
+          "ch": 29,
+          "vs": 7,
+          "field": {
+            "af": "Soek die vrede van die stad en bid vir haar tot die Here",
+            "en": "Seek the peace and prosperity of the city and pray"
+          }
+        },
+        {
+          "book": "amo",
+          "ch": 5,
+          "vs": 24,
+          "field": {
+            "af": "Laat die reg aanrol soos watergolwe en geregtigheid soos ’n stroom",
+            "en": "Let justice roll like a river and righteousness like a stream"
+          }
+        },
+        {
+          "book": "isa",
+          "ch": 1,
+          "vs": 17,
+          "field": {
+            "af": "Soek die reg, beteuel die verdrukker, beskerm wees en weduwee",
+            "en": "Seek justice, correct oppression, defend the vulnerable"
+          }
+        },
+        {
+          "book": "isa",
+          "ch": 60,
+          "vs": 1,
+          "field": {
+            "af": "Staan op en skyn, want jou lig kom te midde van duisternis",
+            "en": "Arise and shine, for your light comes in darkness"
+          },
+          "vsEnd": 2
+        },
+        {
+          "book": "jhn",
+          "ch": 1,
+          "vs": 4,
+          "field": {
+            "af": "Die lig skyn in die duisternis en die duisternis het dit nie oorweldig nie",
+            "en": "The light shines in darkness and is not overcome"
+          },
+          "vsEnd": 5
+        },
+        {
+          "book": "hab",
+          "ch": 2,
+          "vs": 3,
+          "field": {
+            "af": "Al vertoef die belofte, wag daarop; dit sal kom",
+            "en": "Though it lingers, wait for it; it will come"
+          }
+        },
+        {
+          "book": "hab",
+          "ch": 3,
+          "vs": 17,
+          "field": {
+            "af": "Selfs in tekort en droogte juig ek in die God van my heil",
+            "en": "Even when fields fail, I rejoice in the God of my salvation"
+          },
+          "vsEnd": 18
+        },
+        {
+          "book": "psa",
+          "ch": 33,
+          "vs": 12,
+          "field": {
+            "af": "Welgeluksalig die nasie wie se God die Here is",
+            "en": "Blessed is the nation whose God is the LORD"
+          }
+        },
+        {
+          "book": "psa",
+          "ch": 82,
+          "vs": 3,
+          "field": {
+            "af": "Doen reg aan die swakke en red die arme",
+            "en": "Defend the weak and rescue the needy"
+          },
+          "vsEnd": 4
+        },
+        {
+          "book": "psa",
+          "ch": 146,
+          "vs": 7,
+          "field": {
+            "af": "Die Here doen reg aan verdruktes en sorg vir die vreemdeling",
+            "en": "The LORD upholds the oppressed and watches over the vulnerable"
+          },
+          "vsEnd": 9
+        },
+        {
+          "book": "pro",
+          "ch": 14,
+          "vs": 34,
+          "field": {
+            "af": "Geregtigheid verhoog ’n volk",
+            "en": "Righteousness exalts a nation"
+          }
+        },
+        {
+          "book": "pro",
+          "ch": 31,
+          "vs": 8,
+          "field": {
+            "af": "Spreek vir die weerlose en oordeel regverdig",
+            "en": "Speak up for the voiceless and judge fairly"
+          },
+          "vsEnd": 9
+        },
+        {
+          "book": "1ti",
+          "ch": 2,
+          "vs": 1,
+          "field": {
+            "af": "Bid vir alle mense en vir leiers sodat ons rustig kan leef",
+            "en": "Pray for everyone and for leaders for peaceful life"
+          },
+          "vsEnd": 3
+        },
+        {
+          "book": "rom",
+          "ch": 12,
+          "vs": 21,
+          "field": {
+            "af": "Oorwin die kwaad deur die goeie",
+            "en": "Overcome evil with good"
+          }
+        },
+        {
+          "book": "gal",
+          "ch": 6,
+          "vs": 9,
+          "field": {
+            "af": "Moenie moeg word om goed te doen in jou gemeenskap nie",
+            "en": "Do not grow weary of doing good in your community"
+          },
+          "vsEnd": 10
+        },
+        {
+          "book": "rev",
+          "ch": 7,
+          "vs": 9,
+          "field": {
+            "af": "Elke nasie, stam, volk en taal saam voor die Lam",
+            "en": "Every nation, tribe, people, and language before the Lamb"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nagrus",
+      "slug": "nagrus",
+      "title": {
+        "af": "Nagrus & Slaap",
+        "en": "Night Rest & Insomnia"
+      },
+      "subtitle": {
+        "af": "Vrede vir twee-uur in die oggend en onrustige nagte",
+        "en": "Peace for two in the morning and restless nights"
+      },
+      "intro": {
+        "af": "Beloftes vir wanneer jy wakker lê oor môre se sorge, nagmerries ná trauma, of skrik vir elke geluid buite.",
+        "en": "Promises for lying awake over tomorrow’s worries, nightmares after trauma, or listening intently to every sound outside."
+      },
+      "moods": [
+        "angs",
+        "onveilig",
+        "moeg"
+      ],
+      "passages": [
+        {
+          "book": "psa",
+          "ch": 4,
+          "vs": 7,
+          "field": {
+            "af": "In vrede gaan lê en meteens slaap, veilig in die Here",
+            "en": "Lie down and sleep in peace and safety"
+          },
+          "vsEnd": 8
+        },
+        {
+          "book": "psa",
+          "ch": 3,
+          "vs": 5,
+          "field": {
+            "af": "Ek het gaan lê en geslaap en weer wakker geword omdat God my steun",
+            "en": "I lay down and slept; I woke because the LORD sustains me"
+          }
+        },
+        {
+          "book": "psa",
+          "ch": 121,
+          "vs": 3,
+          "field": {
+            "af": "Die Bewaarder van Israel sluimer of slaap nooit nie",
+            "en": "The Keeper of Israel never slumbers or sleeps"
+          },
+          "vsEnd": 4
+        },
+        {
+          "book": "psa",
+          "ch": 127,
+          "vs": 2,
+          "field": {
+            "af": "Hy gee dit aan Sy beminde in die slaap",
+            "en": "He gives sleep to those He loves"
+          }
+        },
+        {
+          "book": "psa",
+          "ch": 139,
+          "vs": 11,
+          "field": {
+            "af": "Selfs die donkerste nag gee lig vir U",
+            "en": "Even the darkness is light to You"
+          },
+          "vsEnd": 12
+        },
+        {
+          "book": "psa",
+          "ch": 63,
+          "vs": 6,
+          "field": {
+            "af": "Wanneer ek aan U dink op my bed en in die nagwaak",
+            "en": "Remembering You upon my bed through the watches of the night"
+          },
+          "vsEnd": 7
+        },
+        {
+          "book": "psa",
+          "ch": 91,
+          "vs": 5,
+          "field": {
+            "af": "Jy hoef nie te vrees vir die skrik van die nag nie",
+            "en": "You will not fear the terror of the night"
+          }
+        },
+        {
+          "book": "psa",
+          "ch": 16,
+          "vs": 7,
+          "field": {
+            "af": "My hart en liggaam rus veilig in die nag",
+            "en": "My heart and flesh rest secure"
+          },
+          "vsEnd": 9
+        },
+        {
+          "book": "psa",
+          "ch": 42,
+          "vs": 8,
+          "field": {
+            "af": "In die nag is Sy lied by my as ’n gebed",
+            "en": "At night His song is with me"
+          }
+        },
+        {
+          "book": "pro",
+          "ch": 3,
+          "vs": 24,
+          "field": {
+            "af": "As jy gaan lê, sal jy nie skrik nie en jou slaap sal soet wees",
+            "en": "When you lie down, you will not fear; your sleep will be sweet"
+          }
+        },
+        {
+          "book": "mat",
+          "ch": 11,
+          "vs": 28,
+          "field": {
+            "af": "Kom na My toe vir ware rus vir jou siel",
+            "en": "Come to Me for real rest for your soul"
+          },
+          "vsEnd": 30
+        },
+        {
+          "book": "mrk",
+          "ch": 4,
+          "vs": 39,
+          "field": {
+            "af": "Swyg, wees stil — Jesus spreek vrede oor die stormnag",
+            "en": "Quiet! Be still! — Jesus calms the storm at night"
+          },
+          "vsEnd": 40
+        },
+        {
+          "book": "exo",
+          "ch": 33,
+          "vs": 14,
+          "field": {
+            "af": "My teenwoordigheid gaan saam en verskaf jou rus",
+            "en": "My Presence goes with you and gives you rest"
+          }
+        },
+        {
+          "book": "jer",
+          "ch": 31,
+          "vs": 25,
+          "field": {
+            "af": "Ek het die vermoeide en smagtende siel verkwik",
+            "en": "I will refresh the weary soul and satisfy the faint"
+          }
+        },
+        {
+          "book": "isa",
+          "ch": 26,
+          "vs": 3,
+          "field": {
+            "af": "Volkome vrede vir wie op U vertrou",
+            "en": "Perfect peace for the one who trusts in You"
+          }
+        },
+        {
+          "book": "1pe",
+          "ch": 5,
+          "vs": 7,
+          "field": {
+            "af": "Gee al vanaand se bekommernis oor aan Hom",
+            "en": "Hand over tonight’s anxiety to Him"
+          }
+        }
+      ]
+    },
+    {
+      "id": "identiteit",
+      "slug": "identiteit",
+      "title": {
+        "af": "Identiteit & Waarde in Christus",
+        "en": "Identity & Worth in Christ"
+      },
+      "subtitle": {
+        "af": "Wie jy werklik in God se oë is",
+        "en": "Who you truly are in God’s eyes"
+      },
+      "intro": {
+        "af": "Teen die stemme van skaamte, mislukking en vergelyking verklaar God dat jy geliefd, gekies, geken en kosbaar is.",
+        "en": "Against voices of shame, failure, and comparison, God declares you loved, chosen, known by name, and precious in Christ."
+      },
+      "moods": [
+        "skuld",
+        "eensaam",
+        "twyfel"
+      ],
+      "passages": [
+        {
+          "book": "gen",
+          "ch": 1,
+          "vs": 27,
+          "field": {
+            "af": "Geskape na die beeld van God self",
+            "en": "Created in the image of God Himself"
+          }
+        },
+        {
+          "book": "psa",
+          "ch": 139,
+          "vs": 13,
+          "field": {
+            "af": "Wonderbaarlik geweef en gevorm deur God",
+            "en": "Fearfully and wonderfully knitted by God"
+          },
+          "vsEnd": 14
+        },
+        {
+          "book": "isa",
+          "ch": 43,
+          "vs": 1,
+          "field": {
+            "af": "Ek het jou by jou naam geroep; jy is Myne",
+            "en": "I have called you by name; you are Mine"
+          }
+        },
+        {
+          "book": "isa",
+          "ch": 43,
+          "vs": 4,
+          "field": {
+            "af": "Jy is kosbaar in My oë, hooggeag, en Ek het jou lief",
+            "en": "You are precious and honored in My sight, and I love you"
+          }
+        },
+        {
+          "book": "jer",
+          "ch": 1,
+          "vs": 5,
+          "field": {
+            "af": "Nog voor geboorte het Ek jou geken en afgesonder",
+            "en": "Before I formed you I knew you"
+          }
+        },
+        {
+          "book": "jer",
+          "ch": 31,
+          "vs": 3,
+          "field": {
+            "af": "Met ’n ewige liefde het Ek jou liefgehad",
+            "en": "I have loved you with an everlasting love"
+          }
+        },
+        {
+          "book": "zep",
+          "ch": 3,
+          "vs": 17,
+          "field": {
+            "af": "God juig oor jou met blydskap en rus in Sy liefde",
+            "en": "God rejoices over you with singing"
+          }
+        },
+        {
+          "book": "jhn",
+          "ch": 1,
+          "vs": 12,
+          "field": {
+            "af": "Mag gegee om kinders van God te word",
+            "en": "Given the right to become children of God"
+          },
+          "vsEnd": 13
+        },
+        {
+          "book": "jhn",
+          "ch": 15,
+          "vs": 15,
+          "field": {
+            "af": "Ek noem julle vriende en Ek het julle uitverkies",
+            "en": "I call you friends and have chosen you"
+          },
+          "vsEnd": 16
+        },
+        {
+          "book": "rom",
+          "ch": 8,
+          "vs": 15,
+          "field": {
+            "af": "Kinders en erfgename van God, medeerfgename van Christus",
+            "en": "Children and heirs of God, co-heirs with Christ"
+          },
+          "vsEnd": 17
+        },
+        {
+          "book": "rom",
+          "ch": 8,
+          "vs": 38,
+          "field": {
+            "af": "Niks kan jou ooit van God se liefde in Christus skei nie",
+            "en": "Nothing can ever separate you from God’s love"
+          },
+          "vsEnd": 39
+        },
+        {
+          "book": "2co",
+          "ch": 5,
+          "vs": 17,
+          "field": {
+            "af": "In Christus is jy ’n heeltemal nuwe skepsel",
+            "en": "In Christ you are a new creation"
+          }
+        },
+        {
+          "book": "gal",
+          "ch": 2,
+          "vs": 20,
+          "field": {
+            "af": "Die Seun van God het my liefgehad en Homself vir my gegee",
+            "en": "The Son of God loved me and gave Himself for me"
+          }
+        },
+        {
+          "book": "eph",
+          "ch": 1,
+          "vs": 4,
+          "field": {
+            "af": "Uitverkies, as kind aangeneem en begenadig in die Geliefde",
+            "en": "Chosen, adopted, and freely graced in the Beloved"
+          },
+          "vsEnd": 6
+        },
+        {
+          "book": "eph",
+          "ch": 2,
+          "vs": 10,
+          "field": {
+            "af": "Ons is God se eie maaksel, geskape in Christus Jesus",
+            "en": "We are God’s workmanship, created in Christ Jesus"
+          }
+        },
+        {
+          "book": "1pe",
+          "ch": 2,
+          "vs": 9,
+          "field": {
+            "af": "’n Uitverkore geslag, ’n koninklike priesterdom, God se eiendom",
+            "en": "A chosen people, royal priesthood, God’s own possession"
+          }
+        },
+        {
+          "book": "1jn",
+          "ch": 3,
+          "vs": 1,
+          "field": {
+            "af": "Kyk watter groot liefde dat ons kinders van God genoem word",
+            "en": "See what great love that we are called children of God"
+          }
+        }
+      ]
+    },
+    {
+      "id": "versoening",
+      "slug": "versoening",
+      "title": {
+        "af": "Versoening & Vredemaking",
+        "en": "Reconciliation & Peacemaking"
+      },
+      "subtitle": {
+        "af": "Bruggies bou waar verhoudings of gemeenskappe gebreek is",
+        "en": "Building bridges where hearts or communities broke"
+      },
+      "intro": {
+        "af": "Beloftes van Christus se versoenende krag tussen eggenotes, ouers en kinders, gemeentelede en gemeenskappe.",
+        "en": "Promises of Christ’s reconciling power between spouses, parents and children, friends, churches, and divided communities."
+      },
+      "moods": [
+        "rou",
+        "eensaam",
+        "skuld"
+      ],
+      "passages": [
+        {
+          "book": "2co",
+          "ch": 5,
+          "vs": 18,
+          "field": {
+            "af": "God het ons met Homself versoen en gee die bediening van versoening",
+            "en": "God reconciled us and gave us the ministry of reconciliation"
+          },
+          "vsEnd": 20
+        },
+        {
+          "book": "eph",
+          "ch": 2,
+          "vs": 14,
+          "field": {
+            "af": "Christus het die skeidsmuur afgebreek en vrede verkondig",
+            "en": "Christ broke down the dividing wall and preached peace"
+          },
+          "vsEnd": 17
+        },
+        {
+          "book": "mat",
+          "ch": 5,
+          "vs": 9,
+          "field": {
+            "af": "Salig is die vredemakers, want hulle word kinders van God genoem",
+            "en": "Blessed are the peacemakers, called children of God"
+          }
+        },
+        {
+          "book": "mat",
+          "ch": 5,
+          "vs": 23,
+          "field": {
+            "af": "Gaan versoen jou eers met jou broer",
+            "en": "First go and be reconciled to your brother"
+          },
+          "vsEnd": 24
+        },
+        {
+          "book": "mat",
+          "ch": 18,
+          "vs": 21,
+          "field": {
+            "af": "Vergewe van harte, tot sewe-en-sewentig maal toe",
+            "en": "Forgive from the heart, seventy-seven times"
+          },
+          "vsEnd": 22
+        },
+        {
+          "book": "rom",
+          "ch": 12,
+          "vs": 16,
+          "field": {
+            "af": "As dit moontlik is, leef in vrede met alle mense",
+            "en": "As far as it depends on you, live at peace with everyone"
+          },
+          "vsEnd": 18
+        },
+        {
+          "book": "rom",
+          "ch": 14,
+          "vs": 19,
+          "field": {
+            "af": "Jaag na wat tot vrede en onderlinge opbouing dien",
+            "en": "Pursue what makes for peace and mutual edification"
+          }
+        },
+        {
+          "book": "gal",
+          "ch": 3,
+          "vs": 28,
+          "field": {
+            "af": "Almal een in Christus Jesus sonder skeidslyne",
+            "en": "All one in Christ Jesus"
+          }
+        },
+        {
+          "book": "eph",
+          "ch": 4,
+          "vs": 2,
+          "field": {
+            "af": "Bewaar die eenheid van die Gees deur die band van vrede",
+            "en": "Keep the unity of the Spirit in the bond of peace"
+          },
+          "vsEnd": 3
+        },
+        {
+          "book": "eph",
+          "ch": 4,
+          "vs": 32,
+          "field": {
+            "af": "Vergeef mekaar soos God in Christus julle vergewe het",
+            "en": "Forgive one another as God forgave you"
+          }
+        },
+        {
+          "book": "col",
+          "ch": 3,
+          "vs": 12,
+          "field": {
+            "af": "Verdra mekaar, vergewe en trek die liefde aan",
+            "en": "Bear with and forgive each other in love"
+          },
+          "vsEnd": 14
+        },
+        {
+          "book": "php",
+          "ch": 2,
+          "vs": 1,
+          "field": {
+            "af": "Eensgesind in liefde, nederig sonder selfsug",
+            "en": "United in love, humble without selfish ambition"
+          },
+          "vsEnd": 4
+        },
+        {
+          "book": "jas",
+          "ch": 3,
+          "vs": 17,
+          "field": {
+            "af": "Die vrug van geregtigheid word in vrede gesaai deur vredemakers",
+            "en": "Fruit of righteousness sown in peace by peacemakers"
+          },
+          "vsEnd": 18
+        },
+        {
+          "book": "heb",
+          "ch": 12,
+          "vs": 14,
+          "field": {
+            "af": "Jaag die vrede met almal na sonder bitterheid",
+            "en": "Pursue peace with all without bitterness"
+          },
+          "vsEnd": 15
+        },
+        {
+          "book": "1pe",
+          "ch": 3,
+          "vs": 8,
+          "field": {
+            "af": "Antwoord nie kwaad met kwaad nie, maar seën",
+            "en": "Do not repay evil with evil, but bless"
+          },
+          "vsEnd": 9
+        },
+        {
+          "book": "jhn",
+          "ch": 17,
+          "vs": 20,
+          "field": {
+            "af": "Jesus se gebed dat ons een sal wees sodat die wêreld glo",
+            "en": "Jesus’ prayer that we may be one"
+          },
+          "vsEnd": 21
+        }
+      ]
+    },
+    {
+      "id": "lofprysing",
+      "slug": "lofprysing",
+      "title": {
+        "af": "Lofprysing & Dankbaarheid",
+        "en": "Praise & Gratitude"
+      },
+      "subtitle": {
+        "af": "Om God se goedheid te sien selfs op moeilike dae",
+        "en": "Seeing God’s goodness even on hard days"
+      },
+      "intro": {
+        "af": "Psalms en lofsange wat jou hart oplig van swaarmoedigheid na dankbare aanbidding — selfs terwyl die pad nog steil is.",
+        "en": "Psalms and hymns lifting your eyes from heaviness toward grateful worship — even while the road ahead still climbs."
+      },
+      "moods": [
+        "twyfel",
+        "moeg",
+        "rou"
+      ],
+      "passages": [
+        {
+          "book": "psa",
+          "ch": 103,
+          "vs": 1,
+          "field": {
+            "af": "Loof die Here, o my siel, en vergeet geen weldade nie",
+            "en": "Praise the LORD, O my soul, and forget none of His benefits"
+          },
+          "vsEnd": 5
+        },
+        {
+          "book": "psa",
+          "ch": 100,
+          "vs": 1,
+          "field": {
+            "af": "Juig voor die Here; Sy goedertierenheid is tot in ewigheid",
+            "en": "Shout for joy; His loving devotion endures forever"
+          },
+          "vsEnd": 5
+        },
+        {
+          "book": "psa",
+          "ch": 107,
+          "vs": 1,
+          "field": {
+            "af": "Loof die Here want Hy is goed; Sy goedertierenheid bly vir ewig",
+            "en": "Give thanks to the LORD for He is good"
+          },
+          "vsEnd": 2
+        },
+        {
+          "book": "psa",
+          "ch": 34,
+          "vs": 1,
+          "field": {
+            "af": "Ek wil die Here altyd loof; uit al my vrees het Hy gered",
+            "en": "I will bless the LORD at all times"
+          },
+          "vsEnd": 4
+        },
+        {
+          "book": "psa",
+          "ch": 95,
+          "vs": 1,
+          "field": {
+            "af": "Kom laat ons jubel tot eer van die Rots van ons heil",
+            "en": "Come let us sing joyfully to the Rock of our salvation"
+          },
+          "vsEnd": 3
+        },
+        {
+          "book": "psa",
+          "ch": 118,
+          "vs": 24,
+          "field": {
+            "af": "Dit is die dag wat die Here gemaak het; laat ons jubel",
+            "en": "This is the day the LORD has made; let us rejoice"
+          }
+        },
+        {
+          "book": "psa",
+          "ch": 136,
+          "vs": 1,
+          "field": {
+            "af": "Loof die Here want aan Sy goedertierenheid is geen einde nie",
+            "en": "Give thanks; His steadfast love endures forever"
+          },
+          "vsEnd": 3
+        },
+        {
+          "book": "psa",
+          "ch": 145,
+          "vs": 1,
+          "field": {
+            "af": "Ek wil U verhoog en U Naam loof vir ewig",
+            "en": "I will exalt You and praise Your name forever"
+          },
+          "vsEnd": 3
+        },
+        {
+          "book": "psa",
+          "ch": 150,
+          "vs": 1,
+          "field": {
+            "af": "Alles wat asem het, loof die Here!",
+            "en": "Let everything that has breath praise the LORD!"
+          },
+          "vsEnd": 6
+        },
+        {
+          "book": "1ch",
+          "ch": 16,
+          "vs": 34,
+          "field": {
+            "af": "Loof die Here, want Hy is goed",
+            "en": "Give thanks to the LORD, for He is good"
+          }
+        },
+        {
+          "book": "neh",
+          "ch": 8,
+          "vs": 10,
+          "field": {
+            "af": "Die blydskap in die Here is julle beskutting",
+            "en": "The joy of the LORD is your strength"
+          },
+          "afCh": 8,
+          "afVs": 11
+        },
+        {
+          "book": "hab",
+          "ch": 3,
+          "vs": 17,
+          "field": {
+            "af": "Ek sal juig in die Here ondanks leë skure",
+            "en": "I will rejoice in the LORD even when barns are empty"
+          },
+          "vsEnd": 18
+        },
+        {
+          "book": "luk",
+          "ch": 1,
+          "vs": 46,
+          "field": {
+            "af": "My siel maak die Here groot; die Magtige het groot dinge gedoen",
+            "en": "My soul magnifies the Lord"
+          },
+          "vsEnd": 49
+        },
+        {
+          "book": "php",
+          "ch": 4,
+          "vs": 4,
+          "field": {
+            "af": "Verbly julle altyd in die Here; die Here is naby",
+            "en": "Rejoice in the Lord always; the Lord is near"
+          },
+          "vsEnd": 5
+        },
+        {
+          "book": "1th",
+          "ch": 5,
+          "vs": 16,
+          "field": {
+            "af": "Verbly julle altyd, bid sonder ophou, wees in alles dankbaar",
+            "en": "Rejoice always, pray continually, give thanks in all"
+          },
+          "vsEnd": 18
+        },
+        {
+          "book": "jas",
+          "ch": 1,
+          "vs": 17,
+          "field": {
+            "af": "Elke goeie gif en volmaakte gawe daal van bo af neer",
+            "en": "Every good and perfect gift is from above"
+          }
+        },
+        {
+          "book": "jud",
+          "ch": 1,
+          "vs": 24,
+          "field": {
+            "af": "Aan Hom wat magtig is om te bewaar — heerlikheid en mag!",
+            "en": "To Him who is able to keep you — glory and majesty!"
+          },
+          "vsEnd": 25
+        }
+      ]
+    }
+  ]
+}

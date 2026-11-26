@@ -128,35 +128,56 @@ export async function renderVerseCard(canvas, opts) {
   ctx.lineWidth = 2;
   ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
 
-  // 4. Typography sizing — scale gracefully for long passages
-  const maxTextW = W - pad * 2 - 120;
-  const maxTextH = H - pad * 2 - (format === "status" ? 560 : 340);
-  let fontSize = format === "status" ? 50 : 46;
-  const minFont = 26;
+  // 4. Typography sizing — scale gracefully for short & long multi-verse passages
+  const isStatus = format === "status";
+  const topReserved = pad + (field ? 126 : 74);
+  const bottomReserved = H - pad - 158;
+  const maxTextH = isStatus
+    ? Math.min(H - pad * 2 - 480, bottomReserved - topReserved - 24)
+    : bottomReserved - topReserved - 24;
+
+  let maxTextW = W - pad * 2 - 112;
+  let fontSize = isStatus ? 50 : 46;
+  const minFont = 16;
   let lines = [];
   let lineHeight = fontSize * 1.44;
 
   while (fontSize >= minFont) {
+    const spacing = fontSize >= 36 ? 1.44 : fontSize >= 28 ? 1.36 : 1.28;
+    const widthLimit = fontSize <= 26 ? W - pad * 2 - 72 : maxTextW;
     ctx.font = `500 ${fontSize}px "Newsreader", Georgia, "Times New Roman", serif`;
-    lineHeight = fontSize * 1.44;
-    lines = wrapLines(ctx, text, maxTextW);
-    if (lines.length * lineHeight <= maxTextH) break;
-    fontSize -= 2;
+    lineHeight = fontSize * spacing;
+    lines = wrapLines(ctx, text, widthLimit);
+    if (lines.length * lineHeight <= maxTextH) {
+      maxTextW = widthLimit;
+      break;
+    }
+    fontSize -= fontSize > 28 ? 2 : 1;
+  }
+
+  // Final safety clamp if an exceptionally long multi-verse block still approaches limits
+  if (lines.length * lineHeight > maxTextH && lines.length > 0) {
+    lineHeight = Math.max(fontSize * 1.16, maxTextH / lines.length);
   }
 
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
 
   const totalTextH = lines.length * lineHeight;
-  const centerY = H / 2 - (field ? 10 : 20);
-  const startY = centerY - totalTextH / 2 + lineHeight / 2;
+  const blockCenterY = (topReserved + bottomReserved) / 2;
+  const startY = Math.max(
+    topReserved + lineHeight / 2,
+    blockCenterY - totalTextH / 2 + lineHeight / 2
+  );
+  const firstLineTop = startY - lineHeight / 2;
+  const lastLineBottom = startY + (lines.length - 0.5) * lineHeight;
 
   // 5. Optional field / theme eyebrow
   if (field) {
     ctx.font = `700 22px "Plus Jakarta Sans", system-ui, -apple-system, sans-serif`;
     ctx.fillStyle = "#dfba78";
-    const eyebrowY = Math.max(pad + 90, startY - lineHeight * 0.9 - 38);
-    ctx.fillText(field.toUpperCase(), W / 2, eyebrowY);
+    const eyebrowY = Math.max(pad + 54, Math.min(firstLineTop - 42, pad + 110));
+    ctx.fillText(field.toUpperCase(), W / 2, eyebrowY, W - pad * 2 - 48);
   }
 
   // 6. Scripture quote lines
@@ -165,23 +186,23 @@ export async function renderVerseCard(canvas, opts) {
   ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
   ctx.shadowBlur = 12;
   lines.forEach((line, i) => {
-    ctx.fillText(line, W / 2, startY + i * lineHeight);
+    ctx.fillText(line, W / 2, startY + i * lineHeight, maxTextW);
   });
   ctx.shadowBlur = 0;
 
   // 7. Golden divider + Scripture reference
-  const refY = Math.min(H - pad - 150, startY + totalTextH + 34);
+  const refY = Math.min(H - pad - 110, Math.max(lastLineBottom + 48, blockCenterY + totalTextH / 2 + 44));
   ctx.fillStyle = "#dfba78";
-  ctx.fillRect(W / 2 - 44, refY - 34, 88, 2);
+  ctx.fillRect(W / 2 - 44, refY - 30, 88, 2);
 
-  ctx.font = `600 30px "Plus Jakarta Sans", system-ui, -apple-system, sans-serif`;
+  ctx.font = `600 28px "Plus Jakarta Sans", system-ui, -apple-system, sans-serif`;
   ctx.fillStyle = "#f2ece1";
-  ctx.fillText(`— ${ref}`, W / 2, refY + 6);
+  ctx.fillText(`— ${ref}`, W / 2, refY + 8, W - pad * 2 - 48);
 
   // 8. Subtle Pad van Genade credit
   ctx.font = `600 22px "Plus Jakarta Sans", system-ui, -apple-system, sans-serif`;
   ctx.fillStyle = "rgba(250, 247, 242, 0.76)";
-  ctx.fillText(brand, W / 2, H - pad - 44);
+  ctx.fillText(brand, W / 2, H - pad - 40);
 }
 
 /**

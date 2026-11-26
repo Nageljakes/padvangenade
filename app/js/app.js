@@ -5,6 +5,12 @@ import { STRINGS, ABOUT, CREATOR } from "./i18n.js";
 import * as store from "./store.js";
 import { createBreatheController } from "./breathe.js";
 import { openShareCardModal } from "./share-card.js";
+import {
+  renderBibleView,
+  renderTreasuryView,
+  bindBibleEvents,
+  buildBibleDeepLink,
+} from "./bible.js";
 
 const DEFAULT_HEROES = [
   "karoo-sunrise",
@@ -28,11 +34,16 @@ const state = {
   help: null,
   credits: null,
 
-  page: "today", // today | struggles | topic | journeys | journey | prayer | breathe | mypath | help | about
+  page: "today", // today | struggles | topic | bible | treasury | journeys | journey | prayer | breathe | mypath | help | about
   topicSlug: null,
   passageIdx: 0,
   journeySlug: null,
   journeyDay: 1,
+  bibleBook: null,
+  bibleCh: null,
+  bibleVs: null,
+  treasurySlug: null,
+  breatheIdx: 0,
 
   // Struggles filters
   group: "all",
@@ -72,7 +83,6 @@ const state = {
   online: navigator.onLine,
   comfortOpen: false,
   deferredInstallPrompt: null,
-  speakingId: null,
 };
 
 const breatheCtrl = createBreatheController();
@@ -83,6 +93,11 @@ let toastTimer = null;
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const t = (key) => STRINGS[state.lang]?.[key] ?? STRINGS.af[key] ?? key;
+const getStr = (key, fallbackAf, fallbackEn) => {
+  const v = t(key);
+  if (v && v !== key) return v;
+  return state.lang === "en" ? fallbackEn : fallbackAf;
+};
 const L = (obj) => {
   if (!obj) return "";
   if (typeof obj === "string") return obj;
@@ -196,8 +211,9 @@ async function boot() {
 
 function parseHash() {
   const raw = (location.hash || "").replace(/^#\/?/, "").trim();
-  const [head, param] = raw.split("/");
-  const slug = param ? decodeURIComponent(param) : null;
+  const parts = raw.split("/");
+  const head = parts[0] || "";
+  const param = parts[1] ? decodeURIComponent(parts[1]) : null;
 
   switch (head) {
     case "":
@@ -205,14 +221,22 @@ function parseHash() {
       return { page: "today" };
     case "struggles":
     case "struggle":
-      if (slug) return { page: "topic", slug };
+      if (param) return { page: "topic", slug: param };
       return { page: "struggles" };
     case "topic":
-      return { page: "topic", slug };
+      return { page: "topic", slug: param };
+    case "bible": {
+      const book = param ? param.toLowerCase() : null;
+      const ch = parts[2] ? Math.max(1, Number(parts[2]) || 1) : book ? 1 : null;
+      const vs = parts[3] ? Math.max(1, Number(parts[3]) || 0) || null : null;
+      return { page: "bible", book, ch, vs };
+    }
+    case "treasury":
+      return { page: "treasury", slug: param };
     case "journeys":
       return { page: "journeys" };
     case "journey":
-      return slug ? { page: "journey", slug } : { page: "journeys" };
+      return param ? { page: "journey", slug: param } : { page: "journeys" };
     case "prayer":
       return { page: "prayer" };
     case "breathe":
@@ -230,9 +254,16 @@ function parseHash() {
   }
 }
 
-function buildHash({ page, slug }) {
+function buildHash({ page, slug, book, ch, vs }) {
   if (page === "topic" && slug) return `#topic/${encodeURIComponent(slug)}`;
   if (page === "journey" && slug) return `#journey/${encodeURIComponent(slug)}`;
+  if (page === "treasury" && slug) return `#treasury/${encodeURIComponent(slug)}`;
+  if (page === "bible") {
+    if (book && ch && vs) return `#bible/${encodeURIComponent(book)}/${ch}/${vs}`;
+    if (book && ch) return `#bible/${encodeURIComponent(book)}/${ch}`;
+    if (book) return `#bible/${encodeURIComponent(book)}`;
+    return "#bible";
+  }
   return `#${page}`;
 }
 
@@ -240,14 +271,29 @@ function navigateTo(target, { replace = false, skipScroll = false } = {}) {
   const prevPage = state.page;
   const page = target.page || "today";
 
-  // Clean up timers / speech when leaving active view
+  // Clean up timers when leaving active view
   if (prevPage !== page || (page === "prayer" && state.prayerTab !== "breathe")) {
     breatheCtrl.destroy();
   }
-  stopSpeaking();
 
   state.page = page;
   state.comfortOpen = false;
+
+  if (page === "bible") {
+    state.bibleBook = target.book || null;
+    state.bibleCh = target.book ? target.ch || 1 : null;
+    state.bibleVs = target.book && target.vs ? target.vs : null;
+  } else {
+    state.bibleBook = null;
+    state.bibleCh = null;
+    state.bibleVs = null;
+  }
+
+  if (page === "treasury") {
+    state.treasurySlug = target.slug || null;
+  } else {
+    state.treasurySlug = null;
+  }
 
   if (page === "topic") {
     const found = state.content?.topics.find((x) => x.slug === target.slug);
@@ -277,7 +323,17 @@ function navigateTo(target, { replace = false, skipScroll = false } = {}) {
 
   const nextHash = buildHash({
     page: state.page,
-    slug: state.page === "topic" ? state.topicSlug : state.journeySlug,
+    slug:
+      state.page === "topic"
+        ? state.topicSlug
+        : state.page === "journey"
+        ? state.journeySlug
+        : state.page === "treasury"
+        ? state.treasurySlug
+        : null,
+    book: state.bibleBook,
+    ch: state.bibleCh,
+    vs: state.bibleVs,
   });
   if (location.hash !== nextHash) {
     if (replace) history.replaceState(null, "", nextHash);
@@ -287,7 +343,7 @@ function navigateTo(target, { replace = false, skipScroll = false } = {}) {
   renderHeaderState();
   renderVisiblePage();
 
-  if (!skipScroll && booted) {
+  if (!skipScroll && booted && !(state.page === "bible" && state.bibleVs)) {
     window.scrollTo({ top: 0, behavior: "auto" });
   }
   if (booted) {
@@ -320,6 +376,8 @@ function renderVisiblePage() {
     today: renderToday,
     struggles: renderStruggles,
     topic: renderTopic,
+    bible: () => renderBibleView(bibleCtx()),
+    treasury: () => renderTreasuryView(bibleCtx()),
     journeys: renderJourneys,
     journey: renderJourneyReader,
     prayer: renderPrayerRoom,
@@ -329,6 +387,20 @@ function renderVisiblePage() {
     about: renderAbout,
   };
   renderers[state.page]?.();
+}
+
+function bibleCtx() {
+  return {
+    state,
+    t,
+    L,
+    esc,
+    toast,
+    copyText,
+    openVerseCard,
+    navigateTo,
+    store,
+  };
 }
 
 function renderShell() {
@@ -367,6 +439,8 @@ function renderShell() {
         <section class="page" id="page-today"></section>
         <section class="page" id="page-struggles" hidden></section>
         <section class="page" id="page-topic" hidden></section>
+        <section class="page" id="page-bible" hidden></section>
+        <section class="page" id="page-treasury" hidden></section>
         <section class="page" id="page-journeys" hidden></section>
         <section class="page" id="page-journey" hidden></section>
         <section class="page" id="page-prayer" hidden></section>
@@ -415,9 +489,9 @@ function renderHeaderState() {
   const navItems = [
     ["today", t("navToday")],
     ["struggles", t("navStruggle")],
+    ["bible", getStr("navBible", "Bybel", "Bible")],
     ["journeys", t("navJourneys")],
     ["prayer", t("navPrayer")],
-    ["breathe", t("navBreathe")],
     ["mypath", t("navMyPath")],
     ["help", t("navHelp")],
     ["about", t("navAbout")],
@@ -428,6 +502,10 @@ function renderHeaderState() {
       ? "struggles"
       : state.page === "journey"
       ? "journeys"
+      : state.page === "treasury"
+      ? "bible"
+      : state.page === "breathe"
+      ? "prayer"
       : state.page;
 
   const topNav = $("#top-nav");
@@ -554,12 +632,12 @@ function renderBottomNav(activeNav) {
     [
       "struggles",
       t("navStruggle"),
-      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
     ],
     [
-      "journeys",
-      t("navJourneys"),
-      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="15 9 13 13 9 15 11 11 15 9"/></svg>`,
+      "bible",
+      getStr("navBible", "Bybel", "Bible"),
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
     ],
     [
       "prayer",
@@ -567,9 +645,9 @@ function renderBottomNav(activeNav) {
       `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-4.5-9-9.5A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9 5.5c-2 5-9 9.5-9 9.5z"/></svg>`,
     ],
     [
-      "mypath",
-      t("navMyPath"),
-      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+      "help",
+      t("navHelp"),
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
     ],
   ];
 
@@ -596,6 +674,10 @@ function renderFooter() {
   const links = $("#footer-links");
   if (links) {
     links.innerHTML = `
+      <a href="#bible" data-route="bible">${esc(getStr("navBible", "Bybel", "Bible"))}</a>
+      <a href="#treasury" data-route="treasury">${esc(getStr("navTreasury", "Beloftes", "Promises"))}</a>
+      <a href="#journeys" data-route="journeys">${esc(t("navJourneys"))}</a>
+      <a href="#mypath" data-route="mypath">${esc(t("navMyPath"))}</a>
       <a href="#breathe" data-route="breathe">${esc(t("navBreathe"))}</a>
       <a href="#help" data-route="help">${esc(t("navHelp"))}</a>
       <a href="#about" data-route="about">${esc(t("navAbout"))}</a>
@@ -670,7 +752,7 @@ function renderToday() {
     .filter((x) => x.saContext)
     .slice(0, 4);
   const featuredJourneys = (state.journeysData?.journeys || []).slice(0, 3);
-  const speechAvailable = "speechSynthesis" in window;
+  const dailyChapterHref = entry?.loc ? buildBibleDeepLink(entry.loc, state.lang) : "";
 
   host.innerHTML = `
     <section class="today-hero">
@@ -686,7 +768,7 @@ function renderToday() {
         </div>
         <div class="today-hero__actions">
           <a class="btn btn--hero" href="#struggles" data-route="struggles">${esc(t("tellMeWhat"))}</a>
-          <a class="btn btn--hero" href="#breathe" data-route="breathe">${esc(t("navBreathe"))}</a>
+          <a class="btn btn--hero" href="#bible" data-route="bible">${esc(getStr("navBible", "Bybel", "Bible"))}</a>
         </div>
       </div>
     </section>
@@ -711,10 +793,10 @@ function renderToday() {
               <button type="button" class="btn btn--primary" id="daily-share-card">${esc(t("shareCardBtn"))}</button>
               <button type="button" class="btn" id="daily-copy">${esc(t("copyVerse"))}</button>
               ${
-                speechAvailable
-                  ? `<button type="button" class="btn" data-speak-text="${esc(L(entry).text)}" data-speak-id="daily">${esc(
-                      state.speakingId === "daily" ? t("stopReading") : t("readAloud")
-                    )}</button>`
+                dailyChapterHref
+                  ? `<a class="chapter-link btn btn--soft" href="${esc(dailyChapterHref)}" data-bible-nav="${esc(dailyChapterHref)}">${esc(
+                      getStr("readFullChapter", "Lees hele hoofstuk", "Read full chapter")
+                    )} →</a>`
                   : ""
               }
               <button type="button" class="btn" id="daily-next">${esc(t("nextVerse"))}</button>
@@ -726,6 +808,20 @@ function renderToday() {
             </div>`
           : ""
       }
+    </section>
+
+    <section class="section-block" aria-labelledby="bible-spotlight-heading">
+      <div class="sanctuary-promo">
+        <div class="sanctuary-promo__copy">
+          <h2 id="bible-spotlight-heading" style="margin-bottom:.35rem">${esc(t("bibleSpotlightHeading"))}</h2>
+          <p class="muted" style="margin:0">${esc(t("bibleSpotlightIntro"))}</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#bible" data-route="bible">${esc(t("bibleReadFullCta"))}</a>
+          <a class="btn" href="#treasury" data-route="treasury">${esc(t("treasuryOpenCta"))}</a>
+          <a class="btn btn--quiet" href="#mypath" data-route="mypath">${esc(t("navMyPath"))}</a>
+        </div>
+      </div>
     </section>
 
     <section class="section-block" aria-labelledby="mood-heading">
@@ -1006,8 +1102,7 @@ function renderTopic() {
   const isSaved = state.saved.includes(topic.slug);
   const groupObj = state.content.groups.find((g) => g.id === topic.group);
   const pastoral = L(topic.pastoral);
-  const speechAvailable = "speechSynthesis" in window;
-  const speakKey = `topic-${topic.slug}-${state.passageIdx}`;
+  const topicChapterHref = passage?.loc ? buildBibleDeepLink(passage.loc, state.lang) : "";
 
   // Related topics: same group or overlapping moods
   const related = (state.content.topics || [])
@@ -1077,10 +1172,10 @@ function renderTopic() {
           <button type="button" class="btn btn--primary btn--sm" id="topic-share-card">${esc(t("shareCardBtn"))}</button>
           <button type="button" class="btn btn--sm" id="topic-copy-verse">${esc(t("copyVerse"))}</button>
           ${
-            speechAvailable
-              ? `<button type="button" class="btn btn--sm" data-speak-text="${esc(L(passage).text)}" data-speak-id="${esc(speakKey)}">${esc(
-                  state.speakingId === speakKey ? t("stopReading") : t("readAloud")
-                )}</button>`
+            topicChapterHref
+              ? `<a class="chapter-link btn btn--soft btn--sm" href="${esc(topicChapterHref)}" data-bible-nav="${esc(topicChapterHref)}">${esc(
+                  getStr("readFullChapter", "Lees hele hoofstuk", "Read full chapter")
+                )} →</a>`
               : ""
           }
           <button type="button" class="btn btn--sm" id="toggle-saved" data-topic="${esc(topic.slug)}" aria-pressed="${isSaved}">
@@ -1214,8 +1309,9 @@ function renderJourneyReader() {
   const isDayDone = doneDays.includes(currentDay.day);
   const allDone = doneDays.length >= days.length;
   const pct = Math.round((doneDays.length / days.length) * 100);
-  const speechAvailable = "speechSynthesis" in window;
-  const speakKey = `journey-${journey.slug}-${currentDay.day}`;
+  const journeyChapterHref = currentDay.passage?.loc
+    ? buildBibleDeepLink(currentDay.passage.loc, state.lang)
+    : "";
 
   host.innerHTML = `
     <div class="measure--center">
@@ -1264,10 +1360,10 @@ function renderJourneyReader() {
           <button type="button" class="btn btn--sm" id="journey-share-card">${esc(t("shareCardBtn"))}</button>
           <button type="button" class="btn btn--sm" id="journey-copy-verse">${esc(t("copyVerse"))}</button>
           ${
-            speechAvailable
-              ? `<button type="button" class="btn btn--sm" data-speak-text="${esc(L(currentDay.passage).text)}" data-speak-id="${esc(
-                  speakKey
-                )}">${esc(state.speakingId === speakKey ? t("stopReading") : t("readAloud"))}</button>`
+            journeyChapterHref
+              ? `<a class="chapter-link btn btn--soft btn--sm" href="${esc(journeyChapterHref)}" data-bible-nav="${esc(journeyChapterHref)}">${esc(
+                  getStr("readFullChapter", "Lees hele hoofstuk", "Read full chapter")
+                )} →</a>`
               : ""
           }
         </div>
@@ -1322,6 +1418,25 @@ function renderJourneyReader() {
 
 /* ----------------------------------------------------- prayer room & breathe */
 
+function renderBreatheChapterLink(container) {
+  if (!container) return;
+  const prayers = state.prayersData?.breathPrayers || [];
+  const active = prayers[state.breatheIdx] || prayers[0];
+  const loc = active?.passage?.loc;
+  if (!loc) {
+    container.innerHTML = "";
+    return;
+  }
+  const href = buildBibleDeepLink(loc, state.lang);
+  container.innerHTML = `
+    <div style="text-align:center;margin-top:.85rem">
+      <a class="chapter-link btn btn--soft btn--sm" href="${esc(href)}" data-bible-nav="${esc(href)}">
+        ${esc(getStr("readFullChapter", "Lees hele hoofstuk", "Read full chapter"))} →
+      </a>
+    </div>
+  `;
+}
+
 function renderBreathePage() {
   const host = $("#page-breathe");
   if (!host) return;
@@ -1332,6 +1447,7 @@ function renderBreathePage() {
       <p>${esc(t("breatheIntro"))}</p>
     </div>
     <div id="breathe-mount"></div>
+    <div id="breathe-chapter-wrap"></div>
   `;
 
   const mountEl = $("#breathe-mount", host);
@@ -1339,7 +1455,9 @@ function renderBreathePage() {
     prayers: state.prayersData?.breathPrayers || [],
     lang: state.lang,
     strings: STRINGS[state.lang],
+    initialIndex: state.breatheIdx,
   });
+  renderBreatheChapterLink($("#breathe-chapter-wrap", host));
 }
 
 function renderPrayerRoom() {
@@ -1375,18 +1493,20 @@ function renderPrayerRoom() {
   if (state.prayerTab === "library") renderPrayerLibrary(body);
   else if (state.prayerTab === "personal") renderPersonalPrayers(body);
   else {
-    breatheCtrl.mount(body, {
+    body.innerHTML = `<div id="breathe-mount"></div><div id="breathe-chapter-wrap"></div>`;
+    breatheCtrl.mount($("#breathe-mount", body), {
       prayers: state.prayersData?.breathPrayers || [],
       lang: state.lang,
       strings: STRINGS[state.lang],
+      initialIndex: state.breatheIdx,
     });
+    renderBreatheChapterLink($("#breathe-chapter-wrap", body));
   }
 }
 
 function renderPrayerLibrary(host) {
   const categories = state.prayersData?.categories || [];
   const all = state.prayersData?.prayers || [];
-  const speechAvailable = "speechSynthesis" in window;
 
   const list = all.filter((p) => {
     if (state.prayerCategory === "saved") return state.savedPrayers.includes(p.id);
@@ -1416,7 +1536,6 @@ function renderPrayerLibrary(host) {
       ${list
         .map((p) => {
           const isSaved = state.savedPrayers.includes(p.id);
-          const speakKey = `prayer-${p.id}`;
           return `
             <article class="prayer-card">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem">
@@ -1428,13 +1547,6 @@ function renderPrayerLibrary(host) {
               ${p.ref ? `<p class="prayer-card__ref">${esc(L(p.ref))}</p>` : ""}
               <div class="btn-row" style="margin-top:auto">
                 <button type="button" class="btn btn--sm" data-copy-prayer="${esc(p.id)}">${esc(t("prayerCopy"))}</button>
-                ${
-                  speechAvailable
-                    ? `<button type="button" class="btn btn--sm" data-speak-text="${esc(L(p.text))}" data-speak-id="${esc(
-                        speakKey
-                      )}">${esc(state.speakingId === speakKey ? t("stopReading") : t("readAloud"))}</button>`
-                    : ""
-                }
                 <button type="button" class="btn btn--sm" data-save-prayer="${esc(p.id)}" aria-pressed="${isSaved}">
                   ${isSaved ? "★ " : ""}${esc(isSaved ? t("prayerSaved") : t("prayerSave"))}
                 </button>
@@ -1575,6 +1687,8 @@ function renderMyPath() {
     .filter(Boolean);
   const allJourneys = state.journeysData?.journeys || [];
   const startedJourneys = allJourneys.filter((j) => (state.journeys[j.slug] || []).length > 0);
+  const bibleBookmarks =
+    typeof store.getBibleBookmarks === "function" ? store.getBibleBookmarks() : [];
 
   const dateFmt = new Intl.DateTimeFormat(t("locale"), {
     dateStyle: "medium",
@@ -1603,6 +1717,10 @@ function renderMyPath() {
       <div class="stat-card">
         <div class="stat-card__value">${activeJourneysCount}</div>
         <div class="stat-card__label">${esc(t("myPathJourneysLabel"))}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__value">${bibleBookmarks.length}</div>
+        <div class="stat-card__label">${esc(t("myPathBibleBookmarksLabel"))}</div>
       </div>
       <div class="stat-card">
         <div class="stat-card__value">${answeredCount}</div>
@@ -1674,6 +1792,39 @@ function renderMyPath() {
       </div>
 
       <div class="stack-lg">
+        <div class="card">
+          <h2 style="margin-bottom:.75rem">${esc(t("myPathBibleBookmarksHeading"))}</h2>
+          ${
+            bibleBookmarks.length
+              ? `<div class="bookmark-list">
+                   ${bibleBookmarks
+                     .map((bm) => {
+                       const ref = state.lang === "en" ? bm.refEn || bm.refAf : bm.refAf || bm.refEn;
+                       const txt = state.lang === "en" ? bm.textEn || bm.textAf : bm.textAf || bm.textEn;
+                       const href = `#bible/${encodeURIComponent(bm.book)}/${bm.ch}/${bm.vs}`;
+                       return `
+                         <article class="bookmark-item">
+                           <div class="bookmark-item__head">
+                             <span class="bookmark-item__ref">${esc(ref)}</span>
+                           </div>
+                           <p class="bookmark-item__text">${esc(txt)}</p>
+                           <div class="bookmark-item__actions">
+                             <a class="chapter-link" href="${esc(href)}" data-bible-nav="${esc(href)}">${esc(
+                               t("myPathJumpToChapter")
+                             )} →</a>
+                             <button type="button" class="btn btn--quiet btn--sm" data-remove-bible-bm="${esc(bm.key)}">${esc(
+                               t("myPathRemoveBookmark")
+                             )}</button>
+                           </div>
+                         </article>`;
+                     })
+                     .join("")}
+                 </div>`
+              : `<p class="muted" style="margin-bottom:.75rem">${esc(t("myPathBibleBookmarksEmpty"))}</p>
+                 <a class="btn btn--sm" href="#bible" data-route="bible">${esc(t("navBible"))}</a>`
+          }
+        </div>
+
         <div class="card">
           <h2 style="margin-bottom:.75rem">${esc(t("myPathSavedTopicsHeading"))}</h2>
           ${
@@ -1928,6 +2079,7 @@ function renderAbout() {
       ${copy.privacy.map((p) => `<p>${esc(p)}</p>`).join("")}
 
       <h2>${esc(t("aboutSourcesHeading"))}</h2>
+      ${Array.isArray(copy.sources) ? copy.sources.map((p) => `<p>${esc(p)}</p>`).join("") : ""}
       <div class="source-note">
         <ul style="margin:0;padding-left:1.1rem">
           <li>${esc(sources.af?.label || "")} — <a href="${esc(sources.af?.url || "#")}" target="_blank" rel="noopener">${esc(
@@ -1985,48 +2137,6 @@ async function copyText(text) {
   }
 }
 
-function stopSpeaking() {
-  if ("speechSynthesis" in window) {
-    try {
-      speechSynthesis.cancel();
-    } catch {
-      /* ignore */
-    }
-  }
-  state.speakingId = null;
-}
-
-function toggleSpeak(text, speakId) {
-  if (!("speechSynthesis" in window)) {
-    toast(t("readingUnsupported"));
-    return;
-  }
-  if (state.speakingId === speakId) {
-    stopSpeaking();
-    renderVisiblePage();
-    return;
-  }
-  stopSpeaking();
-  const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = t("locale");
-  utter.rate = 0.95;
-  state.speakingId = speakId;
-  utter.onend = () => {
-    if (state.speakingId === speakId) {
-      state.speakingId = null;
-      renderVisiblePage();
-    }
-  };
-  utter.onerror = () => {
-    if (state.speakingId === speakId) {
-      state.speakingId = null;
-      renderVisiblePage();
-    }
-  };
-  speechSynthesis.speak(utter);
-  renderVisiblePage();
-}
-
 function toast(message) {
   const el = $("#toast");
   if (!el) return;
@@ -2054,6 +2164,8 @@ function openVerseCard(passage, fieldObj) {
 }
 
 function bindGlobal() {
+  bindBibleEvents(bibleCtx());
+
   document.addEventListener("click", (e) => {
     // Close comfort popover on outside click
     if (
@@ -2487,10 +2599,24 @@ function bindGlobal() {
       return;
     }
 
-    // Speech Read Aloud
-    const speakBtn = e.target.closest("[data-speak-text]");
-    if (speakBtn) {
-      toggleSpeak(speakBtn.dataset.speakText, speakBtn.dataset.speakId);
+    // Breathe prayer picker -> update deep link
+    const breathePick = e.target.closest("[data-breathe-pick]");
+    if (breathePick) {
+      state.breatheIdx = Number(breathePick.dataset.breathePick) || 0;
+      renderBreatheChapterLink($("#breathe-chapter-wrap"));
+      return;
+    }
+
+    // My Path remove Bible bookmark
+    const rmBm = e.target.closest("[data-remove-bible-bm]");
+    if (rmBm && typeof store.getBibleBookmarks === "function") {
+      const key = rmBm.dataset.removeBibleBm;
+      const item = store.getBibleBookmarks().find((b) => b.key === key);
+      if (item) {
+        store.toggleBibleBookmark(item);
+        renderMyPath();
+        toast(getStr("bibleBookmarkRemoved", "Boekmerk verwyder", "Bookmark removed"));
+      }
       return;
     }
 

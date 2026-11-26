@@ -5,6 +5,9 @@
 const NAMESPACE = "pvg:";
 const THEMES = new Set(["auto", "light", "dark", "sepia"]);
 const TEXT_SIZES = new Set(["sm", "md", "lg"]);
+const BIBLE_MODES = new Set(["single", "parallel"]);
+const HIGHLIGHT_COLORS = new Set(["gold", "sage", "rose"]);
+const DEFAULT_BIBLE_LAST_READ = { book: "jhn", ch: 1 };
 const MAX_ITEMS = 500;
 
 function safeGet(key) {
@@ -114,6 +117,10 @@ export function loadSaved(validTopicIds = []) {
     prayers: getPrayers(),
     savedPrayers: getSavedPrayers(),
     lastMood: getLastMood(),
+    bibleBookmarks: getBibleBookmarks(),
+    bibleHighlights: getBibleHighlights(),
+    bibleLastRead: getBibleLastRead(),
+    bibleMode: getBibleMode(),
   };
 }
 
@@ -298,12 +305,158 @@ export function setLastMood(id) {
   return safeSet("mood", id.trim());
 }
 
+/* ----------------------------------------------------------- bible reader */
+
+function normalizeBibleKey(entry) {
+  if (typeof entry === "string" && entry.trim()) return entry.trim();
+  if (entry && typeof entry === "object") {
+    if (typeof entry.key === "string" && entry.key.trim()) return entry.key.trim();
+    const book = typeof entry.book === "string" ? entry.book.trim().toLowerCase() : "";
+    const ch = Number(entry.ch);
+    const vs = Number(entry.vs);
+    if (book && Number.isInteger(ch) && ch >= 1 && Number.isInteger(vs) && vs >= 1) {
+      return `${book}:${ch}:${vs}`;
+    }
+  }
+  return "";
+}
+
+function normalizeBibleBookmarks(raw) {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set();
+  const clean = [];
+  for (const item of raw) {
+    if (!item || typeof item !== "object") continue;
+    const key = normalizeBibleKey(item);
+    if (!key || seen.has(key)) continue;
+    const parts = key.split(":");
+    const book =
+      typeof item.book === "string" && item.book.trim()
+        ? item.book.trim().toLowerCase()
+        : (parts[0] || "").toLowerCase();
+    const ch = Number.isInteger(Number(item.ch)) && Number(item.ch) >= 1 ? Number(item.ch) : Number(parts[1]) || 1;
+    const vs = Number.isInteger(Number(item.vs)) && Number(item.vs) >= 1 ? Number(item.vs) : Number(parts[2]) || 1;
+    if (!book) continue;
+    seen.add(key);
+    clean.push({
+      key,
+      book,
+      ch,
+      vs,
+      refAf: typeof item.refAf === "string" ? item.refAf : "",
+      refEn: typeof item.refEn === "string" ? item.refEn : "",
+      textAf: typeof item.textAf === "string" ? item.textAf : "",
+      textEn: typeof item.textEn === "string" ? item.textEn : "",
+      savedAt: typeof item.savedAt === "string" && item.savedAt ? item.savedAt : new Date().toISOString(),
+    });
+    if (clean.length >= MAX_ITEMS) break;
+  }
+  return clean;
+}
+
+export function getBibleBookmarks() {
+  return normalizeBibleBookmarks(readJSON("bibleBookmarks", []));
+}
+
+export function toggleBibleBookmark(entry) {
+  const key = normalizeBibleKey(entry);
+  const current = getBibleBookmarks();
+  if (!key) return current;
+  const exists = current.some((item) => item.key === key);
+  let next;
+  if (exists) {
+    next = current.filter((item) => item.key !== key);
+  } else {
+    const parts = key.split(":");
+    const book =
+      typeof entry?.book === "string" && entry.book.trim()
+        ? entry.book.trim().toLowerCase()
+        : (parts[0] || "").toLowerCase();
+    const ch = Number.isInteger(Number(entry?.ch)) && Number(entry?.ch) >= 1 ? Number(entry.ch) : Number(parts[1]) || 1;
+    const vs = Number.isInteger(Number(entry?.vs)) && Number(entry?.vs) >= 1 ? Number(entry.vs) : Number(parts[2]) || 1;
+    const added = {
+      key,
+      book,
+      ch,
+      vs,
+      refAf: typeof entry?.refAf === "string" ? entry.refAf : "",
+      refEn: typeof entry?.refEn === "string" ? entry.refEn : "",
+      textAf: typeof entry?.textAf === "string" ? entry.textAf : "",
+      textEn: typeof entry?.textEn === "string" ? entry.textEn : "",
+      savedAt: typeof entry?.savedAt === "string" && entry.savedAt ? entry.savedAt : new Date().toISOString(),
+    };
+    next = [added, ...current].slice(0, MAX_ITEMS);
+  }
+  writeJSON("bibleBookmarks", next);
+  return next;
+}
+
+function normalizeBibleHighlights(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  const clean = {};
+  for (const [key, color] of Object.entries(raw)) {
+    if (typeof key === "string" && key.trim() && HIGHLIGHT_COLORS.has(color)) {
+      clean[key.trim()] = color;
+    }
+  }
+  return clean;
+}
+
+export function getBibleHighlights() {
+  return normalizeBibleHighlights(readJSON("bibleHighlights", {}));
+}
+
+export function setBibleHighlight(key, color) {
+  const cleanKey = typeof key === "string" ? key.trim() : "";
+  const current = getBibleHighlights();
+  if (!cleanKey) return current;
+  const next = { ...current };
+  if (!color || !HIGHLIGHT_COLORS.has(color)) {
+    delete next[cleanKey];
+  } else {
+    next[cleanKey] = color;
+  }
+  writeJSON("bibleHighlights", next);
+  return next;
+}
+
+function normalizeBibleLastRead(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return { ...DEFAULT_BIBLE_LAST_READ };
+  }
+  const book = typeof raw.book === "string" && raw.book.trim() ? raw.book.trim().toLowerCase() : DEFAULT_BIBLE_LAST_READ.book;
+  const chNum = Number(raw.ch);
+  const ch = Number.isInteger(chNum) && chNum >= 1 ? chNum : DEFAULT_BIBLE_LAST_READ.ch;
+  return { book, ch };
+}
+
+export function getBibleLastRead() {
+  return normalizeBibleLastRead(readJSON("bibleLastRead", DEFAULT_BIBLE_LAST_READ));
+}
+
+export function setBibleLastRead({ book, ch } = {}) {
+  const next = normalizeBibleLastRead({ book, ch });
+  writeJSON("bibleLastRead", next);
+  return next;
+}
+
+export function getBibleMode() {
+  const stored = safeGet("bibleMode");
+  return BIBLE_MODES.has(stored) ? stored : "single";
+}
+
+export function setBibleMode(mode) {
+  const next = BIBLE_MODES.has(mode) ? mode : "single";
+  safeSet("bibleMode", next);
+  return next;
+}
+
 /* ---------------------------------------------------- backup / clear / misc */
 
 export function exportAllData() {
   return {
     app: "pad-van-genade",
-    version: 2,
+    version: 3,
     exportedAt: new Date().toISOString(),
     data: {
       lang: getLang(),
@@ -318,6 +471,10 @@ export function exportAllData() {
       prayers: getPrayers(),
       savedPrayers: getSavedPrayers(),
       mood: getLastMood(),
+      bibleBookmarks: getBibleBookmarks(),
+      bibleHighlights: getBibleHighlights(),
+      bibleLastRead: getBibleLastRead(),
+      bibleMode: getBibleMode(),
     },
   };
 }
@@ -351,6 +508,10 @@ export function importAllData(payload) {
     "lang",
     "theme",
     "textSize",
+    "bibleBookmarks",
+    "bibleHighlights",
+    "bibleLastRead",
+    "bibleMode",
   ].some((k) => k in src);
 
   if (!hasKnownField) {
@@ -417,6 +578,22 @@ export function importAllData(payload) {
     wrote = setLastMood(src.mood) && wrote;
   }
 
+  if (Array.isArray(src.bibleBookmarks)) {
+    wrote = writeJSON("bibleBookmarks", normalizeBibleBookmarks(src.bibleBookmarks)) && wrote;
+  }
+
+  if (src.bibleHighlights && typeof src.bibleHighlights === "object" && !Array.isArray(src.bibleHighlights)) {
+    wrote = writeJSON("bibleHighlights", normalizeBibleHighlights(src.bibleHighlights)) && wrote;
+  }
+
+  if (src.bibleLastRead && typeof src.bibleLastRead === "object" && !Array.isArray(src.bibleLastRead)) {
+    wrote = writeJSON("bibleLastRead", normalizeBibleLastRead(src.bibleLastRead)) && wrote;
+  }
+
+  if (BIBLE_MODES.has(src.bibleMode)) {
+    setBibleMode(src.bibleMode);
+  }
+
   if (!wrote) return { ok: false, error: "storage_failed" };
 
   return {
@@ -426,6 +603,8 @@ export function importAllData(payload) {
       savedTopics: readJSON("savedTopics", []).length,
       prayers: getPrayers().length,
       journeys: Object.keys(getJourneys()).length,
+      bibleBookmarks: getBibleBookmarks().length,
+      bibleHighlights: Object.keys(getBibleHighlights()).length,
     },
   };
 }

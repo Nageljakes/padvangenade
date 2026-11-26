@@ -85,11 +85,12 @@
           "passage": {
             "book": "php",
             "ch": 4,
-            "vs": 7,
+            "vs": 6,
             "field": {
               "af": "’n Wag by jou hart",
               "en": "A guard at your heart"
-            }
+            },
+            "vsEnd": 7
           },
           "reflect": {
             "af": "God se vrede is nie ’n gevoel wat eers kom as elke rekening betaal is nie; dit is ’n wagpos wat binne jou hart staan terwyl die storm nog waai.",
@@ -147,7 +148,8 @@
             "field": {
               "af": "Rus vir wie moeg is",
               "en": "Rest for the weary"
-            }
+            },
+            "vsEnd": 30
           },
           "reflect": {
             "af": "Jesus sê nie: ‘Presteer eers beter en kom dan’ nie. Hy nooi jou juis omdat jy moeg, gespanne en belas is.",
@@ -176,7 +178,8 @@
             "field": {
               "af": "Jy is Myne",
               "en": "You are Mine"
-            }
+            },
+            "vsEnd": 2
           },
           "reflect": {
             "af": "Selfs wanneer angs jou laat voel jy val uitmekaar, het God jou by jou naam geroep. Jy behoort aan Hom, nie aan jou vrese nie.",
@@ -205,7 +208,8 @@
             "field": {
               "af": "My verwagting is van Hom",
               "en": "My hope comes from Him"
-            }
+            },
+            "vsEnd": 6
           },
           "reflect": {
             "af": "Na ’n week van stilword is al jou omstandighede dalk nog dieselfde, maar jy staan nie meer alleen daarin nie. Jou anker hou.",
@@ -250,11 +254,12 @@
           "passage": {
             "book": "psa",
             "ch": 34,
-            "vs": 18,
+            "vs": 17,
             "field": {
               "af": "Naby die verslae gees",
               "en": "Near the crushed in spirit"
-            }
+            },
+            "vsEnd": 18
           },
           "reflect": {
             "af": "Ná trauma bly jou liggaam op hoë gereedheid — hartkloppings, nagmerries en skrik vir hekke of motors is hoe God se liggaam probeer oorleef. Hy verwyt jou nie; Hy sit langs jou.",
@@ -283,7 +288,8 @@
             "field": {
               "af": "Vertroue midde-in vrees",
               "en": "Trust right inside fear"
-            }
+            },
+            "vsEnd": 4
           },
           "reflect": {
             "af": "Dawid het nie geskryf ‘Ek is nooit bang nie.’ Hy het geskryf ‘Die dag as ek vrees, vertrou ek op U.’ Geloof en vrees kan in dieselfde oomblik in dieselfde hart bestaan.",
@@ -341,7 +347,8 @@
             "field": {
               "af": "Bewaring by elke ingang",
               "en": "Guarded in coming and going"
-            }
+            },
+            "vsEnd": 8
           },
           "reflect": {
             "af": "Elke keer as jy weer in jou motor klim of by die hek inry, kan ou vrees wakker word. Die Here stap saam met jou deur daardie hek.",
@@ -477,7 +484,8 @@
             "field": {
               "af": "Meer as kos en klere",
               "en": "More than food and clothes"
-            }
+            },
+            "vsEnd": 26
           },
           "reflect": {
             "af": "Finansiële druk probeer jou oortuig dat jy ’n mislukking is. God se Woord skei jou menswaardigheid van jou maandelikse staat.",
@@ -696,11 +704,12 @@
           "passage": {
             "book": "psa",
             "ch": 139,
-            "vs": 10,
+            "vs": 9,
             "field": {
               "af": "Selfs oor die verste see",
               "en": "Even across the furthest sea"
-            }
+            },
+            "vsEnd": 10
           },
           "reflect": {
             "af": "’n Lughawe-afskeid breek iets stukkend binne ’n ouer en ’n kind. Maar waar jou vliegtuigkaartjie eindig, is God se hand reeds daar voor julle.",
@@ -787,7 +796,8 @@
             "field": {
               "af": "Geen afstand kan skei nie",
               "en": "No distance can separate"
-            }
+            },
+            "vsEnd": 39
           },
           "reflect": {
             "af": "Paulus noem dood, lewe, magte, hoogte en diepte — geen oseaan kan Christus se liefde breek nie. In Hom bly julle nader aan mekaar as wat kilometers laat lyk.",
@@ -948,11 +958,12 @@
           "passage": {
             "book": "jhn",
             "ch": 1,
-            "vs": 5,
+            "vs": 4,
             "field": {
               "af": "Duisternis oorwin nie die lig nie",
               "en": "Darkness cannot overcome it"
-            }
+            },
+            "vsEnd": 5
           },
           "reflect": {
             "af": "Of die krag nou af is of die geestelike klimaat donker lyk, Jesus se lig is sterker as enige donkerte in Suid-Afrika.",
@@ -1010,7 +1021,8 @@
             "field": {
               "af": "Hy is ons vrede",
               "en": "He Himself is our peace"
-            }
+            },
+            "vsEnd": 16
           },
           "reflect": {
             "af": "Suid-Afrika se wonde van ras, geskiedenis en wantroue lê diep. Christus het self die skeidsmuur kom afbreek en maak van vyande broers en susters.",
@@ -1233,7 +1245,8 @@
             "field": {
               "af": "Stadig om toornig te word",
               "en": "Slow to anger"
-            }
+            },
+            "vsEnd": 20
           },
           "reflect": {
             "af": "Uitgeputte mans raak dikwels kortaf by die mense vir wie hulle die liefste is. Ware krag is sagte selfbeheersing wat jou vrou en kinders veilig laat voel.",
@@ -1262,7 +1275,8 @@
             "field": {
               "af": "Bedink wat rein is",
               "en": "Think on what is pure"
-            }
+            },
+            "vsEnd": 9
           },
           "reflect": {
             "af": "Alleenheid en stres stuur baie mans na skerms, drank of weddery om te verdoof. Christus bied vryheid sonder dat jy in skaamte hoef weg te kruip.",
@@ -1320,7 +1334,8 @@
             "field": {
               "af": "Staan op en eet",
               "en": "Get up and eat"
-            }
+            },
+            "vsEnd": 6
           },
           "reflect": {
             "af": "Toe die profeet Elia uitgeput was en wou opgee, het God nie vir hom gepreek nie — Hy het hom laat slaap en kos gegee. As jou gemoed swaar bly, is dit wys om ook ’n dokter of berader te spreek.",
@@ -1369,7 +1384,8 @@
             "field": {
               "af": "Gou om te hoor",
               "en": "Quick to listen"
-            }
+            },
+            "vsEnd": 20
           },
           "reflect": {
             "af": "In ’n besige huis luister ons dikwels net om te antwoord. Om waarlik te luister sonder om te onderbreek sê vir jou maat: jou hart maak vir my saak.",
@@ -1427,7 +1443,8 @@
             "field": {
               "af": "Los nie toorn oor die nag nie",
               "en": "Do not keep anger overnight"
-            }
+            },
+            "vsEnd": 27
           },
           "reflect": {
             "af": "Onopgeloste bitterheid verander oor maande in ’n ysige muur tussen twee mense wat eens alles gedeel het. Begin klein om die muur af te breek.",
@@ -1485,7 +1502,8 @@
             "field": {
               "af": "Vader van die wese",
               "en": "Father to the fatherless"
-            }
+            },
+            "vsEnd": 6
           },
           "reflect": {
             "af": "Nie elke huis lyk soos ’n Sondagskool-prentjie nie. As jy alleen grootmaak of twee gesinne aan mekaar moet leer ken, sien God elke onsigbare offer wat jy bring.",
@@ -1514,7 +1532,8 @@
             "field": {
               "af": "Die aard van liefde",
               "en": "What love looks like"
-            }
+            },
+            "vsEnd": 7
           },
           "reflect": {
             "af": "Liefde is minder ’n groot gebaar een keer ’n jaar en meer honderd klein vriendelike keuses elke week: ’n koppie tee, ’n sagte stem, ’n getroue belofte.",
@@ -1592,7 +1611,8 @@
             "field": {
               "af": "Eerlike klag voor God",
               "en": "Honest lament before God"
-            }
+            },
+            "vsEnd": 2
           },
           "reflect": {
             "af": "Dawid het nie sy twyfel met mooi kerksinne toegemaak nie; hy het reguit gevra: ‘Hoe lank, Here?’ Om eerlik te kla beteken jy praat nog met God, nie weg van Hom af nie.",
@@ -1733,11 +1753,12 @@
           "passage": {
             "book": "lam",
             "ch": 3,
-            "vs": 23,
+            "vs": 22,
             "field": {
               "af": "Nuut elke môre",
               "en": "New every morning"
-            }
+            },
+            "vsEnd": 23
           },
           "reflect": {
             "af": "Jy hoef nie op gister se krag of gevoelens te probeer leef nie. Elke nuwe sonsopkoms bring vars genade vir vandag alleen.",
@@ -1766,7 +1787,8 @@
             "field": {
               "af": "Hy hou jou vas",
               "en": "Able to keep you standing"
-            }
+            },
+            "vsEnd": 25
           },
           "reflect": {
             "af": "Aan die einde van die dag hou jou geloof jou nie staande nie — Jesus hou jou staande. Rus in Sy getrouheid.",
